@@ -1099,7 +1099,7 @@ a.sheet--cv:focus-visible { transform: rotate(-3deg) translateY(-12px); }
   transition: opacity 1.6s ease, transform 1.6s ease;
 }
 .fade-ready .fade.is-visible > * { opacity: 1; transform: none; }
-.fade-ready .fade.fade-instant > * { transition: none !important; }   /* reached by scrolling up: no fade */
+.fade-ready .fade.fade-instant > * { transition: none !important; }   /* already above the screen when the page opens: no fade */
 
 /* =========================================================
    Reduced motion: fades only, no movement
@@ -1159,7 +1159,7 @@ a.sheet--cv:focus-visible { transform: rotate(-3deg) translateY(-12px); }
 .bib-pill {
   position: fixed; z-index: 21;                       /* stays at the top as you scroll, always the same */
   top: var(--bar-top); left: 5%; right: 5%;
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem;   /* names on the left, links on the right */
   padding: .45rem clamp(1rem, 1.8vw, 1.6rem);
   border: 1.5px solid rgb(255 255 255 / .85);
   border-radius: 999px;
@@ -1170,8 +1170,10 @@ a.sheet--cv:focus-visible { transform: rotate(-3deg) translateY(-12px); }
 
 .bib-pill a { color: inherit; text-decoration: none; }
 .bib-pill a:hover, .bib-pill a:focus-visible { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
-.bib-pill__me { justify-self: start; }
-.bib-pill__brand { font-weight: 600; letter-spacing: -.045em; font-size: 1.05em; }
+/* "Laurie Legault | Sweet Bug" side by side on the left */
+.bib-pill__names { justify-self: start; display: flex; align-items: center; gap: 1em; white-space: nowrap; }   /* room on each side of the | (user) */
+.bib-pill__sep { opacity: .6; }
+.bib-pill__brand { font-weight: 400; }   /* plain, same as "Laurie Legault": no asterisks, not bold (user) */
 .bib-pill__links { justify-self: end; display: flex; gap: clamp(1rem, 2.2vw, 2.25rem); margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Title screen, after the brand concept ---------- */
@@ -1193,18 +1195,32 @@ a.sheet--cv:focus-visible { transform: rotate(-3deg) translateY(-12px); }
   font-family: "Oranienbaum", "Bodoni 72", "Didot", Georgia, serif;
   font-weight: 400;
   text-transform: uppercase;
-  font-size: clamp(3.2rem, 1rem + 9.6vw, 11.5rem);
+  font-size: clamp(2.25rem, .65rem + 6.4vw, 7.5rem);           /* made smaller three times at the user's request */
   line-height: .88;
   letter-spacing: -.035em;
+  text-align: center;                                               /* the name sits in the middle of the screen */
 }
 .bib-hero__line { display: block; }
-.bib-hero__line--2 { display: flex; align-items: baseline; gap: 0 clamp(1rem, 2.2vw, 2rem); }
 .bib-hero__sweet {
   flex: none;
   font-family: "Poppins", "Helvetica Neue", Arial, sans-serif; font-weight: 500; text-transform: none;
   font-size: clamp(1.1rem, .45rem + 2.1vw, 2.6rem); letter-spacing: -.06em; line-height: 1;
 }
 .bib-hero__rule { flex: 1 1 auto; max-width: 36vw; height: 1.5px; background: rgb(255 255 255 / .85); align-self: baseline; }
+/* *Sweet Bug* centred under the title */
+.bib-hero__sub { display: flex; flex-direction: column; align-items: center; gap: clamp(.9rem, 1.8vw, 1.4rem); margin-top: clamp(1.2rem, 2.8vw, 2.4rem); }
+.bib-hero__sub .bib-hero__sweet { margin: 0; font-size: clamp(.9rem, .4rem + 1.45vw, 1.9rem); }   /* smaller than the shared *Sweet Bug* size (user) */
+/* Entrance, after squarespace.com's hero: the caramel photo is there at once; after a short pause the title
+   and *Sweet Bug* rise 25px into place while fading in (0.6s, quick start, gentle settle). Plays on every
+   page load and reload. Reduced motion: a plain fade, no movement. */
+@keyframes bib-rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
+@keyframes bib-appear { from { opacity: 0; } to { opacity: 1; } }
+.bib-hero__title { animation: bib-rise .6s cubic-bezier(.23, 1, .32, 1) .3s both; }
+@media (prefers-reduced-motion: reduce) { .bib-hero__title { animation-name: bib-appear; } }
+/* Arriving from another page: no cross-fade of the whole page here, so the photo doesn't fade in too —
+   only the title does (above) */
+html:has(body.bibitte .bib-hero)::view-transition-old(root),
+html:has(body.bibitte .bib-hero)::view-transition-new(root) { animation: none; }
 
 /* ---------- The peach band: one rounded card per section ---------- */
 .bib-band {
@@ -1240,103 +1256,6 @@ a.sheet--cv:focus-visible { transform: rotate(-3deg) translateY(-12px); }
 .bib-empty { margin: 0; font-size: 1rem; color: var(--sage-soft); }
 .bibitte .placeholder,
 .bib-empty { font-family: var(--bib-title); font-style: italic; font-weight: 500; font-size: 1.15rem; color: var(--sage-soft); }
-
-/* ---------- Newsletter: a copy of the Pantone croissant photo ---------- */
-.bib-news {
-  background: #eaeced;                          /* the photo's pale grey-white table (sampled), plain */
-  padding: clamp(1.5rem, 5vh, 3rem) var(--gutter) clamp(4rem, 10vh, 6rem);
-  scroll-margin-top: var(--nav-h);
-  overflow: hidden;                             /* photos sticking out never cause sideways scrolling */
-}
-.bib-news__head { max-width: 36rem; margin: 0 auto; text-align: center; }
-.bib-news__head .bib-h2 { font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem); }
-.bib-news__head .bib-empty { margin-top: .5rem; }
-/* Two columns of chips touching each other; the right column starts half a chip higher.
-   Each chip spans two grid rows; a spacer pushes the left column down by one row. */
-.bib-issues {
-  --w: clamp(5rem, 21vw, 12.5rem);              /* chip width */
-  --sw: var(--w);                               /* swatch height (square) */
-  --lb: calc(var(--w) * .48);                   /* label height */
-  --chocolate: #523325; --pistachio: #c1c99e; --almond: #cd7636; --picante: #ab3d1c; --wheat: #d9b28c; --sky: #e2e5e7;   /* sampled from the Pantone photo */
-  display: grid;
-  grid-template-columns: repeat(2, var(--w));
-  grid-auto-rows: calc((var(--sw) + var(--lb)) / 2);
-  column-gap: clamp(2.5rem, 8vw, 8rem);          /* space between the two columns of recipes */
-  row-gap: clamp(1.5rem, 4vw, 3.5rem);           /* and between the recipes in each column */
-  grid-auto-flow: dense;
-  justify-content: center;
-  margin: clamp(3rem, 8vh, 5rem) 0 0;
-  padding: 0;
-  list-style: none;
-}
-.bib-issues::before { content: ""; grid-column: 1; grid-row: 1; }
-.bib-issues li { grid-row: span 2; position: relative; }
-.bib-issues li:nth-child(odd) { grid-column: 2; }
-.bib-issues li:nth-child(even) { grid-column: 1; }
-.bib-issue { display: block; position: relative; height: 100%; color: #231f1c; text-decoration: none; }
-/* Clicking and dragging doesn't select or pick up the desserts (or the chip) */
-.bib-issue, .bib-issue__photo { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
-/* The colour inside each square looks like printed paper: a soft raised paper surface catching
-   the light (an embossed fibre texture, lightly multiplied into the colour — no speckled grain),
-   a little more light at the top and shade toward the bottom */
-.bib-issue__swatch {
-  display: block; height: var(--sw);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .06' numOctaves='5' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' surfaceScale='1.6' diffuseConstant='1' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.4' intercept='.66'/%3E%3CfeFuncG type='linear' slope='.4' intercept='.66'/%3E%3CfeFuncB type='linear' slope='.4' intercept='.66'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E") 0 0 / 300px 300px,
-    radial-gradient(120% 90% at 30% 10%, rgb(255 255 255 / .12), transparent 60%),
-    radial-gradient(130% 110% at 70% 110%, rgb(0 0 0 / .14), transparent 60%),
-    var(--swatch);
-  background-blend-mode: multiply, normal, normal, normal;
-}
-.bib-issues li:nth-child(even) .bib-issue__swatch { background-position: 140px 90px, 0 0, 0 0, 0 0; }
-.bib-issue--chocolate { --swatch: var(--chocolate); }
-.bib-issue--pistachio { --swatch: var(--pistachio); }
-.bib-issue--almond { --swatch: var(--almond); }
-.bib-issue--picante { --swatch: var(--picante); }
-.bib-issue--wheat { --swatch: var(--wheat); }
-.bib-issue--sky { --swatch: var(--sky); }
-.bib-issue__label {
-  display: block; height: var(--lb);
-  padding: calc(var(--w) * .09) calc(var(--w) * .1) 0;
-  background: #f7f7f7;                          /* the photo's label paper */
-  box-shadow: 0 1px 2px rgb(0 0 0 / .06);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.bib-issue__num { display: block; font-weight: 700; font-size: calc(var(--w) * .095); letter-spacing: .02em; text-transform: uppercase; line-height: 1.15; }
-.bib-issue__name { display: block; font-size: calc(var(--w) * .078); line-height: 1.3; }
-/* The recipe photo: half on the swatch, half off — out to the left in the left column, to the right in the right one */
-.bib-issue__photo,
-.bib-issue__slot {
-  position: absolute; z-index: 1;
-  top: calc(var(--sw) * .5); width: var(--w); max-width: none; height: auto;   /* phones: as wide as the square (max-width: none lets desktop go bigger) */
-  transform: translateY(-50%);
-  /* a real shadow under each dessert: a tight dark one where it touches, and a soft one cast down to the right */
-  filter: drop-shadow(.15rem .35rem .25rem rgb(30 15 5 / .45)) drop-shadow(.7rem 1.5rem 1.2rem rgb(30 15 5 / .42));
-  transition: transform .3s ease;
-}
-li:nth-child(even) .bib-issue__photo,
-li:nth-child(even) .bib-issue__slot { right: 28%; }
-li:nth-child(odd) .bib-issue__photo,
-li:nth-child(odd) .bib-issue__slot { left: 28%; }
-a.bib-issue:hover .bib-issue__num,
-a.bib-issue:focus-visible .bib-issue__num { text-decoration: underline; text-underline-offset: .2em; }
-/* Placeholder: a dashed oval where the recipe photo will go */
-.bib-issue__slot {
-  aspect-ratio: 16 / 9;
-  display: grid; place-items: center;
-  border: 1.5px dashed rgb(35 31 28 / .35);
-  border-radius: 50%;
-  background: rgb(255 255 255 / .55);
-  filter: none;
-  font-family: var(--bib-text); font-size: calc(var(--w) * .07); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  color: rgb(35 31 28 / .6);
-}
-@media (prefers-reduced-motion: reduce) { .bib-issue__photo { transition: none; } }
-/* Desktop: bigger food photos (the squares stay the same size); phones unchanged */
-@media (min-width: 56rem) { .bib-issue__photo, .bib-issue__slot { width: calc(var(--w) * 1.2); } }
-@media (min-width: 72rem) { .bib-issue__photo, .bib-issue__slot { width: calc(var(--w) * 1.3); } }
-/* Never taller than the colour square, so a photo never covers the label text (shrinks, never stretches) */
-.bib-issue__photo { max-height: calc(var(--sw) * .9); object-fit: contain; }
 
 /* Paid content + About: two cards side by side */
 @media (min-width: 56.01rem) { .bib-band > .bib-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; } }
@@ -1408,9 +1327,7 @@ a.bib-issue:focus-visible .bib-issue__num { text-decoration: underline; text-und
   /* the pill becomes a rounded box: name and *Sweet Bug* on top, the links underneath */
   .bibitte { --nav-h: calc(var(--bar-top) + 5rem); }
   .bib-pill { grid-template-columns: 1fr auto; row-gap: .35rem; border-radius: 1.4rem; font-size: .9rem; left: 4%; right: 4%; }
-  .bib-pill__brand { justify-self: end; }
   .bib-pill__links { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; gap: .5rem; font-size: .82rem; }
-  .bib-hero__line--2 { flex-wrap: wrap; }
   .bib-hero__sweet { margin-top: .6rem; }
   .bib-hero__rule { flex-basis: 100%; max-width: none; margin-top: .9rem; }
   }
@@ -1439,6 +1356,7 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
     url("../assets/img/caramel.webp") calc((100vw - var(--bw)) / 2) calc((100vh - var(--bw) / 1.4986) / 2) / var(--bw) auto no-repeat,
     #5a3017;
 }
+.bib-barbg { background-position: 0 0, calc((100vw - var(--bw)) / 2) calc((100vh - var(--bw) / 1.4986) / 2 + var(--push, 0px)), 0 0; }
 .bibitte::before { content: ""; position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: -1; }
 .bib-barbg {
   position: fixed; left: 0; top: 0; z-index: 20;
@@ -1448,6 +1366,54 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
           mask-image: linear-gradient(#000 calc(100% - .35rem), transparent);
 }
 .bibitte .bib-hero { background: none; }
+/* Title screen: the photo is a little taller than the screen (--ph), so a bit more of it shows as you
+   start scrolling, and slightly zoomed in (--pz). It scrolls up from the very first scroll, pushed by the
+   Newsletter right under it. (A "hold still first" version was tried and dropped.)
+   The strip behind the bar uses the same numbers (below), so the two always line up. */
+.bibitte:has(.bib-hero__photo) {
+  --ph: 120vh;                                      /* photo height: 1.2 screens */
+  --pz: 1.08;                                       /* zoom: 8% closer than just covering it */
+  --pw: calc(max(100vw, var(--ph) * 1.4986) * var(--pz));   /* photo width (the photo is 1103×736) */
+}
+.bibitte .bib-hero {
+  display: block;
+  height: var(--ph); min-height: 0;
+  padding: 0;
+}
+.bib-hero__photo,
+.bibitte:has(.bib-hero__photo) .bib-barbg {
+  background:
+    linear-gradient(rgb(30 15 6 / .52), rgb(30 15 6 / .52)),
+    url("../assets/img/caramel.webp") calc((100vw - var(--pw)) / 2) calc((var(--ph) - var(--pw) / 1.4986) / 2 + var(--push, 0px)) / var(--pw) auto no-repeat,
+    #392010;                                        /* under the darkening this gives #2b170b, the page colour above the photo */
+}
+.bib-hero__photo { display: block; height: var(--ph); }
+/* Small facts along the bottom of the title screen, after squarespace.com's hero: three columns, a figure
+   (Oranienbaum capitals) over a tiny label (Poppins); they fade in one after another, like theirs
+   (1.2s each, starting 0.2s / 0.4s / 0.6s after the page opens). All placeholders for now. */
+.bib-hero__facts {
+  position: absolute; z-index: 1; left: 5.8%; right: 5.8%; top: calc(100vh - clamp(1.5rem, 5vh, 3rem)); transform: translateY(-100%);   /* bottom of the first screen */
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1rem, 3vw, 2.5rem);
+  margin: 0; padding: 0; list-style: none;
+  color: #fff;
+}
+.bib-hero__facts li { display: flex; flex-direction: column; gap: .35rem; animation: bib-appear 1.2s cubic-bezier(.23, 1, .32, 1) .2s both; }
+.bib-hero__facts li:nth-child(2) { animation-delay: .4s; }
+.bib-hero__facts li:nth-child(3) { animation-delay: .6s; }
+.bib-hero__fact {
+  font-family: "Oranienbaum", "Bodoni 72", Didot, Georgia, serif; text-transform: uppercase;
+  font-size: clamp(1.15rem, .8rem + 1.5vw, 2rem); line-height: 1; letter-spacing: -.01em;
+}
+.bib-hero__fact-label { font-family: "Poppins", "Helvetica Neue", Arial, sans-serif; font-size: clamp(.68rem, .62rem + .2vw, .8rem); color: rgb(255 255 255 / .78); }
+@media (max-height: 34rem) { .bib-hero__facts { display: none; } }   /* very short screens: no room under the title */
+
+/* the title sits on top of the photo (pulled up over it), centred in the space under the bar, and scrolls normally */
+.bibitte .bib-hero__title {
+  position: relative; margin-top: calc(-1 * var(--ph));
+  height: 100vh; height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: var(--nav-h) 5.8% 22vh;                 /* the bottom padding lifts the title above the middle */
+}
 .bibitte .bib-news, .bibitte .bib-band, .bibitte .bib-foot { background: none; }
 
 /* Headings: like the name on the title page */
@@ -1458,7 +1424,6 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
   font-size: clamp(2.6rem, 1.6rem + 3.6vw, 5rem);
   color: #fff;
 }
-.bibitte .bib-news__head { max-width: 40rem; }
 .bibitte .bib-lead,
 .bibitte .bib-empty,
 .bibitte .placeholder { font-family: "Poppins", "Helvetica Neue", Arial, sans-serif; font-style: normal; font-weight: 400; font-size: .98rem; line-height: 1.65; color: rgb(255 255 255 / .78); }
@@ -1503,11 +1468,6 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte .bib-pop__later:hover, .bibitte .bib-pop__later:focus-visible { color: #fff; }
 .bibitte .bib-pop__close { color: rgb(255 255 255 / .8); }
 .bibitte .bib-pop__close:hover, .bibitte .bib-pop__close:focus-visible { background: rgb(255 255 255 / .12); color: #fff; }
-
-/* Newsletter chip labels: the site's own text font (Poppins) instead of Helvetica */
-.bibitte .bib-issue__label { font-family: "Poppins", "Helvetica Neue", Arial, sans-serif; }
-.bibitte .bib-issue__num { font-weight: 600; letter-spacing: .01em; }
-.bibitte .bib-issue__name { font-weight: 400; }
 
 /* The subscribe pop-up, lighter: a cream card with caramel-brown text */
 .bibitte .bib-pop { background: #f7efe5; color: #3a2414; border-color: rgb(58 36 20 / .25); box-shadow: 0 1.4rem 3rem rgb(20 10 4 / .35); }
@@ -1638,3 +1598,147 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte .bib-card--link:focus-within { box-shadow: 0 0 0 2px #fff; }
 @media (prefers-reduced-motion: reduce) { .bibitte .bib-card--link { transition: none; } .bibitte .bib-card--link:hover, .bibitte .bib-card--link:focus-within { transform: none; } }
 
+/* =========================================================
+   BIBITTE · NEWSLETTER — after the "Everything you need for brilliant email marketing" section
+   of flodesk.com (its layout, not its font): the heading on the left, then big rounded cards in flat
+   colours, in two columns of different heights. Each card is one issue (the whole card is the link to its
+   PDF): number, recipe name, an outlined round-ended button, and the dessert photo in a frame at the bottom.
+   ========================================================= */
+.bibitte .bib-news {
+  --news-max: 75rem;
+  padding: clamp(4rem, 11vh, 7rem) var(--gutter) clamp(4rem, 11vh, 7rem);
+  overflow: hidden;
+}
+.bibitte .bib-news__head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem;
+  max-width: var(--news-max); margin: 0 auto; text-align: left;
+}
+.bibitte .bib-news__head .bib-h2 { font-size: clamp(2.8rem, 1.6rem + 4vw, 5.5rem); }
+.bibitte .bib-news__head .bib-h2::after { margin-left: 0; }
+.bibitte .bib-news__head .bib-lead { margin-top: .9rem; }
+.bib-news__soon { margin: 0 0 .3rem; font-size: .9rem; font-weight: 500; color: rgb(255 255 255 / .85); }
+
+/* Two columns of different heights, read row by row: 1 top left, 2 top right, 3 under 1, 4 under 2.
+   1 and 4 are tall, 2 and 3 short, so both columns end level. Each group of four uses three grid rows:
+   1 spans rows a–b, 2 sits in a, 3 in c, 4 spans b–c (4 starts right under 2, 3 right under 1).
+   Rules below cover up to 8 issues; for more, add the next group (rows 7–9) the same way. */
+.bib-issues {
+  /* caramel tones, all lighter than the dark caramel photo behind the page (#270d05–#583118) so every
+     card stands out from it; dark brown text on each (6:1 or more) */
+  --cream: #f4e6d2; --toffee: #e0b78a; --caramel: #cf9a63; --latte: #ead3b5;
+  --dark-ink: #3a2414;
+  max-width: var(--news-max);
+  margin: clamp(2rem, 5vh, 3.25rem) auto 0; padding: 0;
+  list-style: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem;
+}
+.bib-issues li { display: flex; margin: 0; }
+.bib-issues li:nth-child(4n+1), .bib-issues li:nth-child(4n+3) { grid-column: 1; }
+.bib-issues li:nth-child(4n+2), .bib-issues li:nth-child(4n+4) { grid-column: 2; }
+.bib-issues li:nth-child(1) { grid-row: 1 / 3; }
+.bib-issues li:nth-child(2) { grid-row: 1 / 2; }
+.bib-issues li:nth-child(3) { grid-row: 3 / 4; }
+.bib-issues li:nth-child(4) { grid-row: 2 / 4; }
+.bib-issues li:nth-child(5) { grid-row: 4 / 6; }
+.bib-issues li:nth-child(6) { grid-row: 4 / 5; }
+.bib-issues li:nth-child(7) { grid-row: 6 / 7; }
+.bib-issues li:nth-child(8) { grid-row: 5 / 7; }
+/* tall / short in the left column, short / tall in the right one, so both columns end level */
+.bib-issues li { --pic-h: clamp(15rem, 30vw, 24rem); }
+.bib-issues li:nth-child(4n+1),
+.bib-issues li:nth-child(4n) { --pic-h: clamp(18rem, 38vw, 31rem); }
+
+.bib-issue {
+  display: flex; flex-direction: column; flex: 1;             /* fills its grid area */
+  border-radius: 1.5rem; overflow: hidden;
+  background: var(--card); color: var(--ink);
+  text-decoration: none;
+}
+.bib-issue--cream   { --card: var(--cream);   --ink: var(--dark-ink); }
+.bib-issue--toffee  { --card: var(--toffee);  --ink: var(--dark-ink); }
+.bib-issue--caramel { --card: var(--caramel); --ink: var(--dark-ink); }
+.bib-issue--latte   { --card: var(--latte);   --ink: var(--dark-ink); }
+.bib-issue:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+/* Clicking and dragging doesn't select or pick up the desserts */
+.bib-issue, .bib-issue__photo { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+
+.bib-issue__text {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: clamp(1.5rem, 3.6vw, 2.9rem) clamp(1.5rem, 3.6vw, 2.9rem) 0;
+}
+.bib-issue__num { font-size: .85rem; font-weight: 500; letter-spacing: .02em; opacity: .82; }
+.bib-issue__name {
+  margin-top: .35rem;
+  font-family: "Oranienbaum", "Bodoni 72", Didot, Georgia, serif; font-weight: 400;
+  text-transform: uppercase; letter-spacing: -.01em; line-height: 1;
+  font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.6rem);
+}
+/* the outlined button with round ends, as on Flodesk; it fills in when the card is hovered or focused */
+.bib-issue__btn {
+  display: inline-flex; align-items: center;
+  height: 2.5rem; margin-top: 1.4rem; padding: 0 1.5rem;
+  border: 1px solid currentColor; border-radius: 100px;
+  font-size: .875rem; font-weight: 500;
+  transition: background-color .2s ease, color .2s ease;
+}
+.bib-issue:hover .bib-issue__btn,
+.bib-issue:focus-visible .bib-issue__btn { background: var(--ink); color: var(--card); border-color: var(--ink); }
+
+/* The dessert photo in a frame: inset on all sides with all four corners rounded (it no longer runs off
+   the bottom of the card); the frame crops the photo to fit (it stays still on hover: only the button changes) */
+.bib-issue__pic {
+  display: block; overflow: hidden;
+  flex: 1 0 var(--pic-h);                                     /* at least --pic-h; grows if the card is stretched */
+  margin: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3.6vw, 2.9rem) clamp(1.5rem, 3.6vw, 2.9rem);
+  border-radius: 1rem;
+}
+.bib-issue__photo {
+  display: block; width: 100%; height: 100%; max-width: none;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bib-issue__btn { transition: none; }
+}
+/* Phones: one column */
+@media (max-width: 40rem) {
+  .bib-issues { grid-template-columns: minmax(0, 1fr); }
+  .bib-issues li:nth-child(n) { grid-column: 1; grid-row: auto; }
+  .bib-issues li, .bib-issues li:nth-child(4n+1), .bib-issues li:nth-child(4n) { --pic-h: 17rem; }
+}
+
+/* =========================================================
+   BIBITTE · BELOW THE TITLE: WARM CREAM
+   The caramel photo belongs to the title screen (see .bib-hero__photo): everything below it sits on
+   warm cream. When the cream reaches the bar, js/main.js adds "bib-light" to <body>: the strip behind
+   the bar turns cream and the bar, text and outlines turn dark brown (and back, on the way up).
+   ========================================================= */
+.bibitte { --bib-cream-bg: #faf5ee; --bib-brown: #3a2414; --bib-brown-soft: rgb(58 36 20 / .72); }
+.bibitte::after,
+.bib-barbg::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--bib-cream-bg);
+  opacity: 0;
+  pointer-events: none;
+}
+.bibitte::after { position: fixed; z-index: -1; }
+.bibitte:has(.bib-hero__photo)::after { opacity: 1; }     /* the home page: cream behind everything (the photo is the title screen's own) */
+.bib-light .bib-barbg::after { opacity: 1; }
+/* Home page: the strip's cream starts exactly where the photo ends (js/main.js sets --cut), so the edge between
+   photo and cream slides up behind the bar just like it does on the page — no jump when the bar reaches the Newsletter */
+.bibitte:has(.bib-hero__photo) .bib-barbg::after { opacity: 1; top: var(--cut, 200vh); }
+.bib-barbg.is-off { visibility: hidden; }          /* at the very top of the home page (see js/main.js) */
+
+/* On the home page everything below the title sits on cream, so it is dark brown from the start */
+.bibitte:has(.bib-hero__photo) .bib-news .bib-h2, .bibitte:has(.bib-hero__photo) .bib-card .bib-h2 { color: var(--bib-brown); }
+.bibitte:has(.bib-hero__photo) .bib-news__head .bib-h2::after, .bibitte:has(.bib-hero__photo) .bib-card .bib-h2::after { background: var(--bib-brown); }
+.bibitte:has(.bib-hero__photo) .bib-lead, .bibitte:has(.bib-hero__photo) .bib-empty,
+.bibitte:has(.bib-hero__photo) .placeholder, .bibitte:has(.bib-hero__photo) .bib-news__soon { color: var(--bib-brown-soft); }
+.bibitte:has(.bib-hero__photo) .bib-card { border-color: rgb(58 36 20 / .75); color: var(--bib-brown); }
+.bibitte:has(.bib-hero__photo) .bib-card--link:focus-within { box-shadow: 0 0 0 2px var(--bib-brown); }
+.bibitte:has(.bib-hero__photo) .bib-issue:focus-visible { outline-color: var(--bib-brown); }
+.bibitte:has(.bib-hero__photo) .bib-foot { color: var(--bib-brown); border-top-color: rgb(58 36 20 / .25); }
+.bibitte:has(.bib-hero__photo) .bib-foot a { color: var(--bib-brown); }
+/* The bar: white over the photo, dark brown once the cream reaches it */
+.bib-pill { transition: color .3s ease, border-color .3s ease; }
+.bib-light .bib-pill { color: var(--bib-brown); border-color: rgb(58 36 20 / .75); }
+@media (prefers-reduced-motion: reduce) { .bib-pill { transition: none; } }

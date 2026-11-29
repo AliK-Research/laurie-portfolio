@@ -36,8 +36,9 @@
        invisible: whatever scrolls up under the bar fades out of sight instead of overlapping it. -->
   <div class="bib-barbg" aria-hidden="true"></div>
   <nav class="bib-pill" aria-label="La bibitte à sucre">
-    <a class="bib-pill__me" href="../index.html">Laurie Legault</a>
-    <a class="bib-pill__brand" href="#top"><span aria-hidden="true">*</span>Sweet Bug<span aria-hidden="true">*</span></a>
+    <div class="bib-pill__names">
+      <a class="bib-pill__me" href="../index.html">Laurie Legault</a><span class="bib-pill__sep" aria-hidden="true">|</span><a class="bib-pill__brand" href="#top">Sweet Bug</a>
+    </div>
     <ul class="bib-pill__links">
       <li><a href="#top" aria-current="page">Home</a></li>
       <li><a href="#newsletter">Newsletter</a></li>
@@ -47,68 +48,91 @@
   </nav>
 
   <!-- First screen, after the brand concept: the caramel photo (darkened) filling the screen, the name in
-       tall white capitals (Oranienbaum), "*Sweet Bug*" and a long thin line after "SUCRE" (Poppins). -->
+       tall white capitals (Oranienbaum), centred, with "*Sweet Bug*" (Poppins) underneath. -->
   <header class="bib-hero" id="top">
+    <!-- The caramel photo of the title screen: the Newsletter coming up underneath pushes it up and off
+         the screen as you scroll (css/style.css) -->
+    <div class="bib-hero__photo" aria-hidden="true"></div>
     <h1 class="bib-hero__title">
       <span class="bib-hero__line">La bibitte à</span>
-      <span class="bib-hero__line bib-hero__line--2"><span>Sucre</span><span class="bib-hero__sweet"><span aria-hidden="true">*</span>Sweet Bug<span aria-hidden="true">*</span></span><span class="bib-hero__rule" aria-hidden="true"></span></span>
+      <span class="bib-hero__line">Sucre</span>
+      <span class="bib-hero__sub"><span class="bib-hero__sweet"><span aria-hidden="true">*</span>Sweet Bug<span aria-hidden="true">*</span></span></span>
     </h1>
+    <!-- Small facts along the bottom of the title screen, after squarespace.com's hero (a figure over a tiny label).
+         ALL PLACEHOLDERS: replace each with something real (e.g. a number of issues, of readers, a year).
+         To add or remove one, copy or delete an <li>. -->
+    <ul class="bib-hero__facts">
+      <li><span class="bib-hero__fact">Coming soon</span><span class="bib-hero__fact-label">Placeholder</span></li>
+      <li><span class="bib-hero__fact">Coming soon</span><span class="bib-hero__fact-label">Placeholder</span></li>
+      <li><span class="bib-hero__fact">Coming soon</span><span class="bib-hero__fact-label">Placeholder</span></li>
+    </ul>
   </header>
 
 
     <main id="main">
-  <!-- NEWSLETTER — a copy of the Pantone croissant photo: white background, two columns of colour chips
-       touching each other (the right column set higher), each chip a flat colour swatch with a white label
-       below (bold capitals, then the name); the recipe photo sits half on the swatch, half off, sticking
-       out to the left in the left column and to the right in the right column.
-       The whole chip (photo included) is one link to that issue's PDF.
-       TO ADD AN ISSUE: put the PDF in assets/newsletters/ and the recipe photo (cut out, transparent .webp)
-       in assets/img/newsletters/, then add a block at the top of the list (newest first):
-         <li><a class="bib-issue bib-issue--almond" href="../assets/newsletters/issue-01.pdf" target="_blank" rel="noopener noreferrer">
-           <img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/issue-01.webp" width="…" height="…" alt="…" loading="lazy">
-           <span class="bib-issue__swatch"></span>
-           <span class="bib-issue__label"><span class="bib-issue__num">Issue 01</span><span class="bib-issue__name">Recipe name</span></span>
-         </a></li>
-       Swatch colours: --chocolate, --pistachio, --almond, --picante, --wheat, --sky. -->
+  <!-- NEWSLETTER — after the "Everything you need for brilliant email marketing" section of flodesk.com (its layout,
+       not its font): a heading on the left, then big rounded cards in flat colours, two columns of different
+       heights, each with a title, a short line, an outlined round-ended button and a big picture filling the bottom.
+       Here each card is one issue: the whole card is a link to that issue's PDF, the picture is the recipe.
+       The dessert photo sits in a rounded frame inside the card, with space all around it;
+       the frame crops it to fit, so any photo shape works.
+       TO ADD AN ISSUE: put the PDF in assets/newsletters/ and the dessert photo (.webp, about 1000px wide,
+       metadata stripped) in assets/img/newsletters/, then copy one <li> block below and change the text.
+       Card colours: bib-issue--cream, --toffee, --caramel, --latte.
+       Card heights alternate by themselves (tall / short), like on Flodesk. -->
   <section class="bib-news fade" id="newsletter" aria-labelledby="newsletter-title">
     <div class="bib-news__head">
-      <h2 class="bib-h2" id="newsletter-title">Newsletter</h2>
-      <!-- TODO (placeholder): what the newsletter is about and how often it comes out -->
-      <p class="bib-lead placeholder">Placeholder</p>
-      <!-- TODO: pick a newsletter service (e.g. Substack, Buttondown) and put its sign-up form here.
+      <div>
+        <h2 class="bib-h2" id="newsletter-title">Newsletter</h2>
+        <!-- TODO (placeholder): what the newsletter is about and how often it comes out -->
+        <p class="bib-lead placeholder">Placeholder</p>
+      </div>
+      <!-- TODO: pick a newsletter service (e.g. Substack, Buttondown) and turn this into its sign-up button/form.
            Its domain will need adding to _headers (form-action / connect-src). -->
-      <p class="bib-empty">Sign-up coming soon.</p>
+      <p class="bib-news__soon">Sign-up coming soon</p>
     </div>
-    <!-- Each chip links to assets/newsletters/issue-NN.pdf. Those PDFs are PLACEHOLDERS ("Coming soon"):
+    <!-- Each card links to assets/newsletters/issue-NN.pdf. Those PDFs are PLACEHOLDERS ("Coming soon"):
          replace each file with the real newsletter under the same name. -->
     <ul class="bib-issues">
-      <!-- Issue 01: photo = pouding chômeur, TomMimo, Wikimedia Commons, CC0 (public domain), cut out. -->
-      <li><a class="bib-issue bib-issue--pistachio" href="../assets/newsletters/issue-01.pdf" target="_blank" rel="noopener noreferrer">
-        <img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/pouding-chomeur.webp" width="700" height="634" alt="A bowl of pouding chômeur with two scoops of vanilla ice cream" loading="lazy">
-        <span class="bib-issue__swatch"></span>
-        <span class="bib-issue__label"><span class="bib-issue__num">Issue 01</span><span class="bib-issue__name">Pouding chômeur</span></span>
+      <!-- Issue 01: Photo = croustade aux pommes in little white dishes, Josianne Pinard, Unsplash
+           (Unsplash Licence: free, no credit required), cropped around the right-hand dish. https://unsplash.com/photos/dnDYryt_bQM -->
+      <li><a class="bib-issue bib-issue--cream" href="../assets/newsletters/issue-01.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="bib-issue__text">
+          <span class="bib-issue__num">Issue 01</span>
+          <span class="bib-issue__name">Croustade aux pommes</span>
+          <span class="bib-issue__btn">Read the issue</span>
+        </span>
+        <span class="bib-issue__pic"><img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/croustade-aux-pommes-photo.webp" width="1000" height="870" alt="Little white dishes of croustade aux pommes on a pale wooden table, seen from above" loading="lazy"></span>
       </a></li>
-      <!-- Issue 02: photo = croustade aux pommes in little white dishes, Josianne Pinard, Unsplash
-           (Unsplash Licence: free, no credit required); one dish, cut out by the user
-           (macOS Remove Background, ~/Desktop/croustade.png), edges smoothed. https://unsplash.com/photos/dnDYryt_bQM -->
-      <li><a class="bib-issue bib-issue--chocolate" href="../assets/newsletters/issue-02.pdf" target="_blank" rel="noopener noreferrer">
-        <img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/croustade-aux-pommes.webp" width="760" height="674" alt="A little white dish of croustade aux pommes, seen from above" loading="lazy">
-        <span class="bib-issue__swatch"></span>
-        <span class="bib-issue__label"><span class="bib-issue__num">Issue 02</span><span class="bib-issue__name">Croustade aux pommes</span></span>
+      <!-- Issue 02: Photo = pouding chômeur, TomMimo, Wikimedia Commons, CC0 (public domain), cropped around the bowl.
+           https://commons.wikimedia.org/wiki/File:Pouding_Ch%C3%B4meur.png -->
+      <li><a class="bib-issue bib-issue--toffee" href="../assets/newsletters/issue-02.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="bib-issue__text">
+          <span class="bib-issue__num">Issue 02</span>
+          <span class="bib-issue__name">Pouding chômeur</span>
+          <span class="bib-issue__btn">Read the issue</span>
+        </span>
+        <span class="bib-issue__pic"><img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/pouding-chomeur-photo.webp" width="893" height="849" alt="A bowl of pouding chômeur with two scoops of vanilla ice cream" loading="lazy"></span>
       </a></li>
-      <!-- Issue 03: photo = crêpes Suzette, KAJU style, Pexels (free Pexels licence, no credit required), cut out.
-           https://www.pexels.com/photo/cooked-food-on-black-ceramic-plate-9444007/ -->
-      <li><a class="bib-issue bib-issue--picante" href="../assets/newsletters/issue-03.pdf" target="_blank" rel="noopener noreferrer">
-        <img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/crepes-suzette.webp" width="700" height="922" alt="Crêpes Suzette in orange syrup in a round dish, with a fork" loading="lazy">
-        <span class="bib-issue__swatch"></span>
-        <span class="bib-issue__label"><span class="bib-issue__num">Issue 03</span><span class="bib-issue__name">Crêpes Suzette</span></span>
+      <!-- Issue 03: Photo = crêpes with maple syrup on a white plate, @elbertaaa, Unsplash (Unsplash Licence: free, no credit
+           required), cropped around the plate. https://unsplash.com/photos/mw0dnFooQZM -->
+      <li><a class="bib-issue bib-issue--caramel" href="../assets/newsletters/issue-03.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="bib-issue__text">
+          <span class="bib-issue__num">Issue 03</span>
+          <span class="bib-issue__name">Crêpes d’érablière</span>
+          <span class="bib-issue__btn">Read the issue</span>
+        </span>
+        <span class="bib-issue__pic"><img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/crepes-erabliere-photo.webp" width="1000" height="682" alt="Golden crêpes soaked in maple syrup on a white plate" loading="lazy"></span>
       </a></li>
-      <!-- Issue 04: photo = pets de sœur (listed as cinnamon rolls), Kate Trifo, Pexels (free Pexels licence, no credit
-           required), pastries cut out (no plate), slightly warmed. https://www.pexels.com/photo/cinnamon-rolls-on-white-plate-4610166/ -->
-      <li><a class="bib-issue bib-issue--almond" href="../assets/newsletters/issue-04.pdf" target="_blank" rel="noopener noreferrer">
-        <img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/pets-de-soeur.webp" width="700" height="834" alt="A pile of pets de sœur, swirled brown-sugar pastries" loading="lazy">
-        <span class="bib-issue__swatch"></span>
-        <span class="bib-issue__label"><span class="bib-issue__num">Issue 04</span><span class="bib-issue__name">Pets de sœur</span></span>
+      <!-- Issue 04: Photo = pets de sœur (listed as cinnamon rolls), Kate Trifo, Pexels (free Pexels licence, no credit
+           required), cropped around the plate. https://www.pexels.com/photo/cinnamon-rolls-on-white-plate-4610166/ -->
+      <li><a class="bib-issue bib-issue--latte" href="../assets/newsletters/issue-04.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="bib-issue__text">
+          <span class="bib-issue__num">Issue 04</span>
+          <span class="bib-issue__name">Pets de sœur</span>
+          <span class="bib-issue__btn">Read the issue</span>
+        </span>
+        <span class="bib-issue__pic"><img class="bib-issue__photo" draggable="false" src="../assets/img/newsletters/pets-de-soeur-photo.webp" width="1000" height="1091" alt="Pets de sœur, swirled brown-sugar pastries, on a white plate" loading="lazy"></span>
       </a></li>
     </ul>
   </section>

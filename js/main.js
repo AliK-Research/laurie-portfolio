@@ -99,33 +99,64 @@
     update();
   });
 
-  /* ---- Sections fade into view as you scroll (when scrolling down) ----
+  /* ---- Sections fade into view once, as you scroll down or when the page loads ----
      Only sections marked class="fade". Without JavaScript they are simply visible. */
   const fading = document.querySelectorAll(".fade");
   if (fading.length && document.documentElement.classList.contains("fade-ready")) {
-    // Fades in when a section comes up from below (scrolling down).
-    // A section that leaves through the bottom of the screen is reset, so it fades in
-    // again next time you scroll down to it; one that leaves through the top stays
-    // visible, so scrolling back up shows it straight away, with no fade.
-    // Shown at once, without fading (a section above the screen, reached by scrolling up)
+    // Each section fades in ONCE, the first time it comes into view (scrolling down, or right
+    // after the page loads/reloads), then stays: it is never hidden again, so scrolling back up
+    // or down past it shows it straight away.
+    // Shown at once, without fading (a section above the screen, e.g. a reload lower down the page)
     const showNow = (el) => {
-      if (el.classList.contains("is-visible")) return;
       el.classList.add("fade-instant", "is-visible");
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("fade-instant")));
     };
     const seen = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const box = entry.boundingClientRect;
-        // Above the screen (e.g. arrived lower down the page): visible straight away
-        if (box.top < 0 && (entry.isIntersecting || box.bottom <= 0)) showNow(entry.target);
-        else if (entry.intersectionRatio >= 0.12) entry.target.classList.add("is-visible");
-        // Reset once (almost) all of it is below the screen. "Almost": at the top of the page
-        // About Me starts right at the bottom edge, and depending on the screen a thin
-        // sliver of it can still show there, so it would never count as gone.
-        else if (entry.intersectionRatio < 0.05 && entry.boundingClientRect.top > 0) entry.target.classList.remove("is-visible");
+        let done = false;
+        if (box.top < 0 && (entry.isIntersecting || box.bottom <= 0)) { showNow(entry.target); done = true; }
+        else if (entry.intersectionRatio >= 0.12) { entry.target.classList.add("is-visible"); done = true; }
+        if (done) seen.unobserve(entry.target);       // shown for good: stop watching it
       });
-    }, { threshold: [0, 0.05, 0.12] });
+    }, { threshold: [0, 0.12] });
     fading.forEach((el) => seen.observe(el));
+  }
+
+  /* ---- La bibitte à sucre: the caramel photo belongs to the title screen ----
+     The photo scrolls up with the page, pushed by the Newsletter under it (CSS). This script only:
+     - keeps the strip behind the bar lined up with the photo while it is being pushed up (--push),
+     - makes that strip turn cream exactly at the photo's bottom edge (--cut), so as the edge passes behind
+       the bar it is photo above the edge and cream below it, never a sudden jump, and
+     - once the photo's edge passes the middle of the bar, adds body class "bib-light": the bar turns dark brown.
+       Back on the photo, it turns white again. */
+  const bibPhoto = document.querySelector(".bibitte .bib-hero__photo");
+  const bibStrip = document.querySelector(".bib-barbg");
+  const bibPill = document.querySelector(".bib-pill");
+  if (bibPhoto) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const box = bibPhoto.getBoundingClientRect();
+      // how far the photo has moved: up as you scroll, and also DOWN when the page stretches past the top
+      // (the bounce on Mac/iPhone), so the strip behind the bar never comes apart from the photo
+      const push = box.top;
+      if (bibStrip) {
+        // At the very top nothing is under the bar yet, so the strip is switched off. This also covers the
+        // bounce when you pull past the top (Mac/iPhone): browsers don't report that movement, so a strip
+        // left on would stay put while the photo moves down, showing the photo twice.
+        bibStrip.classList.toggle("is-off", scrollY <= 1);
+        bibStrip.style.setProperty("--push", push + "px");
+        bibStrip.style.setProperty("--cut", Math.max(0, box.bottom) + "px");   // where the photo ends, from the top of the screen
+      }
+      // the bar turns dark brown once the photo's edge has passed its middle
+      const pillBox = bibPill ? bibPill.getBoundingClientRect() : { top: 0, bottom: 60 };
+      document.body.classList.toggle("bib-light", box.bottom <= (pillBox.top + pillBox.bottom) / 2);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    update();
   }
 
   /* ---- Contact form: send it without leaving the page ----
