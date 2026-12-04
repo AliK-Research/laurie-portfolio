@@ -175,6 +175,151 @@
     }
   }
 
+  /* ---- La bibitte à sucre: Newsletter cards ----
+     As many whole cards side by side as fit (up to 4), spread across the whole width, issue 1 on the far
+     left. Every 3 seconds they all move one step to the left like a belt, round and round: the card on the
+     left slides off the edge while the next one slides in from the right (no card ever jumps across where
+     you can see it). For that, the cards are copied once (the copies are hidden from screen readers and Tab).
+     Phones (room for one): one card in the middle, the next ones peeking in, moving the same way.
+     < > and dragging with a finger (or the mouse) move them; clicking any card you can see opens its issue. It waits while the mouse is
+     over the cards, while something in it has keyboard focus, while the tab is hidden or the cards are off
+     screen, and doesn't move on its own when the reader prefers reduced motion.
+     Each card gets --pos (its place, in card steps from the middle); CSS does the moving. */
+  const carousel = document.querySelector(".bib-carousel");
+  if (carousel) {
+    const list = carousel.querySelector(".bib-issues");
+    const originals = [...list.querySelectorAll(".bib-issue")];
+    const n = originals.length;
+    const controls = carousel.querySelector(".bib-carousel__controls");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // the copies, so a card can leave on the left while "the same" card arrives on the right
+    const copies = n > 1 ? originals.map((card) => {
+      const copy = card.cloneNode(true);
+      copy.classList.add("is-copy");
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelector("a").setAttribute("tabindex", "-1");
+      copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      list.appendChild(copy);
+      return copy;
+    }) : [];
+    const items = originals.concat(copies);
+    const N = items.length;
+    let wide, active, slots = 0;
+    let hovered = false, focused = false, visible = true;
+    const where = items.map(() => 0);
+
+    // How many whole cards fit side by side (at least 14rem each, 1.5rem apart, 3.5rem kept for each < >), up to 4
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const fit = () => Math.max(1, Math.min(4, n, Math.floor((carousel.clientWidth - 7 * rem + 1.5 * rem) / (15.5 * rem))));
+
+    // place in the line: wide = 0, 1, 2… from the left (-1 = just past the left edge, "slots" and up = waiting
+    // past the right edge); phones = 0 in the middle, -1 left, 1 right
+    const posOf = (j) => {
+      let p = (((j - active) % N) + N) % N;
+      if (wide) { if (p === N - 1) p = -1; }
+      else if (p > N / 2) p -= N;
+      return p;
+    };
+    const shown = (p) => (wide ? p >= 0 && p < slots : Math.abs(p) <= 1);
+    const offset = () => (wide ? -(slots - 1) / 2 : 0);   // centres the row of cards
+
+    const place = (item, p, animate) => {
+      item.classList.toggle("no-anim", !animate);
+      item.style.setProperty("--pos", p + offset());
+      item.classList.toggle("is-side", !wide && Math.abs(p) === 1);
+      item.classList.toggle("is-off", !shown(p));
+      if (item.classList.contains("is-copy")) return;   // copies stay hidden from screen readers and Tab
+      const link = item.querySelector("a");
+      if (shown(p)) { link.removeAttribute("tabindex"); item.removeAttribute("aria-hidden"); }
+      else { link.setAttribute("tabindex", "-1"); item.setAttribute("aria-hidden", "true"); }
+    };
+
+    // move by "steps" cards (1 = one to the left); a card going round the back always does it out of sight,
+    // so it just jumps, every other card slides
+    const go = (steps) => {
+      if (N < 2 || !steps) return;
+      active = (((active + steps) % N) + N) % N;
+      items.forEach((item, j) => {
+        const from = where[j], to = posOf(j);
+        where[j] = to;
+        place(item, to, to - from === -steps);
+      });
+    };
+
+    let timer = 0;
+    let dragging = false;
+    const tick = () => { if (!reduce && !hovered && !focused && !dragging && visible && !document.hidden) go(1); };
+    const restart = () => { clearInterval(timer); if (n > 1) timer = setInterval(tick, 3000); };   // faster (user)
+
+    const setup = () => {
+      slots = fit();
+      wide = slots > 1;
+      active = 0;                            // issue 1 starts whole: far left (wide) or in the middle (phones) (user)
+      carousel.classList.toggle("is-spread", wide);
+      carousel.style.setProperty("--slots", slots);
+      controls.hidden = n < 2;
+      items.forEach((item, j) => { where[j] = posOf(j); place(item, where[j], false); });
+      restart();
+    };
+    carousel.classList.add("is-on");
+    setup();
+    // when the window changes enough that a different number of cards fits, lay them out again
+    if ("ResizeObserver" in window) new ResizeObserver(() => { if (fit() !== slots) setup(); }).observe(carousel);
+
+    carousel.querySelector(".bib-carousel__prev").addEventListener("click", () => { go(-1); restart(); });
+    carousel.querySelector(".bib-carousel__next").addEventListener("click", () => { go(1); restart(); });
+
+    // Any card you can see opens its issue straight away when clicked (user); not after a drag
+    let startX = null, startY = 0, dx = 0, moved = false;
+    items.forEach((item) => item.querySelector("a").addEventListener("click", (e) => { if (moved) e.preventDefault(); }));
+
+    // Drag with a finger (or the mouse): the cards follow, then settle on the nearest card when let go (user)
+    const stepPx = () => {                    // the distance between two neighbouring cards, measured
+      const a = items[where.indexOf(0)], b = items[where.indexOf(1)];
+      if (!a || !b) return 300;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return Math.abs((rb.left + rb.right) / 2 - (ra.left + ra.right) / 2) || 300;
+    };
+    let step = 300;
+    list.addEventListener("pointerdown", (e) => {
+      if (N < 2 || (e.pointerType === "mouse" && e.button !== 0)) return;
+      startX = e.clientX; startY = e.clientY; dx = 0; moved = false; step = stepPx();
+    });
+    list.addEventListener("pointermove", (e) => {
+      if (startX === null) return;
+      const x = e.clientX - startX, y = e.clientY - startY;
+      if (!dragging) {
+        if (Math.abs(x) < 8 || Math.abs(x) < Math.abs(y)) return;   // a tap, or scrolling the page up / down
+        dragging = moved = true;
+        carousel.classList.add("is-dragging");
+        try { list.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      }
+      dx = Math.max(-1.4 * step, Math.min(1.4 * step, x));          // at most a card and a bit at a time
+      list.style.setProperty("--drag", dx + "px");
+    });
+    const endDrag = () => {
+      startX = null;
+      if (!dragging) return;
+      dragging = false;
+      carousel.classList.remove("is-dragging");
+      list.style.setProperty("--drag", "0px");
+      let steps = Math.round(-dx / step);
+      if (!steps && Math.abs(dx) > step * 0.15) steps = dx < 0 ? 1 : -1;   // a short flick still moves one card
+      go(steps);
+      restart();
+    };
+    list.addEventListener("pointerup", endDrag);
+    list.addEventListener("pointercancel", endDrag);
+
+    list.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovered = true; });
+    list.addEventListener("pointerleave", () => { hovered = false; });
+    carousel.addEventListener("focusin", () => { focused = true; });
+    carousel.addEventListener("focusout", (e) => { if (!carousel.contains(e.relatedTarget)) focused = false; });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(carousel);
+    }
+  }
+
   /* ---- Contact form: send it without leaving the page ----
      Posts to Web3Forms in the background (it emails the message to Laurie), then shows
      the thank-you note in place of the form. Never opens another page: if sending fails, a short note appears under
