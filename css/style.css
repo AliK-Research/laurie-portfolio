@@ -1381,13 +1381,32 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
   padding: 0;
 }
 .bib-hero__photo,
-.bibitte:has(.bib-hero__photo) .bib-barbg {
+.bibitte:has(.bib-hero__photo) .bib-barbg { background: #2b170b; }   /* dark caramel while the photos load */
+.bib-hero__photo { display: block; position: relative; overflow: hidden; height: var(--ph); }
+
+/* =========================================================
+   BIBITTE · TITLE SLIDESHOW
+   Five photos stacked on top of each other, in the title screen AND in the strip behind the bar (so the
+   strip keeps matching the photo underneath). js/main.js moves "is-on" to the next one every few seconds;
+   the opacity transition makes them cross-fade. Each photo is placed "cover" by hand from its own
+   width ÷ height (--ar), exactly like the old single photo, so both copies always line up.
+   To add one: put the .webp in assets/img/, add a class below, and a <span> in both places in bibitte/index.html.
+   ========================================================= */
+.bib-slide--vanilla   { --img: url("../assets/img/title-vanilla.webp");        --ar: .6675; }
+.bib-slide--cinnamon  { --img: url("../assets/img/title-cinnamon.webp");       --ar: .6667; }
+.bib-slide--meringue  { --img: url("../assets/img/title-meringue.webp");       --ar: .6667; }
+.bib-slide--chocolate { --img: url("../assets/img/title-chocolate.webp");      --ar: .6667; }
+.bib-slide--caramel   { --img: url("../assets/img/title-caramel-spread.webp"); --ar: .6673; }
+.bib-slide {
+  --sw: calc(max(100vw, var(--ph) * var(--ar)) * var(--pz));   /* this photo's width when it covers the title screen */
+  position: absolute; inset: 0;
   background:
-    linear-gradient(rgb(30 15 6 / .52), rgb(30 15 6 / .52)),
-    url("../assets/img/caramel.webp") calc((100vw - var(--pw)) / 2) calc((var(--ph) - var(--pw) / 1.4986) / 2 + var(--push, 0px)) / var(--pw) auto no-repeat,
-    #392010;                                        /* under the darkening this gives #2b170b, the page colour above the photo */
+    linear-gradient(rgb(30 15 6 / .52), rgb(30 15 6 / .52)),  /* darkened, so the white title stays readable */
+    var(--img) calc((100vw - var(--sw)) / 2) calc((var(--ph) - var(--sw) / var(--ar)) / 2 + var(--push, 0px)) / var(--sw) auto no-repeat;
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
 }
-.bib-hero__photo { display: block; height: var(--ph); }
+.bib-slide.is-on { opacity: 1; }
 /* Small facts along the bottom of the title screen, after squarespace.com's hero: three columns, a figure
    (Oranienbaum capitals) over a tiny label (Poppins); they fade in one after another, like theirs
    (1.2s each, starting 0.2s / 0.4s / 0.6s after the page opens). All placeholders for now. */

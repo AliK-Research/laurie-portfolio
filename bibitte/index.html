@@ -34,7 +34,13 @@
        "*Sweet Bug*" in the middle, the links on the right. It stays at the top as you scroll, always looking the same. -->
   <!-- A strip of the same caramel photo behind the bar, lined up exactly with the page's background, so it is
        invisible: whatever scrolls up under the bar fades out of sight instead of overlapping it. -->
-  <div class="bib-barbg" aria-hidden="true"></div>
+  <div class="bib-barbg" aria-hidden="true">
+    <span class="bib-slide bib-slide--vanilla is-on"></span>
+    <span class="bib-slide bib-slide--cinnamon"></span>
+    <span class="bib-slide bib-slide--meringue"></span>
+    <span class="bib-slide bib-slide--chocolate"></span>
+    <span class="bib-slide bib-slide--caramel"></span>
+  </div>
   <nav class="bib-pill" aria-label="La bibitte à sucre">
     <div class="bib-pill__names">
       <a class="bib-pill__me" href="../index.html">Laurie Legault</a><span class="bib-pill__sep" aria-hidden="true">|</span><a class="bib-pill__brand" href="#top">Sweet Bug</a>
@@ -50,9 +56,17 @@
   <!-- First screen, after the brand concept: the caramel photo (darkened) filling the screen, the name in
        tall white capitals (Oranienbaum), centred, with "*Sweet Bug*" (Poppins) underneath. -->
   <header class="bib-hero" id="top">
-    <!-- The caramel photo of the title screen: the Newsletter coming up underneath pushes it up and off
-         the screen as you scroll (css/style.css) -->
-    <div class="bib-hero__photo" aria-hidden="true"></div>
+    <!-- The title screen's photos: five dessert close-ups that cross-fade one into the next every few seconds
+         (js/main.js). The Newsletter coming up underneath pushes them up and off the screen as you scroll.
+         To add a photo: copy one line here AND in the strip behind the bar (above), then add its class in
+         css/style.css ("BIBITTE · TITLE SLIDESHOW"). Without JavaScript the first one simply stays. -->
+    <div class="bib-hero__photo" aria-hidden="true">
+      <span class="bib-slide bib-slide--vanilla is-on"></span>
+      <span class="bib-slide bib-slide--cinnamon"></span>
+      <span class="bib-slide bib-slide--meringue"></span>
+      <span class="bib-slide bib-slide--chocolate"></span>
+      <span class="bib-slide bib-slide--caramel"></span>
+    </div>
     <h1 class="bib-hero__title">
       <span class="bib-hero__line">La bibitte à</span>
       <span class="bib-hero__line">Sucre</span>

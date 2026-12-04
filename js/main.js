@@ -157,6 +157,22 @@
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
     update();
+
+    /* Title slideshow: every 5 seconds the next photo cross-fades in (CSS does the fade), in the title screen
+       and in the strip behind the bar at the same moment. Pauses while the tab is hidden. */
+    const heroSlides = [...bibPhoto.querySelectorAll(".bib-slide")];
+    const stripSlides = bibStrip ? [...bibStrip.querySelectorAll(".bib-slide")] : [];
+    if (heroSlides.length > 1) {
+      let current = 0;
+      const show = (i) => {
+        [heroSlides, stripSlides].forEach((set) => set.forEach((s, n) => s.classList.toggle("is-on", n === i)));
+      };
+      setInterval(() => {
+        if (document.hidden) return;
+        current = (current + 1) % heroSlides.length;
+        show(current);
+      }, 5000);
+    }
   }
 
   /* ---- Contact form: send it without leaving the page ----
