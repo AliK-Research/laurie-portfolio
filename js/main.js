@@ -225,7 +225,9 @@
 
     const place = (item, p, animate) => {
       item.classList.toggle("no-anim", !animate);
-      item.style.setProperty("--pos", p + offset());
+      // wide: cards waiting past an edge sit half a step further out, so not even a sliver shows
+      const out = wide && !shown(p) ? (p < 0 ? -0.5 : 0.5) : 0;
+      item.style.setProperty("--pos", p + offset() + out);
       item.classList.toggle("is-side", !wide && Math.abs(p) === 1);
       item.classList.toggle("is-off", !shown(p));
       if (item.classList.contains("is-copy")) return;   // copies stay hidden from screen readers and Tab
@@ -380,6 +382,50 @@
         button.disabled = false;
         button.textContent = "Send";
         if (failed) failed.hidden = false;
+      }
+    });
+  }
+
+  /* ---- Bibitte: get the newsletter by email (#signup) ----
+     Sends the address to Web3Forms in the background (it emails it to Laurie), then shows the thank-you line
+     in place of the form. A missing or malformed address, or a failed send, shows a short red note.
+     On this computer (file or localhost) nothing is sent: the thank-you line just shows, for previewing. */
+  const signup = document.querySelector(".bib-signup__form");
+  const signedUp = document.querySelector(".bib-signup__sent");
+  if (signup && signedUp && window.fetch) {
+    const field = signup.querySelector('input[type="email"]');
+    const button = signup.querySelector('button[type="submit"]');
+    const note = signup.querySelector(".bib-signup__note");
+    const label = button.textContent;
+    const say = (text) => { note.textContent = text; note.hidden = !text; };
+    const valid = () => field.value.trim() !== "" && field.checkValidity();
+    signup.noValidate = true;   // our own short note instead of the browser's pop-up
+    field.addEventListener("input", () => {
+      if (!note.hidden && valid()) { say(""); field.setAttribute("aria-invalid", "false"); }
+    });
+    const showDone = () => { signup.hidden = true; signedUp.hidden = false; signedUp.focus(); };
+    signup.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!valid()) {
+        field.setAttribute("aria-invalid", "true");
+        say(field.value.trim() ? "Please check your email address." : "Please enter your email address.");
+        field.focus();
+        return;
+      }
+      field.setAttribute("aria-invalid", "false");
+      say("");
+      if (location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) { showDone(); return; }
+      button.disabled = true;
+      button.textContent = "Sending…";
+      try {
+        const res = await fetch(signup.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(signup) });
+        const reply = await res.json().catch(() => ({}));
+        if (!res.ok || !reply.success) throw new Error(reply.message || String(res.status));
+        showDone();
+      } catch {
+        button.disabled = false;
+        button.textContent = label;
+        say("Sorry, that didn't go through. Please try again.");
       }
     });
   }

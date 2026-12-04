@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>La bibitte à sucre - Sweet bug</title>
-  <meta name="description" content="La bibitte à sucre (sweet bug): Laurie Legault’s newsletter and more.">
+  <title>La bibitte à sucre - *Sweet Bug*</title>
+  <meta name="description" content="La bibitte à sucre (*sweet bug*): Laurie Legault’s newsletter and more.">
   <meta name="theme-color" content="#2b170b">
   <meta name="color-scheme" content="light">
   <link rel="preload" href="../assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,19 +30,19 @@
   <!-- A strip of the same caramel photo behind the bar, lined up exactly with the page's background, so it is
        invisible: whatever scrolls up under the bar fades out of sight instead of overlapping it. -->
   <div class="bib-barbg" aria-hidden="true">
-    <span class="bib-slide bib-slide--vanilla is-on"></span>
+    <span class="bib-slide bib-slide--caramel is-on"></span>
+    <span class="bib-slide bib-slide--vanilla"></span>
     <span class="bib-slide bib-slide--cinnamon"></span>
     <span class="bib-slide bib-slide--meringue"></span>
     <span class="bib-slide bib-slide--chocolate"></span>
-    <span class="bib-slide bib-slide--caramel"></span>
   </div>
   <nav class="bib-pill" aria-label="La bibitte à sucre">
     <div class="bib-pill__names">
-      <a class="bib-pill__me" href="../index.html">Laurie Legault</a><span class="bib-pill__sep" aria-hidden="true">|</span><a class="bib-pill__brand" href="#top">Sweet Bug</a>
+      <a class="bib-pill__me" href="../index.html">Laurie Legault</a><span class="bib-pill__sep" aria-hidden="true">|</span><a class="bib-pill__brand" href="#top">*Sweet Bug*</a>
     </div>
     <ul class="bib-pill__links">
       <li><a href="#top" aria-current="page">Home</a></li>
-      <li><a href="#newsletter">Newsletter</a></li>
+      <li><a href="#newsletter">Newsletters</a></li>
       <li><a href="paid-content.html">Paid content</a></li>
       <li><a href="#about">About Us</a></li>
     </ul>
@@ -51,22 +51,30 @@
   <!-- First screen, after the brand concept: the caramel photo (darkened) filling the screen, the name in
        tall white capitals (Oranienbaum), centred, with "*Sweet Bug*" (Poppins) underneath. -->
   <header class="bib-hero" id="top">
-    <!-- The title screen's photos: five dessert close-ups that cross-fade one into the next every few seconds
+    <!-- The title screen's photos: five dessert close-ups that cross-fade one into the next every few seconds, starting with the caramel spread (user)
          (js/main.js). The Newsletter coming up underneath pushes them up and off the screen as you scroll.
          To add a photo: copy one line here AND in the strip behind the bar (above), then add its class in
          css/style.css ("BIBITTE · TITLE SLIDESHOW"). Without JavaScript the first one simply stays. -->
     <div class="bib-hero__photo" aria-hidden="true">
-      <span class="bib-slide bib-slide--vanilla is-on"></span>
+      <span class="bib-slide bib-slide--caramel is-on"></span>
+      <span class="bib-slide bib-slide--vanilla"></span>
       <span class="bib-slide bib-slide--cinnamon"></span>
       <span class="bib-slide bib-slide--meringue"></span>
       <span class="bib-slide bib-slide--chocolate"></span>
-      <span class="bib-slide bib-slide--caramel"></span>
     </div>
-    <h1 class="bib-hero__title">
+    <div class="bib-hero__text">
+      <h1 class="bib-hero__title">
       <span class="bib-hero__line">La bibitte à</span>
       <span class="bib-hero__line">Sucre</span>
       <span class="bib-hero__sub"><span class="bib-hero__sweet"><span aria-hidden="true">*</span>Sweet Bug<span aria-hidden="true">*</span></span></span>
     </h1>
+      <!-- Sign in / Subscribe under the title (user): "Sign in" goes down to the email box in the Newsletters
+           section (#signup) to get the newsletter by email; "Subscribe" goes to "Become a patron" on the Paid content page. -->
+      <p class="bib-hero__actions">
+        <a class="bib-hero__btn" href="#signup">Sign in</a>
+        <a class="bib-hero__btn bib-hero__btn--solid" href="paid-content.html#patron">Subscribe</a>
+      </p>
+    </div>
   </header>
 
 
@@ -75,13 +83,34 @@
   <section class="bib-news fade" id="newsletter" aria-labelledby="newsletter-title">
     <div class="bib-news__head">
       <div>
-        <h2 class="bib-h2" id="newsletter-title">Newsletter</h2>
+        <h2 class="bib-h2" id="newsletter-title">Newsletters</h2>
         <!-- TODO (placeholder): what the newsletter is about and how often it comes out -->
         <p class="bib-lead placeholder">Placeholder</p>
       </div>
-      <!-- TODO: pick a newsletter service (e.g. Substack, Buttondown) and turn this into its sign-up button/form.
-           Its domain will need adding to _headers (form-action / connect-src). -->
-      <p class="bib-news__soon">Sign-up coming soon</p>
+      <!-- GET THE NEWSLETTER BY EMAIL ("Sign in" on the title screen comes here). Sent by Web3Forms, like the contact
+           form on Laurie's portfolio: each address is emailed to Laurie with the subject "New newsletter sign-up", and
+           she adds it to her list. "botcheck" is a hidden spam trap. js/main.js sends it without leaving the page and
+           shows the thank-you line; without JavaScript it goes to Web3Forms, then to thanks.html.
+           (When testing on this computer nothing is sent: the thank-you line simply shows.)
+           Later, if Laurie picks a newsletter service (Substack, Buttondown…), swap this form for its sign-up form
+           and add its domain to _headers (form-action / connect-src). -->
+      <div class="bib-signup" id="signup">
+        <form class="bib-signup__form" name="newsletter" method="POST" action="https://api.web3forms.com/submit">
+          <input type="hidden" name="access_key" value="e7557c56-b1d2-4d3a-9ac9-1337c833900e">
+          <input type="hidden" name="subject" value="New newsletter sign-up (La bibitte à sucre)">
+          <input type="hidden" name="from_name" value="La bibitte à sucre — website">
+          <input type="hidden" name="message" value="Please send the newsletter to this address.">
+          <input type="hidden" name="redirect" value="https://laurie-legault.netlify.app/thanks.html">
+          <p class="visually-hidden"><label>Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+          <label class="bib-signup__label" for="ns-email">Get the newsletter by email</label>
+          <span class="bib-signup__row">
+            <input id="ns-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="Your email" required>
+            <button type="submit">Sign me up</button>
+          </span>
+          <p class="bib-signup__note" role="alert" hidden></p>
+        </form>
+        <p class="bib-signup__sent" role="status" tabindex="-1" hidden>Thank you! The next issue will come to your inbox.</p>
+      </div>
     </div>
     <!-- THE ISSUES, as a row of cream cards over chocolate (after the user's inspiration picture: a big card in the
          middle, the next ones peeking out on each side). Every few seconds the cards slide to the left on their own;
@@ -95,25 +124,25 @@
       <ul class="bib-issues">
         <!-- Issue 01: Pouding Chômeur de Mami Picot. Photo supplied by the user (2026-12-04). Photographer / permission: to confirm. -->
         <li class="bib-issue" aria-roledescription="slide" aria-label="1 of 4"><a class="bib-issue__card" href="issue-01.html">
-          <span class="bib-issue__brand">Sweet<br>Bug</span>
+          <span class="bib-issue__brand">*Sweet<br>Bug*</span>
           <span class="bib-issue__name">Pouding Chômeur <em>de Mami Picot</em></span>
           <span class="bib-issue__pic"><img class="bib-issue__photo bib-issue__photo--pos-low" draggable="false" src="../assets/img/newsletters/pouding-chomeur-mami-picot.webp" width="1000" height="1414" alt="A square of pouding chômeur topped with a scoop of vanilla ice cream, caramel sauce pouring over it, on a dark plate" loading="lazy"></span>
         </a></li>
         <!-- Issue 02: Beignes à l’ancienne de Mémère Guindon. Photo supplied by the user (2026-12-04). Photographer / permission: to confirm. -->
         <li class="bib-issue" aria-roledescription="slide" aria-label="2 of 4"><a class="bib-issue__card" href="issue-02.html">
-          <span class="bib-issue__brand">Sweet<br>Bug</span>
+          <span class="bib-issue__brand">*Sweet<br>Bug*</span>
           <span class="bib-issue__name">Beignes à l’ancienne <em>de Mémère Guindon</em></span>
           <span class="bib-issue__pic"><img class="bib-issue__photo bib-issue__photo--pos-mid" draggable="false" src="../assets/img/newsletters/beignes-memere-guindon.webp" width="1000" height="1250" alt="Sugar-dusted old-fashioned doughnuts stacked on a dark plate" loading="lazy"></span>
         </a></li>
         <!-- Issue 03: Pets de Sœurs de Tante Lyne. Photo supplied by the user (2026-12-04). It carries the credit "© Maras Wunderland" at the bottom: the frame is set to keep that credit in view (pos-bottom). Permission: to confirm. -->
         <li class="bib-issue" aria-roledescription="slide" aria-label="3 of 4"><a class="bib-issue__card" href="issue-03.html">
-          <span class="bib-issue__brand">Sweet<br>Bug</span>
+          <span class="bib-issue__brand">*Sweet<br>Bug*</span>
           <span class="bib-issue__name">Pets de Sœurs <em>de Tante Lyne</em></span>
           <span class="bib-issue__pic"><img class="bib-issue__photo bib-issue__photo--pos-bottom" draggable="false" src="../assets/img/newsletters/pets-de-soeurs-tante-lyne.webp" width="700" height="1050" alt="Pets de Sœurs, swirled cinnamon pastries, on a wire cooling rack, seen from above" loading="lazy"></span>
         </a></li>
         <!-- Issue 04: Beurre de Pomme de Tante Ann. Photo supplied by the user (2026-12-04). Photographer / permission: to confirm. -->
         <li class="bib-issue" aria-roledescription="slide" aria-label="4 of 4"><a class="bib-issue__card" href="issue-04.html">
-          <span class="bib-issue__brand">Sweet<br>Bug</span>
+          <span class="bib-issue__brand">*Sweet<br>Bug*</span>
           <span class="bib-issue__name">Beurre de Pomme <em>de Tante Ann</em></span>
           <span class="bib-issue__pic"><img class="bib-issue__photo bib-issue__photo--pos-mid" draggable="false" src="../assets/img/newsletters/beurre-de-pomme-tante-ann.webp" width="1000" height="1499" alt="A glass jar of beurre de pomme on an old wooden table, with a knife, a linen cloth and a basket of bread" loading="lazy"></span>
         </a></li>
@@ -165,7 +194,7 @@
     <div class="bib-pop__actions">
       <a class="bib-pop__btn" href="paid-content.html">Become a patron</a>
     </div>
-    <p class="bib-pop__free">Just want the newsletter? <a class="bib-pop__free-link" href="#newsletter">Subscribe for&nbsp;free</a></p>
+    <p class="bib-pop__free">Just want the newsletter? <a class="bib-pop__free-link" href="#signup">Subscribe for&nbsp;free</a></p>
     <div class="bib-pop__actions bib-pop__actions--last">
       <button class="bib-pop__later" type="button">Maybe later</button>
     </div>

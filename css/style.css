@@ -1412,13 +1412,40 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 }
 .bib-slide.is-on { opacity: 1; }
 
-/* the title sits on top of the photo (pulled up over it), centred in the space under the bar, and scrolls normally */
-.bibitte .bib-hero__title {
+/* the title (and the Sign in / Subscribe buttons) sit on top of the photo (pulled up over it), centred in the space under the bar, and scroll normally */
+.bibitte .bib-hero__text {
   position: relative; margin-top: calc(-1 * var(--ph));
   height: 100vh; height: 100svh;
   display: flex; flex-direction: column; justify-content: center;
   padding: var(--nav-h) 5.8% 22vh;                 /* the bottom padding lifts the title above the middle */
 }
+/* Sign in / Subscribe under the title (user): two wide buttons, rounded like the bar.
+   "Sign in" is an outline, "Subscribe" is filled cream so it reads as the main one. */
+.bib-hero__actions {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.8rem, 2vw, 1.4rem);
+  margin: clamp(4.5rem, 10vw, 7.5rem) 0 0;            /* more room under the title (user, twice) */
+  animation: bib-rise .6s cubic-bezier(.23, 1, .32, 1) .45s both;
+}
+.bib-hero__btn {
+  min-width: min(15rem, 40vw);
+  padding: clamp(.85rem, 1.4vw, 1.1rem) 2rem;
+  border: 1.5px solid rgb(255 255 255 / .9); border-radius: 999px;
+  font-family: var(--bib-font); font-weight: 400; font-size: clamp(.85rem, .7rem + .4vw, 1.05rem);
+  letter-spacing: .18em; text-transform: uppercase; text-align: center; text-decoration: none;
+  color: #fff; background: rgb(30 15 6 / .18);
+  transition: background-color .25s ease, border-color .25s ease;
+}
+/* the text NEVER changes colour (user): only the fill behind it gets a touch lighter (Sign in) or darker (Subscribe) */
+.bibitte .bib-hero__btn, .bibitte .bib-hero__btn:visited, .bibitte .bib-hero__btn:hover,
+.bibitte .bib-hero__btn:focus, .bibitte .bib-hero__btn:active { color: #fff; }
+.bibitte .bib-hero__btn--solid, .bibitte .bib-hero__btn--solid:visited, .bibitte .bib-hero__btn--solid:hover,
+.bibitte .bib-hero__btn--solid:focus, .bibitte .bib-hero__btn--solid:active { color: var(--bib-brown); }
+.bib-hero__btn:hover, .bib-hero__btn:focus-visible { background: rgb(255 255 255 / .16); }
+.bib-hero__btn--solid { background: var(--bib-cream-bg); border-color: var(--bib-cream-bg); color: var(--bib-brown); }
+.bib-hero__btn--solid:hover, .bib-hero__btn--solid:focus-visible { background: #ebe1d3; border-color: #ebe1d3; }
+.bib-hero__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bib-hero__actions { animation-name: bib-appear; } .bib-hero__btn { transition: none; } }
+
 .bibitte .bib-news, .bibitte .bib-band, .bibitte .bib-foot { background: none; }
 
 /* Headings: like the name on the title page */
@@ -1525,34 +1552,47 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-paid__item .bib-lead { margin-top: .4rem; text-align: left; }
 
 /* =========================================================
-   BIBITTE · ISSUE PAGE (bibitte/issue-01.html …): every newsletter issue has its own page, all in the same
-   format as Paid content: compact header, then the photo on the left and the recipe on the right
-   (photo on top on phones), then links to the previous / next issue.
+   BIBITTE · ISSUE PAGE (blog) — bibitte/issue-01.html …: every newsletter issue is a blog post in the
+   same style as the blog on Laurie's portfolio (.journal, more-about-me.html): one centred column,
+   "← Back" in small spaced capitals, a big centred title, an intro, then the photo and the recipe.
+   Here in the Bibitte look: warm cream page, dark brown Jost, the bar already brown (body.bib-light).
    ========================================================= */
-.bib-issue-page__kicker { margin: 0 0 .8rem; color: rgb(255 255 255 / .85); font-size: .9rem; letter-spacing: .04em; }
-.bib-issue-page__kicker a { color: #fff; }
-.bib-issue-page__title { text-transform: none; letter-spacing: .02em; }      /* recipe names keep their capitals */
-.bib-issue-page__title em { font-style: italic; }
-.bib-issue-page {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start;
-  max-width: 80rem; margin: 0 auto; padding: 0 5.8%;
+.bibitte.bib-blog-page::after { opacity: 1; }        /* warm cream over the whole page (no caramel photo) */
+.bib-blog {
+  padding: calc(var(--nav-h) + clamp(2.5rem, 7vh, 4.5rem)) var(--gutter) clamp(3rem, 8vh, 5rem);
+  color: var(--bib-brown);
 }
-.bib-issue-page__pic { margin: 0; position: sticky; top: calc(var(--nav-h) + 1.5rem); }
-.bib-issue-page__pic img { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: cover; border-radius: 1.25rem; }
-.bib-issue-page__text .bib-lead { margin-top: 0; text-align: left; }
-.bib-issue-page__text .bib-paid__name { margin-top: 2rem; }
-.bib-issue-page__list { margin: .8rem 0 0; padding-left: 1.3rem; color: #fff; line-height: 1.7; }
-.bib-issue-page__list .placeholder { color: rgb(255 255 255 / .78); }
-.bib-issue-page__nav {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1rem;
-  max-width: 80rem; margin: clamp(2.5rem, 6vh, 4rem) auto clamp(2rem, 5vh, 3rem); padding: 0 5.8%;
+.bib-blog__inner { max-width: 38rem; margin: 0 auto; }
+.bib-blog__meta { margin: 0; text-align: center; font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--bib-brown-soft); }
+.bib-blog__title {
+  margin: .5rem 0 1rem; text-align: center;
+  font-weight: 300; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.8rem); line-height: 1.05; letter-spacing: .01em;
 }
-.bib-issue-page__nav .bib-card__more { margin-top: 0; }
-@media (max-width: 48rem) {
-  .bib-issue-page { grid-template-columns: 1fr; }
-  .bib-issue-page__pic { position: static; }
-  .bib-issue-page__pic img { max-height: 60vh; }
+.bib-blog__title em { font-style: italic; }
+.bib-blog__intro { margin: 0 auto 2.5rem; max-width: 30rem; text-align: center; font-size: 1rem; line-height: 1.7; }
+.bib-blog .placeholder { color: var(--bib-brown-soft); }
+.bib-blog__img { margin: 0 0 2.5rem; }
+.bib-blog__img img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: cover; border-radius: 1rem; }
+.bib-blog__body { font-size: 1rem; line-height: 1.75; }
+.bib-blog__soon { margin: clamp(2rem, 5vh, 3rem) 0 clamp(2.5rem, 6vh, 3.5rem); text-align: center; font-weight: 300; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.3; color: var(--bib-brown); }   /* issues not written yet (user) */
+.bib-blog__body h2 {
+  margin: 2.2rem 0 .8rem; text-align: center; font-family: var(--bib-font); font-style: normal;
+  font-weight: 300; font-size: clamp(1.3rem, 1.1rem + .6vw, 1.6rem); letter-spacing: .14em; text-transform: uppercase;
 }
+.bib-blog__body h2:first-child { margin-top: 0; }
+.bib-blog__body ul, .bib-blog__body ol { margin: 0; padding-left: 1.3rem; }
+.bib-blog__body li + li { margin-top: .3rem; }
+/* previous / next, under a fine line */
+.bib-blog__nav {
+  display: flex; justify-content: space-between; gap: 1.5rem;
+  margin-top: clamp(3rem, 8vh, 4.5rem); padding-top: 1.5rem; border-top: 1px solid rgb(58 36 20 / .25);
+}
+.bib-blog__nav a { display: flex; flex-direction: column; gap: .35rem; max-width: 48%; color: inherit; text-decoration: none; line-height: 1.3; }
+.bib-blog__nav a:last-child { text-align: right; align-items: flex-end; }
+.bib-blog__nav a:hover, .bib-blog__nav a:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
+.bib-blog__dir { font-size: .68rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--bib-brown-soft); }
+.bib-blog-page .bib-foot { color: var(--bib-brown); border-top-color: rgb(58 36 20 / .25); }
+.bib-blog-page .bib-foot a { color: var(--bib-brown); }
 
 /* The video card: 16:9, outlined like the bar */
 .bib-video__open {
@@ -1652,8 +1692,36 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte .bib-news__head .bib-h2::after { margin-left: 0; }
 .bibitte .bib-news__head .bib-lead { margin-top: .9rem; }
 .bib-news__soon { margin: 0 0 .3rem; font-size: .9rem; font-weight: 500; color: rgb(255 255 255 / .85); }
+/* Get the newsletter by email (#signup, where "Sign in" on the title screen leads): an email box and a
+   button, rounded like the bar; brown on the cream. The text never changes colour on hover (user). */
+.bib-signup { flex: 0 1 28rem; scroll-margin-top: calc(var(--nav-h) + 2.5rem); font-family: var(--bib-font); color: var(--bib-brown); }
+.bib-signup__form { margin: 0; }
+.bib-signup__label { display: block; margin: 0 0 .6rem 1.2rem; font-size: .75rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--bib-brown-soft); }
+.bib-signup__row { display: flex; gap: .6rem; }
+.bib-signup input[type="email"] {
+  flex: 1 1 auto; min-width: 0; padding: .8rem 1.2rem;
+  border: 1.5px solid rgb(58 36 20 / .55); border-radius: 999px; background: transparent;
+  font-family: var(--bib-font); font-size: 1rem; color: var(--bib-brown);
+}
+.bib-signup input[type="email"]::placeholder { color: var(--bib-brown-soft); opacity: 1; }
+.bib-signup input[type="email"]:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 2px; }
+.bib-signup input[aria-invalid="true"] { border-color: #a3332b; }
+.bib-signup button {
+  flex: none; padding: .8rem 1.6rem; cursor: pointer;
+  border: 1.5px solid var(--bib-brown); border-radius: 999px; background: var(--bib-brown);
+  font-family: var(--bib-font); font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--bib-cream-bg); transition: background-color .25s ease;
+}
+.bib-signup button:hover, .bib-signup button:focus-visible { background: #553723; color: var(--bib-cream-bg); }   /* just a touch lighter */
+.bib-signup button:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 3px; }
+.bib-signup button:disabled { cursor: progress; opacity: .7; }
+.bib-signup__note { margin: .5rem 0 0 1.2rem; font-size: .85rem; color: #a3332b; }
+.bib-signup__sent { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+.bib-signup__sent:focus { outline: none; }
+@media (max-width: 30rem) { .bib-signup { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .bib-signup button { transition: none; } }
 
-/* The chocolate band behind the cards: the full width of the screen */
+/* The caramel band behind the cards: the full width of the screen */
 .bib-carousel {
   /* the middle card's width (made smaller again at the user's request; was up to 32rem, filling the band) */
   --card-w: clamp(14rem, 9rem + 16vw, 19rem);
@@ -1662,11 +1730,11 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
   position: relative;
   margin: clamp(2rem, 5vh, 3.25rem) calc(-1 * var(--gutter)) 0;
   padding: clamp(2.5rem, 7vh, 4.5rem) 0;              /* same top and bottom, so the < > sit level with the cards */
-  background: linear-gradient(rgb(30 15 6 / .25), rgb(30 15 6 / .25)), url("../assets/img/title-chocolate.webp") center / cover, #2b170b;
+  background: linear-gradient(rgb(30 15 6 / .25), rgb(30 15 6 / .25)), url("../assets/img/title-caramel-spread.webp") center / cover, #2b170b;   /* the caramel spread, like the first title photo (user) */
   overflow: hidden;
 }
-@media (min-aspect-ratio: 6/5) {   /* wide screens: the landscape copy of the chocolate, sharper */
-  .bib-carousel { background-image: linear-gradient(rgb(30 15 6 / .25), rgb(30 15 6 / .25)), url("../assets/img/title-chocolate-wide.webp"); }
+@media (min-aspect-ratio: 6/5) {   /* wide screens: the landscape copy of the caramel spread, sharper */
+  .bib-carousel { background-image: linear-gradient(rgb(30 15 6 / .25), rgb(30 15 6 / .25)), url("../assets/img/title-caramel-spread-wide.webp"); }
 }
 .bibitte .bib-news { padding-bottom: 0; }
 /* Room for two or more cards (js/main.js adds .is-spread and sets --slots = how many fit, up to 4): the

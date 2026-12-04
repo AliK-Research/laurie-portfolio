@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pouding Chômeur de Mami Picot - La bibitte à sucre</title>
-  <meta name="description" content="Newsletter issue 01 of La bibitte à sucre (sweet bug), by Laurie Legault: Pouding Chômeur de Mami Picot.">
-  <meta name="theme-color" content="#2b170b">
+  <meta name="description" content="Newsletter issue 01 of La bibitte à sucre (*sweet bug*), by Laurie Legault: Pouding Chômeur de Mami Picot.">
+  <meta name="theme-color" content="#faf5ee">
   <meta name="color-scheme" content="light">
   <link rel="preload" href="../assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
@@ -13,64 +13,60 @@
 </head>
 <!-- =====================================================
      LA BIBITTE À SUCRE — NEWSLETTER ISSUE 01: Pouding Chômeur de Mami Picot.
-     All four issue pages (issue-01.html … issue-04.html) have the SAME format, the same as the Paid content
-     page: the caramel photo behind the page, the white pill bar, a compact header, then the issue.
+     A blog post, in the same style as the blog on Laurie's portfolio (more-about-me.html): one centred
+     column on warm cream, a big centred title, an intro, then the photo and the
+     recipe following each other. All issue pages (issue-01.html …) have exactly this format.
      TO ADD AN ISSUE: copy this file to issue-05.html, change the name, the photo and the text, add its card
-     in index.html (Newsletter), and fix the "Previous / Next issue" links at the bottom of the neighbours.
-     Text marked "placeholder" is waiting for Laurie's words. Styles: "BIBITTE · ISSUE PAGE" in css/style.css.
+     in index.html (Newsletter), and fix the "Previous / Next" links at the bottom of the neighbours.
+     Text marked "placeholder" is waiting for Laurie's words. Styles: "BIBITTE · ISSUE PAGE (blog)" in css/style.css.
      ===================================================== -->
-<body class="bibitte">
+<body class="bibitte bib-light bib-blog-page">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="bib-barbg" aria-hidden="true"></div>
   <nav class="bib-pill" aria-label="La bibitte à sucre">
     <div class="bib-pill__names">
-      <a class="bib-pill__me" href="../index.html">Laurie Legault</a><span class="bib-pill__sep" aria-hidden="true">|</span><a class="bib-pill__brand" href="index.html">Sweet Bug</a>
+      <a class="bib-pill__me" href="../index.html">Laurie Legault</a><span class="bib-pill__sep" aria-hidden="true">|</span><a class="bib-pill__brand" href="index.html">*Sweet Bug*</a>
     </div>
     <ul class="bib-pill__links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="index.html#newsletter" aria-current="page">Newsletter</a></li>
+      <li><a href="index.html#newsletter" aria-current="page">Newsletters</a></li>
       <li><a href="paid-content.html">Paid content</a></li>
       <li><a href="index.html#about">About Us</a></li>
     </ul>
   </nav>
 
-  <header class="bib-sub" id="top">
-    <p class="bib-issue-page__kicker"><a href="index.html#newsletter">Newsletter</a> · Issue 01</p>
-    <h1 class="bib-sub__title bib-issue-page__title">Pouding Chômeur <em>de Mami Picot</em></h1>
-    <p class="bib-sub__line"><span class="bib-hero__sweet"><span aria-hidden="true">*</span>Sweet Bug<span aria-hidden="true">*</span></span><span class="bib-hero__rule" aria-hidden="true"></span></p>
-  </header>
+  <main class="bib-blog" id="main">
+    <article class="bib-blog__inner">
+      <p class="bib-blog__meta">Issue 01</p>
+      <h1 class="bib-blog__title">Pouding Chômeur <em>de Mami Picot</em></h1>
+      <!-- TODO (placeholder): Laurie's introduction to this recipe (the story, who it comes from) -->
+      <p class="bib-blog__intro placeholder">Placeholder</p>
 
-  <main id="main">
-    <!-- The photo on the left, the recipe on the right (the photo on top on phones). -->
-    <article class="bib-issue-page fade" aria-labelledby="top">
-      <figure class="bib-issue-page__pic">
+      <figure class="bib-blog__img fade">
         <img src="../assets/img/newsletters/pouding-chomeur-mami-picot.webp" width="1000" height="1414" alt="A square of pouding chômeur topped with a scoop of vanilla ice cream, caramel sauce pouring over it, on a dark plate">
       </figure>
-      <div class="bib-issue-page__text">
-        <!-- TODO (placeholder): Laurie's introduction to this recipe (the story, who it comes from) -->
-        <p class="bib-lead placeholder">Placeholder</p>
 
-        <h2 class="bib-paid__name">Ingredients</h2>
+      <div class="bib-blog__body fade">
+        <h2>Ingredients</h2>
         <!-- TODO (placeholder): the ingredients, one per <li> -->
-        <ul class="bib-issue-page__list">
+        <ul>
           <li class="placeholder">Placeholder</li>
         </ul>
 
-        <h2 class="bib-paid__name">Method</h2>
+        <h2>Method</h2>
         <!-- TODO (placeholder): the steps, one per <li> (they are numbered automatically) -->
-        <ol class="bib-issue-page__list">
+        <ol>
           <li class="placeholder">Placeholder</li>
         </ol>
       </div>
-    </article>
 
-    <!-- To the neighbouring issues, round and round -->
-    <nav class="bib-issue-page__nav fade" aria-label="Other issues">
-      <a class="bib-card__more" href="issue-04.html"><span aria-hidden="true">&lt;</span> Beurre de Pomme <em>de Tante Ann</em></a>
-      <a class="bib-card__more" href="index.html#newsletter">All issues</a>
-      <a class="bib-card__more" href="issue-02.html">Beignes à l’ancienne <em>de Mémère Guindon</em> <span aria-hidden="true">&gt;</span></a>
-    </nav>
+      <!-- To the neighbouring issues, round and round -->
+      <nav class="bib-blog__nav" aria-label="Other issues">
+        <a href="issue-04.html"><span class="bib-blog__dir">Previous</span>Beurre de Pomme <em>de Tante Ann</em></a>
+        <a href="issue-02.html"><span class="bib-blog__dir">Next</span>Beignes à l’ancienne <em>de Mémère Guindon</em></a>
+      </nav>
+    </article>
   </main>
 
   <footer class="colophon bib-foot fade">
