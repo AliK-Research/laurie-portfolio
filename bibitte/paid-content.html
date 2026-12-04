@@ -13,7 +13,7 @@
 </head>
 <!-- =====================================================
      LA BIBITTE À SUCRE — PAID CONTENT page: a secondary page in the Bibitte style (caramel photo behind the
-     page, the white pill bar, a compact header; videocast + zine side by side, an extra, then "Become a patron"). Styles: "BIBITTE" in
+     page, the white pill bar, a compact header; the two recipe videos side by side, an extra, then "Become a patron"). Styles: "BIBITTE" in
      css/style.css. Text marked "placeholder" is waiting for Laurie's words.
      ===================================================== -->
 <body class="bibitte">
@@ -28,7 +28,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="index.html#newsletter">Newsletters</a></li>
       <li><a href="paid-content.html" aria-current="page">Paid content</a></li>
-      <li><a href="index.html#about">About Us</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
   </nav>
 
@@ -46,7 +46,7 @@
 
   <main id="main">
     <!-- The two recipe videos (the first two newsletter recipes being made: Issue 01 pouding chômeur, Issue 02 croustade aux pommes),
-         one above the other, with the zine beside them (all stacked on phones) -->
+         side by side (stacked on phones). The zine was removed (user). -->
     <div class="bib-paid fade">
       <!-- VIDEOCAST. Hovering plays a short silent preview; clicking opens the full video in a player.
            TO ADD IT: put the files in assets/paid/ and fill in the three data- addresses below
@@ -56,7 +56,8 @@
            Until then the card shows "Coming soon" and does nothing when clicked.
            (Videos on this site are visible to everyone: for patrons-only, keep the full episode on Patreon
            and link to it instead.) -->
-      <section class="bib-paid__item bib-paid__item--video bib-paid__item--v1" aria-labelledby="video1-title">
+      <!-- This first video is also shown on the home page (Paid content, "Sneak peek"): keep its three data- addresses the same in both places. -->
+      <section class="bib-paid__item bib-paid__item--video bib-paid__item--v1" id="video1" aria-labelledby="video1-title">
         <div class="bib-video" data-preview="" data-full="" data-poster="">
           <button class="bib-video__open" type="button" aria-label="Play the pouding chômeur recipe video">
             <video class="bib-video__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -83,18 +84,6 @@
         <p class="bib-lead placeholder">Placeholder</p>
       </section>
 
-      <!-- ZINE. Clicking opens it (a PDF). TO ADD IT: replace assets/paid/zine.pdf (at least 16 pages) and
-           put its cover in assets/paid/zine-cover.webp, then swap the "Zine cover" box for
-           <img class="bib-zine__cover" src="../assets/paid/zine-cover.webp" width="…" height="…" alt="…">
-           assets/paid/zine.pdf is a "Coming soon" placeholder for now. -->
-      <section class="bib-paid__item bib-paid__item--zine" aria-labelledby="zine-title">
-        <a class="bib-zine" href="../assets/paid/zine.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read the zine (PDF)">
-          <span class="bib-zine__soon">Zine cover</span>
-        </a>
-        <h2 class="bib-paid__name" id="zine-title">Zine</h2>
-        <!-- TODO (placeholder): the zine's title and a line about it -->
-        <p class="bib-lead placeholder">Placeholder</p>
-      </section>
     </div>
 
     <!-- THE OTHER EXCLUSIVE CONTENT (to be decided by Laurie) -->

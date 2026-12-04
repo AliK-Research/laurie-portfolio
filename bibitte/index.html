@@ -9,9 +9,9 @@
   <meta name="color-scheme" content="light">
   <link rel="preload" href="../assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
-  <!-- Don't show the page until the last section exists, so a jump to #newsletter, #paid-content
-       or #about can happen before the first frame (as on the portfolio's home page) -->
-  <link rel="expect" href="#about" blocking="render">
+  <!-- Don't show the page until the last section exists, so a jump to #newsletter, #signup
+       or #paid-content can happen before the first frame (as on the portfolio's home page) -->
+  <link rel="expect" href="#paid-content" blocking="render">
   <script src="../js/reveal.js"></script>
 </head>
 <!-- =====================================================
@@ -31,10 +31,10 @@
        invisible: whatever scrolls up under the bar fades out of sight instead of overlapping it. -->
   <div class="bib-barbg" aria-hidden="true">
     <span class="bib-slide bib-slide--caramel is-on"></span>
-    <span class="bib-slide bib-slide--vanilla"></span>
     <span class="bib-slide bib-slide--cinnamon"></span>
     <span class="bib-slide bib-slide--meringue"></span>
     <span class="bib-slide bib-slide--chocolate"></span>
+    <span class="bib-slide bib-slide--berries"></span>
   </div>
   <nav class="bib-pill" aria-label="La bibitte à sucre">
     <div class="bib-pill__names">
@@ -44,7 +44,7 @@
       <li><a href="#top" aria-current="page">Home</a></li>
       <li><a href="#newsletter">Newsletters</a></li>
       <li><a href="paid-content.html">Paid content</a></li>
-      <li><a href="#about">About Us</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
   </nav>
 
@@ -57,10 +57,10 @@
          css/style.css ("BIBITTE · TITLE SLIDESHOW"). Without JavaScript the first one simply stays. -->
     <div class="bib-hero__photo" aria-hidden="true">
       <span class="bib-slide bib-slide--caramel is-on"></span>
-      <span class="bib-slide bib-slide--vanilla"></span>
       <span class="bib-slide bib-slide--cinnamon"></span>
       <span class="bib-slide bib-slide--meringue"></span>
       <span class="bib-slide bib-slide--chocolate"></span>
+      <span class="bib-slide bib-slide--berries"></span>
     </div>
     <div class="bib-hero__text">
       <h1 class="bib-hero__title">
@@ -84,8 +84,6 @@
     <div class="bib-news__head">
       <div>
         <h2 class="bib-h2" id="newsletter-title">Newsletters</h2>
-        <!-- TODO (placeholder): what the newsletter is about and how often it comes out -->
-        <p class="bib-lead placeholder">Placeholder</p>
       </div>
       <!-- GET THE NEWSLETTER BY EMAIL ("Sign in" on the title screen comes here). Sent by Web3Forms, like the contact
            form on Laurie's portfolio: each address is emailed to Laurie with the subject "New newsletter sign-up", and
@@ -120,29 +118,30 @@
          TO ADD AN ISSUE: make its page (copy an issue-NN.html), put the dessert photo (.webp, about 1000px wide,
          metadata stripped) in assets/img/newsletters/, then copy one <li> block below and change the text.
          The recipe name: the dish plain, "de …" in <em> (italic). The whole card is the link. -->
+    <div class="bib-news__band">
     <div class="bib-carousel" role="region" aria-roledescription="carousel" aria-label="Newsletter issues">
       <ul class="bib-issues">
         <!-- Issue 01: Pouding Chômeur de Mami Picot. Photo supplied by the user (2026-12-04). Photographer / permission: to confirm. -->
         <li class="bib-issue" aria-roledescription="slide" aria-label="1 of 4"><a class="bib-issue__card" href="issue-01.html">
-          <span class="bib-issue__brand">*Sweet<br>Bug*</span>
+          <span class="bib-issue__brand"><span class="bib-issue__word">Sweet</span><span class="bib-issue__word">Bug</span></span>
           <span class="bib-issue__name">Pouding Chômeur <em>de Mami Picot</em></span>
           <span class="bib-issue__pic"><img class="bib-issue__photo bib-issue__photo--pos-low" draggable="false" src="../assets/img/newsletters/pouding-chomeur-mami-picot.webp" width="1000" height="1414" alt="A square of pouding chômeur topped with a scoop of vanilla ice cream, caramel sauce pouring over it, on a dark plate" loading="lazy"></span>
         </a></li>
         <!-- Issue 02: Beignes à l’ancienne de Mémère Guindon. Photo supplied by the user (2026-12-04). Photographer / permission: to confirm. -->
         <li class="bib-issue" aria-roledescription="slide" aria-label="2 of 4"><a class="bib-issue__card" href="issue-02.html">
-          <span class="bib-issue__brand">*Sweet<br>Bug*</span>
+          <span class="bib-issue__brand"><span class="bib-issue__word">Sweet</span><span class="bib-issue__word">Bug</span></span>
           <span class="bib-issue__name">Beignes à l’ancienne <em>de Mémère Guindon</em></span>
           <span class="bib-issue__pic"><img class="bib-issue__photo bib-issue__photo--pos-mid" draggable="false" src="../assets/img/newsletters/beignes-memere-guindon.webp" width="1000" height="1250" alt="Sugar-dusted old-fashioned doughnuts stacked on a dark plate" loading="lazy"></span>
         </a></li>
         <!-- Issue 03: Pets de Sœurs de Tante Lyne. Photo supplied by the user (2026-12-04). It carries the credit "© Maras Wunderland" at the bottom: the frame is set to keep that credit in view (pos-bottom). Permission: to confirm. -->
         <li class="bib-issue" aria-roledescription="slide" aria-label="3 of 4"><a class="bib-issue__card" href="issue-03.html">
-          <span class="bib-issue__brand">*Sweet<br>Bug*</span>
+          <span class="bib-issue__brand"><span class="bib-issue__word">Sweet</span><span class="bib-issue__word">Bug</span></span>
           <span class="bib-issue__name">Pets de Sœurs <em>de Tante Lyne</em></span>
           <span class="bib-issue__pic"><img class="bib-issue__photo bib-issue__photo--pos-bottom" draggable="false" src="../assets/img/newsletters/pets-de-soeurs-tante-lyne.webp" width="700" height="1050" alt="Pets de Sœurs, swirled cinnamon pastries, on a wire cooling rack, seen from above" loading="lazy"></span>
         </a></li>
         <!-- Issue 04: Beurre de Pomme de Tante Ann. Photo supplied by the user (2026-12-04). Photographer / permission: to confirm. -->
         <li class="bib-issue" aria-roledescription="slide" aria-label="4 of 4"><a class="bib-issue__card" href="issue-04.html">
-          <span class="bib-issue__brand">*Sweet<br>Bug*</span>
+          <span class="bib-issue__brand"><span class="bib-issue__word">Sweet</span><span class="bib-issue__word">Bug</span></span>
           <span class="bib-issue__name">Beurre de Pomme <em>de Tante Ann</em></span>
           <span class="bib-issue__pic"><img class="bib-issue__photo bib-issue__photo--pos-mid" draggable="false" src="../assets/img/newsletters/beurre-de-pomme-tante-ann.webp" width="1000" height="1499" alt="A glass jar of beurre de pomme on an old wooden table, with a knife, a linen cloth and a basket of bread" loading="lazy"></span>
         </a></li>
@@ -152,28 +151,42 @@
         <button type="button" class="bib-carousel__btn bib-carousel__next" aria-label="Next issue"><span aria-hidden="true">&gt;</span></button>
       </div>
     </div>
+    <!-- Under the cards, on the same chocolate: the coming recipes (user). Change the names here each month. -->
+    <p class="bib-next"><span class="bib-next__lead">What to expect next month…</span><em>La croustade de pomme de Tante Do</em>, <em>La tarte au sucre de Tante Ghislaine</em>, <em>Pâté aux Framboises de Tante Francine</em> and many more.</p>
+    </div>
   </section>
 
-  <div class="bib-band">
-    <div class="bib-cards">
-      <!-- The whole card is a link to the Paid content page (the heading's link stretches over the card) -->
-      <section class="bib-card bib-card--link fade" id="paid-content" aria-labelledby="paid-title">
-        <h2 class="bib-h2" id="paid-title"><a class="bib-card__link" href="paid-content.html">Paid content</a></h2>
-        <!-- TODO (placeholder): what readers get with paid content, and the price -->
-        <p class="bib-lead placeholder">Placeholder</p>
-        <!-- TODO: pick a payment service (e.g. Ko-fi, Patreon, Substack paid subscriptions) and link to it here.
-             Payments happen on that service's site, never on this one. -->
-        <p class="bib-lead bib-empty">Coming soon.</p>
-      </section>
-
-      <section class="bib-card fade" id="about" aria-labelledby="about-title">
-        <h2 class="bib-h2" id="about-title">About</h2>
-        <!-- TODO (placeholder): Laurie's words about La bibitte à sucre (the name, the idea, who it's for) -->
-        <p class="bib-lead placeholder">Placeholder</p>
-      </section>
+  <!-- PAID CONTENT: laid out like the Newsletters section (heading on the left, a button on the right: "See full paid content"), with one
+       video as a sneak peek. The video card works like the ones on the Paid content page (js/main.js): hovering plays
+       a short silent preview, clicking opens the full video. It is the SAME video as the first one on the Paid content
+       page (paid-content.html#video1, user): when adding the files, put the same three data- addresses in both places.
+       Until then it shows "Coming soon". -->
+  <section class="bib-news bib-paidsec fade" id="paid-content" aria-labelledby="paid-title">
+    <div class="bib-news__head">
+      <div>
+        <h2 class="bib-h2" id="paid-title">Paid content</h2>
+        <p class="bib-lead bib-paidsec__lead">Sneak peek</p>
+      </div>
+      <a class="bib-paidsec__all" href="paid-content.html">See full paid content</a>
     </div>
-  </div>
+    <div class="bib-paidsec__video">
+      <div class="bib-video" data-preview="" data-full="" data-poster="">
+        <button class="bib-video__open" type="button" aria-label="Play the pouding chômeur recipe video">
+          <video class="bib-video__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <span class="bib-video__soon">Coming soon</span>
+          <span class="bib-video__play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <h3 class="bib-paid__name"><a href="paid-content.html#video1">Pouding chômeur</a></h3>
+    </div>
+  </section>
   </main>
+
+  <!-- The full video opens here, over the page -->
+  <dialog class="bib-player" id="bib-player" aria-label="Videocast">
+    <button class="bib-player__close" type="button" aria-label="Close">&times;</button>
+    <video class="bib-player__video" controls playsinline preload="none"></video>
+  </dialog>
 
   <footer class="colophon bib-foot fade">
     <p>© <span id="year">2026</span> Laurie Legault · <a href="index.html" data-no-pop>La bibitte à sucre</a> · <a href="../index.html">Laurie’s portfolio</a></p>

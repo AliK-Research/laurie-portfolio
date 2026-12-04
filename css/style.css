@@ -1250,8 +1250,6 @@ html:has(body.bibitte .bib-hero)::view-transition-new(root) { animation: none; }
 .bibitte .placeholder,
 .bib-empty { font-family: var(--bib-title); font-style: italic; font-weight: 500; font-size: 1.15rem; color: var(--sage-soft); }
 
-/* Paid content + About: two cards side by side */
-@media (min-width: 56.01rem) { .bib-band > .bib-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; } }
 
 /* ---------- Subscribe pop-up (paid content), at the end of the page ---------- */
 .bib-pop {
@@ -1304,7 +1302,7 @@ html:has(body.bibitte .bib-hero)::view-transition-new(root) { animation: none; }
 
 /* A jump to a section lands just under the bar */
 .bibitte .bib-news { scroll-margin-top: calc(var(--nav-h) - 3rem); }
-.bibitte .bib-card, .bibitte #about.bib-card { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.bibitte .bib-card { scroll-margin-top: calc(var(--nav-h) + 1rem); }
 
 /* ---------- Footer ---------- */
 .bib-foot { background: var(--sage); color: var(--sage-deep); font-family: var(--bib-text); }
@@ -1386,20 +1384,20 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
    width ÷ height (--ar), exactly like the old single photo, so both copies always line up.
    To add one: put the .webp in assets/img/, add a class below, and a <span> in both places in bibitte/index.html.
    ========================================================= */
-.bib-slide--vanilla   { --img: url("../assets/img/title-vanilla.webp");        --ar: .6675; }
 .bib-slide--cinnamon  { --img: url("../assets/img/title-cinnamon.webp");       --ar: .6667; }
 .bib-slide--meringue  { --img: url("../assets/img/title-meringue.webp");       --ar: .6667; }
 .bib-slide--chocolate { --img: url("../assets/img/title-chocolate.webp");      --ar: .6667; }
 .bib-slide--caramel   { --img: url("../assets/img/title-caramel-spread.webp"); --ar: .6673; }
+.bib-slide--berries   { --img: url("../assets/img/title-berries.webp");        --ar: .6664; }   /* the user's berries photo */
 /* Wide screens (from 6:5): the same photos turned a quarter turn (-wide.webp, landscape), so they are
    stretched much less to cover the screen and stay sharp. Below 6:5 (phones, tall windows) the upright
    ones need less stretching, so they stay. */
 @media (min-aspect-ratio: 6/5) {
-  .bib-slide--vanilla   { --img: url("../assets/img/title-vanilla-wide.webp");        --ar: 1.4981; }
   .bib-slide--cinnamon  { --img: url("../assets/img/title-cinnamon-wide.webp");       --ar: 1.5; }
   .bib-slide--meringue  { --img: url("../assets/img/title-meringue-wide.webp");       --ar: 1.5; }
   .bib-slide--chocolate { --img: url("../assets/img/title-chocolate-wide.webp");      --ar: 1.5; }
   .bib-slide--caramel   { --img: url("../assets/img/title-caramel-spread-wide.webp"); --ar: 1.4986; }
+  .bib-slide--berries   { --img: url("../assets/img/title-berries-wide.webp");        --ar: 1.5005; }
 }
 .bib-slide {
   --sw: calc(max(100vw, var(--ph) * var(--ar)) * var(--pz));   /* this photo's width when it covers the title screen */
@@ -1417,7 +1415,7 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
   position: relative; margin-top: calc(-1 * var(--ph));
   height: 100vh; height: 100svh;
   display: flex; flex-direction: column; justify-content: center;
-  padding: var(--nav-h) 5.8% 22vh;                 /* the bottom padding lifts the title above the middle */
+  padding: calc(var(--nav-h) + 6vh) 5.8% 0;        /* centred a little BELOW the middle of the space under the bar (was lifted by 22vh, then 12vh; lowered three times, user) */
 }
 /* Sign in / Subscribe under the title (user): two wide buttons, rounded like the bar.
    "Sign in" is an outline, "Subscribe" is filled cream so it reads as the main one. */
@@ -1540,14 +1538,9 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-sub__line .bib-hero__rule { flex: 1 1 auto; max-width: 22rem; align-self: center; margin: 0; }
 .bib-sub .bib-lead { margin-top: 1.2rem; text-align: left; }
 
-.bib-paid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; max-width: 80rem; margin: 0 auto; padding: 0 5.8%; }
-/* Two videos in the left column, the zine beside them on the right */
-@media (min-width: 48.01rem) {
-  .bib-paid { grid-template-areas: "v1 zine" "v2 zine"; row-gap: clamp(2rem, 4vw, 3rem); }
-  .bib-paid__item--v1 { grid-area: v1; }
-  .bib-paid__item--v2 { grid-area: v2; }
-  .bib-paid__item--zine { grid-area: zine; position: sticky; top: calc(var(--nav-h) + 1.5rem); }
-}
+/* The two videos side by side (stacked on phones). The zine was removed (user). */
+.bib-paid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 3rem); align-items: start; max-width: 80rem; margin: 0 auto; padding: 0 5.8%; }
+.bib-paid__item { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }   /* #video1 lands under the bar */
 .bib-paid__name { margin: 1rem 0 0; color: #fff; font-family: var(--bib-font); font-weight: 300; text-transform: uppercase; letter-spacing: .1em; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem); line-height: 1.05; }
 .bib-paid__item .bib-lead { margin-top: .4rem; text-align: left; }
 
@@ -1603,7 +1596,7 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 }
 .bib-video__preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
 .bib-video.is-previewing .bib-video__preview { opacity: 1; }
-.bib-video__soon, .bib-zine__soon {
+.bib-video__soon {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   font-family: var(--bib-font); font-size: .78rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
   color: rgb(255 255 255 / .75); white-space: nowrap;
@@ -1620,16 +1613,6 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-video.is-ready .bib-video__open:focus-visible .bib-video__play { background: #fff; transform: scale(1.05); }
 .bib-video.is-ready .bib-video__open:hover .bib-video__play::after,
 .bib-video.is-ready .bib-video__open:focus-visible .bib-video__play::after { border-left-color: #3a2414; }
-
-/* The zine: a cover, portrait */
-.bib-zine {
-  position: relative; display: block; aspect-ratio: 3 / 4;
-  border: 1.5px solid rgb(255 255 255 / .85); border-radius: 1.25rem; overflow: hidden;
-  background: rgb(30 15 6 / .45);
-  transition: transform .3s ease;
-}
-.bib-zine:hover, .bib-zine:focus-visible { transform: translateY(-.3rem); }
-.bib-zine__cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
 
 /* The third exclusive content, and "Become a patron" */
 .bib-paid__extra, .bib-paid__join {
@@ -1659,10 +1642,9 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 
 @media (max-width: 48rem) {
   .bib-paid { grid-template-columns: minmax(0, 1fr); }
-  .bib-paid__item--zine { max-width: 18rem; }
   .bib-paid__extra, .bib-paid__join { margin-inline: 5.8%; }
 }
-@media (prefers-reduced-motion: reduce) { .bib-video__preview, .bib-zine { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bib-video__preview { transition: none; } }
 /* A card that is a link as a whole: the heading's link stretches over the entire card */
 .bibitte .bib-card--link { position: relative; transition: transform .3s ease; }
 .bibitte .bib-card__link { color: inherit; text-decoration: none; }
@@ -1692,6 +1674,27 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte .bib-news__head .bib-h2::after { margin-left: 0; }
 .bibitte .bib-news__head .bib-lead { margin-top: .9rem; }
 .bib-news__soon { margin: 0 0 .3rem; font-size: .9rem; font-weight: 500; color: rgb(255 255 255 / .85); }
+/* Paid content on the home page (user): a section like Newsletters (heading left, "See all paid content"
+   right), then one video as a sneak peek, centred. Brown on the cream; the video card is dark chocolate. */
+.bibitte .bib-news.bib-paidsec { padding-top: clamp(2rem, 6vh, 4rem); padding-bottom: clamp(4rem, 11vh, 7rem); }
+.bib-paidsec__lead { font-family: var(--bib-font); font-style: normal; }
+.bibitte .bib-paidsec__all, .bibitte .bib-paidsec__all:visited, .bibitte .bib-paidsec__all:hover, .bibitte .bib-paidsec__all:focus {
+  color: var(--bib-cream-bg);                        /* the text never changes colour (user) */
+}
+.bib-paidsec__all {
+  margin-bottom: .3rem; padding: .8rem 1.6rem; border: 1.5px solid var(--bib-brown); border-radius: 999px; background: var(--bib-brown);
+  font-family: var(--bib-font); font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+  transition: background-color .25s ease;
+}
+.bib-paidsec__all:hover, .bib-paidsec__all:focus-visible { background: #553723; }   /* just a touch lighter */
+.bib-paidsec__all:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 3px; }
+.bib-paidsec__video { max-width: 52rem; margin: clamp(2rem, 5vh, 3.25rem) auto 0; text-align: center; }
+.bib-paidsec .bib-video__open { border-color: rgb(58 36 20 / .75); background-color: #2a150c; }
+.bibitte .bib-paidsec .bib-paid__name { color: var(--bib-brown); }
+.bib-paidsec .bib-paid__name a { color: inherit; text-decoration: none; }
+.bib-paidsec .bib-paid__name a:hover, .bib-paidsec .bib-paid__name a:focus-visible { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+@media (prefers-reduced-motion: reduce) { .bib-paidsec__all { transition: none; } }
+
 /* Get the newsletter by email (#signup, where "Sign in" on the title screen leads): an email box and a
    button, rounded like the bar; brown on the cream. The text never changes colour on hover (user). */
 .bib-signup { flex: 0 1 28rem; scroll-margin-top: calc(var(--nav-h) + 2.5rem); font-family: var(--bib-font); color: var(--bib-brown); }
@@ -1721,21 +1724,37 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 @media (max-width: 30rem) { .bib-signup { flex-basis: 100%; } }
 @media (prefers-reduced-motion: reduce) { .bib-signup button { transition: none; } }
 
-/* The caramel band behind the cards: the full width of the screen */
+/* The chocolate band behind the cards: the full width of the screen */
 .bib-carousel {
   /* the middle card's width (made smaller again at the user's request; was up to 32rem, filling the band) */
   --card-w: clamp(14rem, 9rem + 16vw, 19rem);
   --step: calc(var(--card-w) * .95 + 1.25rem);       /* distance from one card to the next (a 1.25rem gap) */
   --cream-card: #f7f1e6; --card-ink: #3a2414;        /* dark brown on cream: 12:1 */
   position: relative;
-  margin: clamp(2rem, 5vh, 3.25rem) calc(-1 * var(--gutter)) 0;
   padding: clamp(2.5rem, 7vh, 4.5rem) 0;              /* same top and bottom, so the < > sit level with the cards */
-  background: linear-gradient(rgb(30 15 6 / .25), rgb(30 15 6 / .25)), url("../assets/img/title-caramel-spread.webp") center / cover, #2b170b;   /* the caramel spread, like the first title photo (user) */
   overflow: hidden;
 }
-@media (min-aspect-ratio: 6/5) {   /* wide screens: the landscape copy of the caramel spread, sharper */
-  .bib-carousel { background-image: linear-gradient(rgb(30 15 6 / .25), rgb(30 15 6 / .25)), url("../assets/img/title-caramel-spread-wide.webp"); }
+/* The chocolate band: holds the sliding cards and, under them, "What to expect next month…" (user).
+   The photo is on this wrapper (not on the cards' strip) so the < > stay level with the cards.
+   The chocolate swirl (user) is 561×1000; the band is wide on computers and tall-ish on phones, so each gets
+   the copy that needs the least enlarging: the upright one on phones, the turned-on-its-side copy (1000×561)
+   from 36rem wide up. */
+.bib-news__band {
+  margin: clamp(2rem, 5vh, 3.25rem) calc(-1 * var(--gutter)) 0;
+  padding-bottom: clamp(2.5rem, 7vh, 4.5rem);         /* the band reaches a bit further down, under the text */
+  --band-shade: linear-gradient(to bottom, transparent 55%, rgb(20 8 2 / .55));   /* a little darker under the text */
+  background: var(--band-shade), url("../assets/img/newsletter-chocolate.webp") center / cover, #2a150c;
 }
+@media (min-width: 36rem) {
+  .bib-news__band { background-image: var(--band-shade), url("../assets/img/newsletter-chocolate-wide.webp"); }
+}
+.bib-next {
+  max-width: 44rem; margin: 0 auto; padding: 0 var(--gutter);
+  font-family: var(--bib-font); font-size: clamp(1rem, .9rem + .4vw, 1.2rem); line-height: 1.6; text-align: center;
+  color: var(--bib-cream-bg); text-shadow: 0 0 .6rem rgb(20 8 2 / .7);   /* readable over the lighter swirls */
+}
+.bib-next__lead { display: block; margin-bottom: .4rem; font-size: .8rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
+.bib-next em { font-style: italic; }
 .bibitte .bib-news { padding-bottom: 0; }
 /* Room for two or more cards (js/main.js adds .is-spread and sets --slots = how many fit, up to 4): the
    cards sit side by side, spread across the whole width of the band (wider gaps, same small cards), every
@@ -1797,6 +1816,11 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-issue__card:hover, .bib-issue__card:focus { color: var(--card-ink); }   /* no red link colour on hover */
 .bib-issue__card, .bib-issue__photo { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .bib-issue__brand { display: flex; flex-direction: column; align-items: center; font-size: .78rem; font-weight: 500; line-height: 1; letter-spacing: .02em; }
+/* *Sweet Bug* on two lines with "Bug" centred under "Sweet" (user): the words are centred on their own and the
+   two * hang outside them (before Sweet, after Bug), so they don't push either word sideways. */
+.bib-issue__word { position: relative; }
+.bib-issue__word:first-child::before { content: "*" / ""; position: absolute; right: 100%; }
+.bib-issue__word:last-child::after { content: "*" / ""; position: absolute; left: 100%; }
 .bib-issue__name {
   margin-top: 1rem;
   font-weight: 500; font-size: clamp(1.35rem, 1rem + 1vw, 1.9rem); line-height: 1.05; letter-spacing: -.01em;
