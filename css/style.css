@@ -1555,12 +1555,32 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
   padding: calc(var(--nav-h) + clamp(2.5rem, 7vh, 4.5rem)) var(--gutter) clamp(3rem, 8vh, 5rem);
   color: var(--bib-brown);
 }
-.bib-blog__inner { max-width: 38rem; margin: 0 auto; }
-.bib-blog__meta { margin: 0; text-align: center; font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--bib-brown-soft); }
+.bib-blog__inner { max-width: 45.5rem; margin: 0 auto; }   /* 728px, like a Substack post (user) */
+.bib-blog__meta { margin: 0; text-align: center; font-size: .72rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--bib-brown-soft); }   /* the About page's small line */
 .bib-blog__title {
   margin: .5rem 0 1rem; text-align: center;
   font-weight: 300; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.8rem); line-height: 1.05; letter-spacing: .01em;
 }
+/* Issue pages, in the format of a Substack post (user): left-aligned, a firmer title, a small byline between
+   two fine lines, body text a little larger, the photo full width, a Subscribe box at the end. */
+.bib-blog__head { margin-bottom: 2rem; }
+.bib-blog__head .bib-blog__title { margin: 0 0 1.4rem; text-align: left; font-weight: 500; font-size: clamp(2rem, 1.5rem + 1.8vw, 2.6rem); line-height: 1.15; letter-spacing: 0; }
+.bib-blog__byline {
+  display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: .9rem 0;
+  border-top: 1px solid rgb(58 36 20 / .2); border-bottom: 1px solid rgb(58 36 20 / .2);
+  font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--bib-brown-soft);
+}
+.bib-blog__head ~ .bib-blog__intro { margin: 0 0 2rem; max-width: none; text-align: left; font-size: 1.125rem; line-height: 1.7; }
+.bib-blog__head ~ .bib-blog__soon { margin: 0 0 2rem; text-align: left; }
+.bib-blog__head ~ .bib-blog__body { font-size: 1.125rem; }
+.bib-blog__head ~ .bib-blog__body h2 { text-align: left; }
+.bib-blog__sub {
+  margin-top: clamp(2.5rem, 7vh, 4rem); padding: 2rem 0 0; border-top: 1px solid rgb(58 36 20 / .2); text-align: center;
+}
+.bib-blog__subtitle { margin: 0 0 1.1rem; font-family: var(--bib-font); font-style: normal; font-weight: 500; font-size: 1.2rem; }
+.bib-blog__sub .bib-signup { max-width: 28rem; margin: 0 auto; text-align: left; }
+.bib-blog__sub .bib-signup__sent { text-align: center; }
+.bib-blog__sub + .bib-blog__nav { margin-top: clamp(2rem, 6vh, 3rem); }
 .bib-blog__title em { font-style: italic; }
 .bib-blog__intro { margin: 0 auto 2.5rem; max-width: 30rem; text-align: center; font-size: 1rem; line-height: 1.7; }
 .bib-blog .placeholder { color: var(--bib-brown-soft); }

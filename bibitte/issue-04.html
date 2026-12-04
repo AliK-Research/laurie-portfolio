@@ -13,9 +13,9 @@
 </head>
 <!-- =====================================================
      LA BIBITTE À SUCRE — NEWSLETTER ISSUE 04: Beurre de Pomme de Tante Ann.
-     A blog post, in the same style as the blog on Laurie's portfolio (more-about-me.html): one centred
-     column on warm cream, a big centred title, an intro, then the photo and the
-     recipe following each other. All issue pages (issue-01.html …) have exactly this format.
+     A post in the format of a Substack post (user's example, theworldinfood.substack.com): one 728px column,
+     everything aligned left, the title, a small byline between fine lines, the intro, the photo full width, the
+     recipe, then a "Subscribe" box. Bibitte's own look (warm cream, Jost, brown). All issue pages (issue-01.html …) have exactly this format.
      TO ADD AN ISSUE: copy this file to issue-05.html, change the name, the photo and the text, add its card
      in index.html (Newsletter), and fix the "Previous / Next" links at the bottom of the neighbours.
      Text marked "placeholder" is waiting for Laurie's words. Styles: "BIBITTE · ISSUE PAGE (blog)" in css/style.css.
@@ -38,8 +38,11 @@
 
   <main class="bib-blog" id="main">
     <article class="bib-blog__inner">
-      <p class="bib-blog__meta">Issue 04</p>
-      <h1 class="bib-blog__title">Beurre de Pomme <em>de Tante Ann</em></h1>
+      <!-- Head, in the format of a Substack post (user): the title, then a small byline between two fine lines -->
+      <header class="bib-blog__head">
+        <h1 class="bib-blog__title">Beurre de Pomme <em>de Tante Ann</em></h1>
+        <p class="bib-blog__byline"><span>Laurie Legault</span><span aria-hidden="true">·</span><span>Issue 04</span></p>
+      </header>
       <!-- Not written yet (user): "Under construction, check it again soon!". When the recipe is ready, copy the intro, Ingredients and Recipe
            blocks from issue-01.html in place of this line (and the Ingredients/Recipe after the photo). -->
       <p class="bib-blog__soon">Under construction, check it again soon!</p>
@@ -48,6 +51,28 @@
         <img src="../assets/img/newsletters/beurre-de-pomme-tante-ann.webp" width="1000" height="1499" alt="A glass jar of beurre de pomme on an old wooden table, with a knife, a linen cloth and a basket of bread">
       </figure>
 
+      <!-- Subscribe box at the end of the post (format of a Substack post, user): the same sign-up as on the home
+           page (#signup), sent by Web3Forms to Laurie; js/main.js shows the thank-you line. -->
+      <aside class="bib-blog__sub" aria-labelledby="sub-title">
+        <h2 class="bib-blog__subtitle" id="sub-title">Subscribe to La bibitte à sucre</h2>
+        <div class="bib-signup">
+          <form class="bib-signup__form" name="newsletter" method="POST" action="https://api.web3forms.com/submit">
+            <input type="hidden" name="access_key" value="e7557c56-b1d2-4d3a-9ac9-1337c833900e">
+            <input type="hidden" name="subject" value="New newsletter sign-up (La bibitte à sucre)">
+            <input type="hidden" name="from_name" value="La bibitte à sucre — website">
+            <input type="hidden" name="message" value="Please send the newsletter to this address.">
+            <input type="hidden" name="redirect" value="https://laurie-legault.netlify.app/thanks.html">
+            <p class="visually-hidden"><label>Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+            <label class="visually-hidden" for="ns-email">Your email</label>
+            <span class="bib-signup__row">
+              <input id="ns-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="Your email" required>
+              <button type="submit">Sign me up</button>
+            </span>
+            <p class="bib-signup__note" role="alert" hidden></p>
+          </form>
+          <p class="bib-signup__sent" role="status" tabindex="-1" hidden>Thank you! The next issue will come to your inbox.</p>
+        </div>
+      </aside>
 
       <!-- To the neighbouring issues, round and round -->
       <nav class="bib-blog__nav" aria-label="Other issues">
