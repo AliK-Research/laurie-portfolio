@@ -428,3 +428,4 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-07 · Home Paid content: the title under the video (Pouding Chômeur de Mami Picot) is plain text now, not a link (user). (Briefly made the video itself non-clickable by mistake; undone.)
 - 2026-12-07 · Home Paid content: the offer (text + video) moved up closer to "Sneak peek"; spacing inside unchanged (user).
 - 2026-12-07 · Home Paid content: offer moved further up on computers (three small nudges, user); phones keep the small gap so nothing overlaps. (Briefly undone, then restored: user said go back.)
+- 2026-12-07 · Paid content page: removed the three "Placeholder" lines (under the title, under the video, in Exclusive extra) (user). Comments show where Laurie's text can go later.
