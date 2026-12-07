@@ -4,7 +4,7 @@
      Arriving from another page at #cv still jumps straight there. */
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   document.addEventListener("click", (e) => {
-    const link = e.target.closest('a[href^="#"]:not(.skip)');
+    const link = e.target.closest('a[href^="#"]:not(.skip):not(.bib-login-open)');   // "Sign in" opens its box instead (below)
     if (!link) return;
     const target = document.getElementById(link.getAttribute("href").slice(1));
     if (!target) return;
@@ -553,35 +553,89 @@
     });
   }
 
+  /* ---- La bibitte à sucre: SIGN-IN / SUBSCRIBE PROTOTYPE ("Sign in" on the title screen, "Subscribe" under Become a patron) ----
+     Opens the sign-in box. It is ONLY a prototype: nothing is ever sent or saved. Pressing "Sign in" checks
+     that both fields are filled in, wipes the password at once, and says it was only a prototype.
+     Close with ×, Esc or a click outside; "Get the newsletter" closes it and goes to the email box (#signup). */
+  const login = document.getElementById("bib-login");
+  const loginOpen = document.querySelectorAll(".bib-login-open");   // "Sign in", and "Subscribe" under Become a patron (for now)
+  if (login && loginOpen.length && typeof login.showModal === "function") {
+    const form = login.querySelector(".bib-login__form");
+    const email = login.querySelector("#login-email");
+    const pass = login.querySelector("#login-password");
+    const note = login.querySelector(".bib-login__note");
+    const done = login.querySelector(".bib-login__done");
+    const say = (text) => { note.textContent = text; note.hidden = !text; };
+    const reset = () => {
+      form.reset(); form.hidden = false; done.hidden = true; say("");
+      email.removeAttribute("aria-invalid"); pass.removeAttribute("aria-invalid");
+    };
+    const setMode = (mode) => login.classList.toggle("is-subscribe", mode === "subscribe");   // which words show
+    loginOpen.forEach((b) => b.addEventListener("click", (e) => {
+      e.preventDefault();
+      reset();
+      setMode(b.dataset.login);                        // "subscribe" on the Subscribe button, nothing on "Sign in"
+      pass.autocomplete = b.dataset.login === "subscribe" ? "new-password" : "off";
+      document.querySelectorAll("dialog[open]").forEach((d) => { if (d !== login) d.close(); });   // e.g. the end-of-page pop-up's "Become a patron"
+      login.showModal();
+      email.focus();
+    }));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();                              // never sent anywhere (prototype)
+      const emailOk = email.value.trim() !== "" && email.checkValidity();
+      const passOk = pass.value !== "";
+      email.setAttribute("aria-invalid", String(!emailOk));
+      pass.setAttribute("aria-invalid", String(!passOk));
+      if (!emailOk || !passOk) {
+        say(!emailOk ? "Please enter a valid email. / Veuillez entrer un courriel valide." : "Please enter a password. / Veuillez entrer un mot de passe.");
+        (!emailOk ? email : pass).focus();
+        return;
+      }
+      pass.value = "";                                 // wiped straight away, never kept
+      form.reset();
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    });
+    const close = () => { reset(); login.close(); };   // nothing typed stays behind
+    login.querySelector(".bib-pop__close").addEventListener("click", close);
+    login.querySelector(".bib-login__join").addEventListener("click", close);
+    // "No account? Subscribe here" / "Already a patron? Sign in": switch to the other version, keeping the email
+    login.querySelectorAll(".bib-login__switch").forEach((b) => b.addEventListener("click", () => {
+      pass.value = ""; say(""); setMode(b.dataset.to); form.hidden = false; done.hidden = true;
+      pass.autocomplete = b.dataset.to === "subscribe" ? "new-password" : "off";
+      email.focus();
+    }));
+    login.addEventListener("cancel", (e) => { e.preventDefault(); close(); });   // Esc
+    login.addEventListener("click", (e) => {                                      // a click on the dimmed page around it
+      if (e.target !== login) return;                  // (Enter in a field makes a "click" at 0,0 on the button: not outside)
+      const r = login.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+    });
+  }
+
   /* ---- La bibitte à sucre: subscribe pop-up when the reader reaches the end of the page ----
-     Centred over the dimmed page. Once per page load: after closing it (×, "Maybe later", Esc, a click
-     outside, or a button) it stays closed until the page is reloaded. */
+     Centred over the dimmed page. Shown every time the reader arrives at the bottom (user): after it is
+     closed (×, "Maybe later", Esc, a click outside, or a button) it comes back only once they have
+     scrolled up and reached the bottom again. Never on top of another open box (e.g. Subscribe). */
   const pop = document.getElementById("bib-pop");
-  if (pop && typeof pop.show === "function") {
-    // Shown once per visit, and again on every reload. Coming back to the page by a link or the Back button
-    // (e.g. from Laurie's portfolio) after it was already shown: not again. Also not right after the
-    // footer's "La bibitte à sucre" link (data-no-pop).
-    let closed = false;
-    const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    const reloaded = !!nav && nav.type === "reload";
-    try {
-      if (sessionStorage.getItem("bib-no-pop") === "1") { closed = true; sessionStorage.removeItem("bib-no-pop"); }
-      else if (!reloaded && sessionStorage.getItem("bib-pop-seen") === "1") closed = true;
-    } catch (e) { /* storage blocked: just show it */ }
-    const close = () => { closed = true; pop.close(); };
+  if (pop && typeof pop.showModal === "function") {
+    let armed = true;                               // false while the reader stays at the bottom after a showing
+    const close = () => { pop.close(); };
     const atBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
     const check = () => {
-      if (closed || pop.open || !atBottom()) return;
+      if (!atBottom()) { armed = true; return; }    // left the bottom: show it again next time
+      if (!armed || pop.open || document.querySelector("dialog[open]")) return;
+      armed = false;
       pop.showModal();                              // centred, page dimmed behind; focus goes into it
-      try { sessionStorage.setItem("bib-pop-seen", "1"); } catch (e) { /* ignore */ }
       pop.focus();                                  // start on the card itself, not on the × button
-      window.removeEventListener("scroll", check);
     };
     pop.querySelector(".bib-pop__close").addEventListener("click", close);
     pop.querySelector(".bib-pop__later").addEventListener("click", close);
     pop.querySelectorAll(".bib-pop__btn, .bib-pop__free-link").forEach((b) => b.addEventListener("click", close));
     pop.addEventListener("cancel", (e) => { e.preventDefault(); close(); });   // Esc
     pop.addEventListener("click", (e) => {                                      // click on the dimmed page around it
+      if (e.target !== pop) return;
       const r = pop.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
     });
@@ -629,12 +683,6 @@
     player.addEventListener("cancel", (e) => { e.preventDefault(); closePlayer(); });   // Esc
     player.addEventListener("click", (e) => { if (e.target === player) closePlayer(); });
   }
-
-  /* ---- Links marked data-no-pop (the Bibitte footer's "La bibitte à sucre"): the page they open
-     doesn't show the subscribe pop-up that time ---- */
-  document.querySelectorAll("a[data-no-pop]").forEach((link) => {
-    link.addEventListener("click", () => { try { sessionStorage.setItem("bib-no-pop", "1"); } catch (e) { /* ignore */ } });
-  });
 
   /* ---- Current year in the colophon ---- */
   const year = document.getElementById("year");

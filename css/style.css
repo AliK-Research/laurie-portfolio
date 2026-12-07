@@ -1631,6 +1631,36 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte .bib-pop__close { color: #7a5a44; }
 .bibitte .bib-pop__close:hover, .bibitte .bib-pop__close:focus-visible { background: rgb(58 36 20 / .08); color: #3a2414; }
 .bibitte .bib-pop__title { margin-top: .6rem; }   /* no small "Paid content" line above it any more */
+
+/* ---------- Bibitte: SIGN-IN PROTOTYPE (#bib-login) — the same cream card as the pop-up, with a small form ---------- */
+.bibitte .bib-login { width: min(26rem, calc(100vw - 2rem)); padding-top: 1.6rem; text-align: left; }
+.bib-login .bib-pop__title { text-align: center; }
+.bib-login__proto {
+  margin: 0 2rem; padding: .2rem .8rem;                                       /* no dotted frame (user) */
+  text-align: center; font-size: .68rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #7a5a44;
+}
+.bib-login__proto .fr { letter-spacing: .02em; }
+.bib-login__form { display: flex; flex-direction: column; margin-top: 1.2rem; }
+.bib-login__form[hidden] { display: none; }   /* after pressing Sign in: only the prototype message */
+.bib-login__label { margin: .9rem 0 .4rem .9rem; font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #7a5a44; }
+.bib-login__label:first-child { margin-top: 0; }
+.bib-login__input {
+  padding: .75rem 1.1rem; border: 1.5px solid rgb(58 36 20 / .5); border-radius: 999px; background: #fffaf3;
+  font: 1rem var(--bib-font); color: #3a2414;
+}
+.bib-login__input:focus-visible { outline: 2px solid #3a2414; outline-offset: 2px; }
+.bib-login__input[aria-invalid="true"] { border-color: #a3332b; }
+.bib-login__note { margin: .7rem 0 0 .9rem; font-size: .82rem; color: #a3332b; }
+.bibitte .bib-login__submit { align-self: center; min-width: 12rem; margin-top: 1.4rem; border: 0; cursor: pointer; font: 600 .95rem var(--bib-font); text-align: center; }
+.bib-login__done { margin: 1.3rem 0 0; padding: 1rem; border-radius: 1rem; background: rgb(58 36 20 / .06); text-align: center; font-size: .92rem; line-height: 1.55; color: #3a2414; }
+.bib-login__done:focus { outline: none; }
+.bib-login .bib-pop__free { text-align: center; }
+/* the two versions: "Sign in" or "Subscribe" (js/main.js adds .is-subscribe) */
+.bib-login:not(.is-subscribe) .when-subscribe, .bib-login.is-subscribe .when-signin { display: none; }
+.bib-login__intro { margin: .6rem 0 0; text-align: center; font-size: .92rem; line-height: 1.5; color: #5c3d27; }
+.bib-login__also { margin: .5rem 0 0; text-align: center; font-size: .8rem; color: #7a5a44; }
+.bib-login__also .bib-pop__free-link { font-weight: 600; }
+.bib-login__switch { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 /* "See paid content": an outlined pill like the bar, leading to the Paid content page */
 .bibitte .bib-card__more {
   display: inline-block; margin-top: 1.4rem; padding: .6rem 1.5rem;
@@ -1811,6 +1841,13 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte .bib-news__head .bib-h2::after { margin-left: 0; }
 .bibitte .bib-news__head .bib-lead { margin-top: .9rem; }
 .bib-news__soon { margin: 0 0 .3rem; font-size: .9rem; font-weight: 500; color: rgb(255 255 255 / .85); }
+/* Become a patron on the home page, under Paid content (user): centred, brown on the cream, a short line under the title */
+.bibitte .bib-news.bib-patron { padding-top: 0; padding-bottom: clamp(4rem, 11vh, 7rem); text-align: center; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.bibitte .bib-patron .bib-lead, .bibitte .bib-patron .bib-empty { color: var(--bib-brown); }
+.bib-patron__text { max-width: 34rem; margin: 0 auto; font-size: 1.1rem; }
+.bib-patron__action { margin: 1.6rem 0 0; }
+.bibitte .bib-patron__btn { display: inline-block; min-width: 13rem; text-align: center; }
+.bibitte .bib-news.bib-paidsec:has(+ .bib-patron) { padding-bottom: clamp(3rem, 8vh, 5rem); }
 /* Paid content on the home page (user): a section like Newsletters (heading left, "See all paid content"
    right), then one video as a sneak peek, centred. Brown on the cream; the video card is dark chocolate. */
 .bibitte .bib-news.bib-paidsec { padding-top: clamp(2rem, 6vh, 4rem); padding-bottom: clamp(4rem, 11vh, 7rem); }
