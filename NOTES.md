@@ -440,3 +440,4 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-07 · Paid content page: added the line "Satiate your sweet tooth at last and become a Sweet Bug mom" under the title (French by Claude, to check), and two sub-sections, "Les Secrets de Famille" and "Amazon Storefront Favs" (outlined boxes like Exclusive extra, content to come) (user).
 - 2026-12-07 · Paid content page: removed the empty "Exclusive extra" box (user).
 - 2026-12-07 · Paid content page: the French line under "Satiate your sweet tooth…" made bigger (user).
+- 2026-12-07 · Paid content page: "Sweet Bug mom" → "Sweet Bug member"; French "devenez membre" (user).
