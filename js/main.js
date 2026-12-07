@@ -94,15 +94,16 @@
     };
     // Photos (book gallery): drag them sideways with the mouse too (fingers and trackpads already swipe)
     if (track.matches(".gallery__track")) {
-      let startX = 0, startLeft = 0, down = false;
+      let startX = 0, startLeft = 0, down = false, dragged = false;
       track.addEventListener("pointerdown", (e) => {
         if (e.pointerType !== "mouse" || e.button !== 0) return;
-        down = true; startX = e.clientX; startLeft = track.scrollLeft;
+        down = true; dragged = false; startX = e.clientX; startLeft = track.scrollLeft;
       });
       track.addEventListener("pointermove", (e) => {
         if (!down) return;
         if (!track.classList.contains("is-dragging") && Math.abs(e.clientX - startX) > 4) {
           track.classList.add("is-dragging");
+          dragged = true;
           track.setPointerCapture(e.pointerId);
         }
         if (track.classList.contains("is-dragging")) track.scrollLeft = startLeft - (e.clientX - startX);
@@ -122,6 +123,8 @@
       };
       track.addEventListener("pointerup", end);
       track.addEventListener("pointercancel", end);
+      // a drag is not a click: don't open the photo it ended on
+      track.addEventListener("click", (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
     }
     track.addEventListener("scroll", update, { passive: true });
     new ResizeObserver(update).observe(track);
@@ -129,6 +132,52 @@
     new MutationObserver(update).observe(track, { childList: true });
     update();
   });
+
+  /* ---- Photo viewer (book gallery): click a photo to see it large ----
+     ← → (or the arrows, or a swipe) for the previous / next photo, round and round; Esc, × or a click on the
+     dark veil closes it, and the gallery row follows to the photo you were looking at. */
+  const viewer = document.querySelector("#viewer");
+  const photos = [...document.querySelectorAll(".plate__open")];
+  if (viewer && photos.length && viewer.showModal) {
+    const big = viewer.querySelector(".viewer__img");
+    const text = viewer.querySelector(".viewer__text");
+    const count = viewer.querySelector(".viewer__count");
+    let at = 0;
+    const show = (i) => {
+      at = (i + photos.length) % photos.length;
+      const img = photos[at].querySelector("img");
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      big.width = img.naturalWidth || img.width;
+      big.height = img.naturalHeight || img.height;
+      big.style.animation = "none"; void big.offsetWidth; big.style.animation = "";   // the soft fade-in, every time
+      text.textContent = photos[at].closest(".plate__fig").querySelector(".plate__label").textContent;
+      count.textContent = (at + 1) + " / " + photos.length;
+    };
+    photos.forEach((b, i) => b.addEventListener("click", () => { show(i); viewer.showModal(); }));
+    viewer.querySelector(".viewer__btn--prev").addEventListener("click", () => show(at - 1));
+    viewer.querySelector(".viewer__btn--next").addEventListener("click", () => show(at + 1));
+    viewer.querySelector(".viewer__close").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });   // the dark veil
+    viewer.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+    });
+    // swipe on phones
+    let sx = null;
+    viewer.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") sx = e.clientX; });
+    viewer.addEventListener("pointerup", (e) => {
+      if (sx === null) return;
+      const d = e.clientX - sx; sx = null;
+      if (Math.abs(d) > 40) show(at + (d < 0 ? 1 : -1));
+    });
+    // on closing: back to the photo in the row, and focus on it
+    viewer.addEventListener("close", () => {
+      const b = photos[at];
+      b.closest(".plate").scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" });
+      b.focus({ preventScroll: true });
+    });
+  }
 
   /* ---- Sections fade into view once, as you scroll down or when the page loads ----
      Only sections marked class="fade". Without JavaScript they are simply visible. */

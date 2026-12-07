@@ -701,6 +701,52 @@ cite { font-style: italic; }
   box-shadow: 0 2px 4px rgb(0 0 0 / .35), 0 22px 50px rgb(0 0 0 / .45);
   -webkit-user-drag: none;
 }
+/* each photo is a button: click (or Enter) to see it large in the viewer below */
+.plate__open { display: block; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: zoom-in; }
+.gallery__track.is-dragging .plate__open { cursor: grabbing; }
+.plate__open:focus-visible { outline: 2px dashed var(--cream); outline-offset: 6px; }
+.plate__open img { transition: transform .35s ease; }
+.plate__open:hover img { transform: translateY(-4px); }
+
+/* ---------- Photo viewer (book gallery): one photo large, over a dark veil ---------- */
+.viewer {
+  width: 100vw; height: 100svh; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; background: transparent; color: var(--cream); font-family: var(--cover-sans);
+  overflow: hidden;
+}
+.viewer[open] { display: grid; place-items: center; }
+.viewer::backdrop { background: rgb(18 18 18 / .94); }
+.viewer__fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1rem; touch-action: pan-y; }
+.viewer__img {
+  display: block; width: auto; height: auto;
+  max-width: min(88vw, 70rem); max-height: calc(100svh - 8rem);
+  padding: clamp(.4rem, 1vw, .7rem); background: #fbf8ea;                 /* the same cream mat */
+  box-shadow: 0 22px 60px rgb(0 0 0 / .6);
+  user-select: none; -webkit-user-drag: none;
+  animation: viewer-in .35s ease both;
+}
+@keyframes viewer-in { from { opacity: 0; transform: scale(.97); } }
+.viewer__cap { display: flex; gap: 1rem; align-items: baseline; font-size: .85rem; }
+.viewer__count { font-size: .7rem; letter-spacing: .2em; opacity: .65; }
+.viewer__close, .viewer__btn {
+  position: fixed; z-index: 1; display: grid; place-items: center; padding: 0;
+  border: 1px solid rgb(252 242 219 / .35); background: rgb(31 31 31 / .75); color: var(--cream);
+  font: 300 1.9rem/1 var(--cover-sans); cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+.viewer__close { top: 1rem; right: 1rem; width: 2.75rem; height: 2.75rem; font-size: 1.6rem; }
+.viewer__btn { top: 50%; width: 2.75rem; height: 3.5rem; transform: translateY(-50%); }
+.viewer__btn--prev { left: clamp(.5rem, 2vw, 1.5rem); }
+.viewer__btn--next { right: clamp(.5rem, 2vw, 1.5rem); }
+.viewer__close:hover, .viewer__btn:hover { background: var(--cream); color: var(--night); }
+.viewer__close:focus-visible, .viewer__btn:focus-visible { outline: 2px dashed var(--cream); outline-offset: 3px; }
+@media (max-width: 48rem) {
+  .viewer__img { max-width: 94vw; max-height: calc(100svh - 9rem); }
+  .viewer__btn { top: auto; bottom: 1rem; transform: none; }   /* phones: arrows at the bottom, out of the photo's way (swiping works too) */
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer__img, .plate__open img { animation: none; transition: none; }
+}
 .plate__label { margin-top: 1.1rem; max-width: 22rem; text-align: center; font-size: .78rem; line-height: 1.5; color: var(--cream); }
 .gallery--plates .gallery__btn { top: calc(50% - 1.5rem); }
 .gallery--plates .gallery__btn--prev { left: .25rem; }
