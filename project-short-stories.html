@@ -46,11 +46,69 @@
       <div>
         <p class="work-detail__back"><a href="projects.html#personal">← Personal works</a></p>
         <h1 class="work-detail__course">I woke up one day, and the world continued without me</h1>
-        <p class="work-detail__work">A collection of short stories · In progress</p>
+        <p class="work-detail__work">A collection of short stories · 2026</p>
         <p class="work-detail__purpose">A debut collection of short stories written throughout Laurie's university years. Bringing together her earliest drafts, this soon-to-be-published work marks her first achievement toward becoming a published author.</p>
         <p class="work-detail__purpose">Honouring her Québecois roots, these stories explore themes of anger, grief, nostalgia, denial, and love; they look back on life as it once was, the imperfections that define us, and our longing to be understood. At their heart lies the search for connection in a world that can feel vast, lonely, and indifferent.</p>
+        <!-- The book tip sheet (user, 2026-12-07): cover, publication details, description, audience, biography. PDF: assets/docs/laurie-legault-book-tip-sheet.pdf -->
+        <p class="work-detail__links"><a href="assets/docs/laurie-legault-book-tip-sheet.pdf" target="_blank" rel="noopener noreferrer">Book tip sheet</a></p>
       </div>
     </div>
+
+    <!-- THE PRINTED BOOK, as a little art gallery (user, 2026-12-07): photos of the first edition you can swipe,
+         drag with the mouse, glide with the arrows or the ← → keys (js/main.js, "Galleries"). Each photo sits on a
+         cream mat with a caption under it. Photos: assets/img/book/ (WebP, GPS and other metadata removed).
+         TO ADD A PHOTO: put it in assets/img/book/ and copy one <li class="plate"> block (write the caption and the alt text). -->
+    <section class="book-gallery fade" aria-labelledby="book-gallery-title">
+      <h2 class="book-gallery__title" id="book-gallery-title">Original Edition No.&nbsp;1</h2>
+      <div class="gallery gallery--plates">
+        <ul class="gallery__track" tabindex="0" aria-label="Photos of the printed book (scroll sideways)">
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-01-front-cover.webp" width="1417" height="1600" alt="The book standing upright on a wooden table, front cover facing out: an autumn street in Québec with three people walking, title “I Woke Up One Day, and the World Continued Without Me”, by Laurie Legault, with two more copies lying underneath, bookshelves behind" draggable="false">
+            <figcaption class="plate__label">Front cover</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-02-back-cover.webp" width="1287" height="1600" alt="The back cover, plain white with the title at the top, the book’s description and a barcode, standing on two other copies" draggable="false">
+            <figcaption class="plate__label">Back cover</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-03-three-copies.webp" width="1306" height="1600" alt="Three copies of the book fanned out on a wooden table, showing the autumn-street cover" loading="lazy" draggable="false">
+            <figcaption class="plate__label">Three copies</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-04-spines.webp" width="1800" height="396" alt="Three copies stacked, seen side on: each spine reads “Laurie Legault” and the book’s title" loading="lazy" draggable="false">
+            <figcaption class="plate__label">The spines</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-05-page-edges.webp" width="1600" height="862" alt="A hand holding the closed book flat, showing the edges of its pages" loading="lazy" draggable="false">
+            <figcaption class="plate__label">The page edges</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-06-binding.webp" width="403" height="1600" alt="The book held upright in a hand, seen from the spine side, showing the stitches of its binding" loading="lazy" draggable="false">
+            <figcaption class="plate__label">The stitched binding</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-07-open-pages.webp" width="1256" height="1600" alt="The book standing open on a table, its pages fanned out like a fan" loading="lazy" draggable="false">
+            <figcaption class="plate__label">Pages fanned open</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-08-title-page.webp" width="1600" height="1295" alt="The book open: on the left the title and publication details, on the right the dedication “To my friends and family”" loading="lazy" draggable="false">
+            <figcaption class="plate__label">Title page and dedication</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-09-what-is-a-book.webp" width="1291" height="1600" alt="A page reading “What is a book?”, with a short answer signed Laurie Legault" loading="lazy" draggable="false">
+            <figcaption class="plate__label">“What is a book?”</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-10-contents.webp" width="1152" height="1600" alt="The table of contents, listing the stories The Precipice, Sandhill Cranes, The Quiet After, Between Human and Human, The Berlin Effect, and About the Author" loading="lazy" draggable="false">
+            <figcaption class="plate__label">Table of contents</figcaption>
+          </figure></li>
+          <li class="plate"><figure class="plate__fig">
+            <img src="assets/img/book/book-11-about-the-author.webp" width="1194" height="1600" alt="The “About the Author” page at the end of the book, page 59" loading="lazy" draggable="false">
+            <figcaption class="plate__label">About the author</figcaption>
+          </figure></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="colophon colophon--dark framed framed--light framed--sides">

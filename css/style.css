@@ -664,7 +664,55 @@ cite { font-style: italic; }
   .gallery .works__row { scroll-behavior: auto; }
   .gallery .work { transition: none; }
 }
-#academic, #personal { scroll-margin-top: var(--nav-h); }   /* "← Academic works" / "← Personal works" land right under the bar */
+#academic, #personal { scroll-margin-top: var(--nav-h); }
+/* ---------- Book gallery (A Collection of Short Stories): photos of the printed book, hung like plates ----------
+   Uses the same gallery as the cards (.gallery, js/main.js): arrows, swipe, mouse drag, ← → keys.
+   Every photo on a cream mat with a shadow, all about the same height; a small museum label underneath. */
+.book-gallery { grid-column: 1 / -1; min-width: 0; margin-top: clamp(1rem, 4vh, 3rem); padding-bottom: clamp(1rem, 4vh, 2.5rem); }
+.book-gallery__title {
+  margin: 0 0 clamp(1rem, 3vh, 1.75rem); text-align: center;
+  font-family: var(--cover-script); font-weight: 800; font-style: italic;
+  font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.8rem); letter-spacing: -.02em; line-height: 1.05;
+}
+.gallery--plates { width: 100%; }
+.gallery__track {
+  position: relative;                                      /* photos measure their place from the row (js/main.js) */
+  display: flex; align-items: center; gap: clamp(1.75rem, 4vw, 3.5rem);
+  margin: 0; padding: 1.5rem max(1rem, 50% - 14rem);     /* the first and last photo can still come to the middle */
+  list-style: none;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+  cursor: grab;
+}
+.gallery__track::-webkit-scrollbar { display: none; }
+.gallery__track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.gallery__track:focus-visible { outline: 2px dashed var(--cream); outline-offset: -2px; }
+.gallery--plates.is-scrollable .gallery__track {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.plate { flex: none; scroll-snap-align: center; transition: opacity .5s ease, transform .5s ease; }
+.gallery--plates.is-scrollable .plate:not(.is-in-view) { opacity: .35; transform: scale(.96); }
+.plate__fig { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.plate__fig img {
+  display: block; width: auto; height: auto;
+  max-height: clamp(15rem, 58svh, 32rem); max-width: min(78vw, 46rem);   /* same height for all; wide or narrow photos keep their shape */
+  padding: clamp(.5rem, 1.2vw, .8rem); background: #fbf8ea;              /* the cream mat */
+  box-shadow: 0 2px 4px rgb(0 0 0 / .35), 0 22px 50px rgb(0 0 0 / .45);
+  -webkit-user-drag: none;
+}
+.plate__label { margin-top: 1.1rem; max-width: 22rem; text-align: center; font-size: .78rem; line-height: 1.5; color: var(--cream); }
+.gallery--plates .gallery__btn { top: calc(50% - 1.5rem); }
+.gallery--plates .gallery__btn--prev { left: .25rem; }
+.gallery--plates .gallery__btn--next { right: .25rem; }
+@media (max-width: 48rem) {
+  .gallery__track { padding-inline: 9vw; gap: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery__track { scroll-behavior: auto; }
+  .plate { transition: none; }
+}
+   /* "← Academic works" / "← Personal works" land right under the bar */
 /* ---------- One project (project-*.html): preview left, details right ---------- */
 .work-detail {
   display: grid; align-items: center;
@@ -1147,8 +1195,26 @@ a.sheet--cv:focus-visible { transform: rotate(-3deg) translateY(-12px); }
   color: var(--sage-deep);
   font-family: var(--bib-text);
 }
+/* ---------- BILINGUAL: the French line under an English title or button (user) ----------
+   English stays first and bigger; the French sits underneath, smaller, lighter and in italics.
+   Usage: <h2>Newsletters <span class="fr" lang="fr">Infolettres</span></h2>
+   It takes its size from its parent (about 6/10), never below a readable minimum. */
+.bibitte .fr {
+  display: block; margin-top: .3em;
+  font-family: var(--bib-font); font-style: italic; font-weight: 300;
+  font-size: clamp(.66rem, .58em, .95em); line-height: 1.2;
+  letter-spacing: .03em; text-transform: none;
+  opacity: .8;
+}
+.bib-pill .fr { margin-top: .1em; text-align: center; white-space: nowrap; }   /* one line each, also on phones */
+.bib-pill__links { align-items: flex-start; }
+.bib-pill__links li { text-align: center; }
+.bib-hero__btn .fr, .bib-paidsec__all .fr, .bib-signup button .fr, .bib-pop__btn .fr { margin-top: .2em; letter-spacing: .04em; }
+.bib-blog__nav a:last-child .fr { text-align: right; }
+.bib-h2 .fr, .bib-sub__title .fr, .bib-blog__title .fr { font-size: .45em; letter-spacing: .04em; margin-top: .45em; }   /* big titles: French clearly smaller */
+
 /* ---------- The bar, after the brand concept: a white-outlined pill floating over the page ---------- */
-.bibitte { --bar-top: clamp(.5rem, 1.6vh, 1rem); --nav-h: calc(var(--bar-top) + 3.35rem); --cream-hi: #fbf6ef; }      /* room the bar (and the slim strip behind it) takes */
+.bibitte { --bar-top: clamp(.5rem, 1.6vh, 1rem); --nav-h: calc(var(--bar-top) + 4.3rem); --cream-hi: #fbf6ef; }      /* room the bar (and the slim strip behind it) takes */
 .bib-pill {
   position: fixed; z-index: 21;                       /* stays at the top as you scroll, always the same */
   top: var(--bar-top); left: 5%; right: 5%;
@@ -1317,7 +1383,8 @@ html:has(body.bibitte .bib-hero)::view-transition-new(root) { animation: none; }
 }
 @media (max-width: 48rem) {
   /* the pill becomes a rounded box: name and *Sweet Bug* on top, the links underneath */
-  .bibitte { --nav-h: calc(var(--bar-top) + 5rem); }
+  .bibitte { --nav-h: calc(var(--bar-top) + 5.6rem); }
+  .bib-pill__links .fr { font-size: .6rem; letter-spacing: 0; }   /* French fits under each link on a small phone */
   .bib-pill { grid-template-columns: 1fr auto; row-gap: .35rem; border-radius: 1.4rem; font-size: .9rem; left: 4%; right: 4%; }
   .bib-pill__links { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; gap: .5rem; font-size: .82rem; }
   .bib-pill__names { grid-column: 1 / -1; justify-self: center; }   /* "Laurie Legault | Sweet Bug" centred on the top row (user) */

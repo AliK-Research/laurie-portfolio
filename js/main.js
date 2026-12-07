@@ -48,7 +48,7 @@
     return svg;
   };
   document.querySelectorAll(".gallery").forEach((gallery) => {
-    const track = gallery.querySelector(".works__row");
+    const track = gallery.querySelector(".works__row, .gallery__track");   // cards, or photos (book gallery)
     if (!track) return;
     const cards = () => [...track.children];
     const makeButton = (dir) => {
@@ -92,6 +92,37 @@
         c.classList.toggle("is-in-view", shown >= c.offsetWidth * 0.75);
       });
     };
+    // Photos (book gallery): drag them sideways with the mouse too (fingers and trackpads already swipe)
+    if (track.matches(".gallery__track")) {
+      let startX = 0, startLeft = 0, down = false;
+      track.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        down = true; startX = e.clientX; startLeft = track.scrollLeft;
+      });
+      track.addEventListener("pointermove", (e) => {
+        if (!down) return;
+        if (!track.classList.contains("is-dragging") && Math.abs(e.clientX - startX) > 4) {
+          track.classList.add("is-dragging");
+          track.setPointerCapture(e.pointerId);
+        }
+        if (track.classList.contains("is-dragging")) track.scrollLeft = startLeft - (e.clientX - startX);
+      });
+      const end = () => {
+        if (!down) return;
+        down = false;
+        if (!track.classList.contains("is-dragging")) return;
+        // settle on the nearest photo
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        const near = cards().reduce((best, c) => {
+          const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid);
+          return d < best.d ? { c, d } : best;
+        }, { c: null, d: Infinity }).c;
+        track.classList.remove("is-dragging");
+        if (near) track.scrollTo({ left: near.offsetLeft + near.offsetWidth / 2 - track.clientWidth / 2, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      };
+      track.addEventListener("pointerup", end);
+      track.addEventListener("pointercancel", end);
+    }
     track.addEventListener("scroll", update, { passive: true });
     new ResizeObserver(update).observe(track);
     // Cards added or removed later: check again
@@ -184,6 +215,8 @@
      < > and dragging with a finger (or the mouse) move them; clicking any card you can see opens its issue. It waits while the mouse is
      over the cards, while something in it has keyboard focus, while the tab is hidden or the cards are off
      screen, and doesn't move on its own when the reader prefers reduced motion.
+     When ALL the issues fit side by side (e.g. 4 issues on a laptop), they simply stay still: no sliding, no < >,
+     no dragging (user). With more issues than fit, it slides as described above.
      Each card gets --pos (its place, in card steps from the middle); CSS does the moving. */
   const carousel = document.querySelector(".bib-carousel");
   if (carousel) {
@@ -204,7 +237,7 @@
     }) : [];
     const items = originals.concat(copies);
     const N = items.length;
-    let wide, active, slots = 0;
+    let wide, active, slots = 0, still = false;   // still: every issue fits on screen, so nothing moves (user)
     let hovered = false, focused = false, visible = true;
     const where = items.map(() => 0);
 
@@ -239,7 +272,7 @@
     // move by "steps" cards (1 = one to the left); a card going round the back always does it out of sight,
     // so it just jumps, every other card slides
     const go = (steps) => {
-      if (N < 2 || !steps) return;
+      if (still || N < 2 || !steps) return;
       active = (((active + steps) % N) + N) % N;
       items.forEach((item, j) => {
         const from = where[j], to = posOf(j);
@@ -251,15 +284,17 @@
     let timer = 0;
     let dragging = false;
     const tick = () => { if (!reduce && !hovered && !focused && !dragging && visible && !document.hidden) go(1); };
-    const restart = () => { clearInterval(timer); if (n > 1) timer = setInterval(tick, 3000); };   // faster (user)
+    const restart = () => { clearInterval(timer); if (n > 1 && !still) timer = setInterval(tick, 3000); };   // faster (user); never when they all fit
 
     const setup = () => {
       slots = fit();
       wide = slots > 1;
+      still = slots >= n;                    // all the issues fit side by side: no sliding, no < >, no dragging (user)
       active = 0;                            // issue 1 starts whole: far left (wide) or in the middle (phones) (user)
       carousel.classList.toggle("is-spread", wide);
+      carousel.classList.toggle("is-still", still);
       carousel.style.setProperty("--slots", slots);
-      controls.hidden = n < 2;
+      controls.hidden = n < 2 || still;
       items.forEach((item, j) => { where[j] = posOf(j); place(item, where[j], false); });
       restart();
     };
@@ -284,7 +319,7 @@
     };
     let step = 300;
     list.addEventListener("pointerdown", (e) => {
-      if (N < 2 || (e.pointerType === "mouse" && e.button !== 0)) return;
+      if (still || N < 2 || (e.pointerType === "mouse" && e.button !== 0)) return;
       startX = e.clientX; startY = e.clientY; dx = 0; moved = false; step = stepPx();
     });
     list.addEventListener("pointermove", (e) => {
@@ -396,7 +431,7 @@
     const field = signup.querySelector('input[type="email"]');
     const button = signup.querySelector('button[type="submit"]');
     const note = signup.querySelector(".bib-signup__note");
-    const label = button.textContent;
+    const label = [...button.childNodes].map((n) => n.cloneNode(true));   // keeps the small French line (user)
     const say = (text) => { note.textContent = text; note.hidden = !text; };
     const valid = () => field.value.trim() !== "" && field.checkValidity();
     signup.noValidate = true;   // our own short note instead of the browser's pop-up
@@ -424,7 +459,7 @@
         showDone();
       } catch {
         button.disabled = false;
-        button.textContent = label;
+        button.replaceChildren(...label.map((n) => n.cloneNode(true)));
         say("Sorry, that didn't go through. Please try again.");
       }
     });
