@@ -738,6 +738,9 @@ cite { font-style: italic; }
 .viewer__btn { top: 50%; width: 2.75rem; height: 3.5rem; transform: translateY(-50%); }
 .viewer__btn--prev { left: clamp(.5rem, 2vw, 1.5rem); }
 .viewer__btn--next { right: clamp(.5rem, 2vw, 1.5rem); }
+/* clicking the arrows (even quickly, many times) never highlights them or the text around (user) */
+.viewer, .viewer__close, .viewer__btn, .gallery__btn { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.viewer__close:focus:not(:focus-visible), .viewer__btn:focus:not(:focus-visible), .gallery__btn:focus:not(:focus-visible) { outline: none; }
 .viewer__close:hover, .viewer__btn:hover { background: var(--cream); color: var(--night); }
 .viewer__close:focus-visible, .viewer__btn:focus-visible { outline: 2px dashed var(--cream); outline-offset: 3px; }
 @media (max-width: 48rem) {

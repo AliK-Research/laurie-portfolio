@@ -82,8 +82,10 @@
 
     <main id="main">
   <!-- NEWSLETTER: the heading, then the issues as sliding cards (below) -->
-  <section class="bib-news fade" id="newsletter" aria-labelledby="newsletter-title">
-    <div class="bib-news__head">
+  <!-- Fades in ONCE as you scroll down, in two steps (user): the heading + sign-up first, then the cards when
+       you reach them (each part has its own "fade"; js/main.js "Sections fade into view once"). -->
+  <section class="bib-news" id="newsletter" aria-labelledby="newsletter-title">
+    <div class="bib-news__head fade">
       <div>
         <h2 class="bib-h2" id="newsletter-title">Newsletters <span class="fr" lang="fr">Infolettres</span></h2>
       </div>
@@ -120,7 +122,7 @@
          TO ADD AN ISSUE: make its page (copy an issue-NN.html), put the dessert photo (.webp, about 1000px wide,
          metadata stripped) in assets/img/newsletters/, then copy one <li> block below and change the text.
          The recipe name: the dish plain, "de …" in <em> (italic). The whole card is the link. -->
-    <div class="bib-news__band">
+    <div class="bib-news__band fade">
     <div class="bib-carousel" role="region" aria-roledescription="carousel" aria-label="Newsletter issues">
       <ul class="bib-issues">
         <!-- Issue 01: Pouding Chômeur de Mami Picot. Photo supplied by the user (2026-12-04). Photographer / permission: to confirm. -->
