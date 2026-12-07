@@ -232,6 +232,11 @@
       // the bar turns dark brown once the photo's edge has passed its middle
       const pillBox = bibPill ? bibPill.getBoundingClientRect() : { top: 0, bottom: 60 };
       document.body.classList.toggle("bib-light", box.bottom <= (pillBox.top + pillBox.bottom) / 2);
+      // while the edge is behind the bar, each line of text is split at the edge: white above it (over the
+      // photo), dark brown below it (over the cream), so nothing is ever half-unreadable (user)
+      const crossing = !!bibPill && box.bottom > pillBox.top && box.bottom < pillBox.bottom;
+      document.body.classList.toggle("bib-crossing", crossing);
+      if (crossing) bibPill.style.setProperty("--edge", (box.bottom - pillBox.top) + "px");
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     addEventListener("scroll", onScroll, { passive: true });

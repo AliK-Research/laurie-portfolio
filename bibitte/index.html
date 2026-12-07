@@ -173,28 +173,45 @@
       </div>
       <a class="bib-paidsec__all" href="paid-content.html">See full paid content <span class="fr" lang="fr">Voir tout le contenu payant</span></a>
     </div>
-    <div class="bib-paidsec__video">
-      <div class="bib-video" data-preview="" data-full="" data-poster="">
-        <button class="bib-video__open" type="button" aria-label="Play the pouding chômeur recipe video">
-          <video class="bib-video__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          <span class="bib-video__soon">Coming soon <span class="fr" lang="fr">Bientôt disponible</span></span>
-          <span class="bib-video__play" aria-hidden="true"></span>
-        </button>
+    <!-- THE OFFER, laid out like Laurie's "Exclusive Content" slide (user, 2026-12-07): the price and the club's
+         name, what's included (asterisk bullets), a big "Exclusive content" title, and the sneak-peek video on the
+         right, upright (9:16) like a TikTok, straight on the cream (no panel, no phone frame), site fonts (user). "Become a patron"
+         and Subscribe sit in the left column. To change what's included, edit the <li>s. -->
+    <div class="bib-offer">
+      <div class="bib-offer__text">
+        <p class="bib-offer__top">
+          <span class="bib-offer__price">$9.99&nbsp;CAD/month <span class="fr" lang="fr">9,99&nbsp;$&nbsp;CA/mois</span></span>
+          <span class="bib-offer__club">*The Sweet Bug Baking Club*</span>
+        </p>
+        <ul class="bib-offer__list">
+          <li>4 new instructional recipe videos/month</li>
+          <li>Complete written recipes with ingredients, steps, and visual demonstrations</li>
+          <li>Access to <em>“Les Secrets de Famille”</em></li>
+          <li>Access to <em>Amazon Favourites</em> storefront list</li>
+        </ul>
+        <h3 class="bib-offer__title">Exclusive content <span class="fr" lang="fr">Contenu exclusif</span></h3>
+        <!-- BECOME A PATRON (user, 2026-12-07): moved into this left column, under the title (it was its own section).
+             id="patron": where "Subscribe" goes without JavaScript. -->
+        <div class="bib-offer__join" id="patron">
+          <p class="bib-offer__join-text">Become a patron to see more of our exclusive content <span class="fr" lang="fr">Supportez-nous pour voir plus de notre contenu exclusif</span></p>
+          <!-- SUBSCRIBE button. TODO: put Laurie's Patreon page address here, e.g.
+               href="https://www.patreon.com/…" target="_blank" rel="noopener noreferrer"
+               (payments happen on Patreon's site, never on this one), and remove the class bib-login-open.
+               For now (user) it opens the SIGN-IN PROTOTYPE box in its Subscribe version (without JavaScript: the email box, #signup). -->
+          <a class="bib-offer__btn bib-login-open" href="#signup" data-login="subscribe" aria-haspopup="dialog">Subscribe <span class="fr" lang="fr">S’abonner</span></a>
+        </div>
       </div>
-      <h3 class="bib-paid__name"><a href="paid-content.html#video1">Pouding chômeur</a></h3>
+      <div class="bib-offer__video">
+        <div class="bib-video" data-preview="" data-full="" data-poster="">
+          <button class="bib-video__open" type="button" aria-label="Play the Pouding Chômeur de Mami Picot recipe video">
+            <video class="bib-video__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <span class="bib-video__soon">Coming soon <span class="fr" lang="fr">Bientôt disponible</span></span>
+            <span class="bib-video__play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="bib-offer__name"><a href="paid-content.html#video1">Pouding Chômeur <em>de Mami Picot</em></a></p>
+      </div>
     </div>
-  </section>
-  <!-- BECOME A PATRON — under Paid content (user, 2026-12-07; moved here from the Paid content page).
-       "Subscribe" on the title screen and "Become a patron" in the pop-up come here.
-       The text and the Subscribe button are the user's (2026-12-07); the button still needs Laurie's Patreon address (see below). -->
-  <section class="bib-news bib-patron fade" id="patron" aria-labelledby="patron-title">
-    <!-- The big "Become a patron" title was removed (user); the sentence below now opens the section -->
-    <p class="bib-lead bib-patron__text" id="patron-title">Become a patron to see more of our exclusive content <span class="fr" lang="fr">Supportez-nous pour voir plus de notre contenu exclusif</span></p>
-    <!-- SUBSCRIBE button. TODO: put Laurie's Patreon page address here, e.g.
-         href="https://www.patreon.com/…" target="_blank" rel="noopener noreferrer"
-         (payments happen on Patreon's site, never on this one), and remove the class bib-login-open.
-         For now (user) it opens the SIGN-IN PROTOTYPE box, like "Sign in" (without JavaScript: the email box, #signup). -->
-    <p class="bib-patron__action"><a class="bib-paidsec__all bib-patron__btn bib-login-open" href="#signup" data-login="subscribe" aria-haspopup="dialog">Subscribe <span class="fr" lang="fr">S’abonner</span></a></p>
   </section>
   </main>
 

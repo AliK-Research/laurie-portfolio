@@ -411,3 +411,13 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-07 · The end-of-page pop-up's "Become a patron" button now closes the pop-up and opens the prototype box in its Subscribe version (user).
 - 2026-12-07 · The end-of-page pop-up's "Become a patron" button now closes the pop-up and opens the prototype box in its Subscribe version (user).
 - 2026-12-07 · The end-of-page pop-up now shows every time the reader reaches the bottom (user), after scrolling back up in between. Dropped the once-per-visit memory (sessionStorage) and the footer data-no-pop exception.
+- 2026-12-07 · Paid content: the second video card is no longer the croustade aux pommes; it is now "Sweet Bug Baking Club" (user). Its description is still a placeholder.
+- 2026-12-07 · Top bar on the Bibitte home page: while the photo edge passes behind it, the text is now split at the edge (white over the photo, brown over the cream) instead of a single colour that was hard to read; the colour fade was removed (user).
+- 2026-12-07 · Home Paid content: the sneak-peek video is now part of an offer panel in the style of Laurie's "Exclusive Content" slide (chocolate panel; $9.99 CAD/month pill; *The Sweet Bug Baking Club*; what's included as an asterisk list; big "Exclusive content" title; video on the right in a phone frame, 9:16 like a TikTok) (user).
+- 2026-12-07 · Offer panel: removed the chocolate background and the phone frame (user); the video is an upright 9:16 card outlined like the others, and the fonts match the site (Jost; price pill like "See full paid content"; title like the section headings).
+- 2026-12-07 · Paid content page: removed the second video (on the right); the line under the title now reads *Sweet Bug Baking Club* (user).
+- 2026-12-07 · Paid content page: the Pouding chômeur video now spans the full width (one column), lined up with "Exclusive extra" (user).
+- 2026-12-07 · Home Paid content: "Become a patron" + Subscribe moved into the offer's left column under "Exclusive content" (its own section removed; id="patron" kept), and the chocolate panel is back (white text, darker price pill, cream Subscribe pill) (user).
+- 2026-12-07 · Paid content (home offer and Paid content page): the video is now titled with the full newsletter name, Pouding Chômeur *de Mami Picot* (user).
+- 2026-12-07 · Home Paid content: removed the chocolate panel again (user); the offer is brown on the cream, price and Subscribe are brown pills like "See full paid content". Subscribe stays in the left column.
+- 2026-12-07 · Home Paid content: only "See full paid content" moves, so its right edge lines up with the upright video (tried widening the offer instead: undone, user wanted nothing else to move).

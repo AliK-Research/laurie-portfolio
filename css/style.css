@@ -1686,7 +1686,8 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-sub .bib-lead { margin-top: 1.2rem; text-align: left; }
 
 /* The two videos side by side (stacked on phones). The zine was removed (user). */
-.bib-paid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 3rem); align-items: start; max-width: 80rem; margin: 0 auto; padding: 0 5.8%; }
+.bib-paid { display: grid; grid-template-columns: minmax(0, 1fr);   /* one video now, full width like "Exclusive extra" below (user) */
+  gap: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 3rem); align-items: start; max-width: 80rem; margin: 0 auto; padding: 0 5.8%; }
 .bib-paid__item { scroll-margin-top: calc(var(--nav-h) + 1.5rem); }   /* #video1 lands under the bar */
 .bib-paid__name { margin: 1rem 0 0; color: #fff; font-family: var(--bib-font); font-weight: 300; text-transform: uppercase; letter-spacing: .1em; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem); line-height: 1.05; }
 .bib-paid__item .bib-lead { margin-top: .4rem; text-align: left; }
@@ -1841,15 +1842,8 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte .bib-news__head .bib-h2::after { margin-left: 0; }
 .bibitte .bib-news__head .bib-lead { margin-top: .9rem; }
 .bib-news__soon { margin: 0 0 .3rem; font-size: .9rem; font-weight: 500; color: rgb(255 255 255 / .85); }
-/* Become a patron on the home page, under Paid content (user): centred, brown on the cream, a short line under the title */
-.bibitte .bib-news.bib-patron { padding-top: 0; padding-bottom: clamp(4rem, 11vh, 7rem); text-align: center; scroll-margin-top: calc(var(--nav-h) + 1rem); }
-.bibitte .bib-patron .bib-lead, .bibitte .bib-patron .bib-empty { color: var(--bib-brown); }
-.bib-patron__text { max-width: 34rem; margin: 0 auto; font-size: 1.1rem; }
-.bib-patron__action { margin: 1.6rem 0 0; }
-.bibitte .bib-patron__btn { display: inline-block; min-width: 13rem; text-align: center; }
-.bibitte .bib-news.bib-paidsec:has(+ .bib-patron) { padding-bottom: clamp(3rem, 8vh, 5rem); }
 /* Paid content on the home page (user): a section like Newsletters (heading left, "See all paid content"
-   right), then one video as a sneak peek, centred. Brown on the cream; the video card is dark chocolate. */
+   right), then the offer panel below (.bib-offer). Brown on the cream. */
 .bibitte .bib-news.bib-paidsec { padding-top: clamp(2rem, 6vh, 4rem); padding-bottom: clamp(4rem, 11vh, 7rem); }
 .bib-paidsec__lead { font-family: var(--bib-font); font-style: normal; }
 .bibitte .bib-paidsec__all, .bibitte .bib-paidsec__all:visited, .bibitte .bib-paidsec__all:hover, .bibitte .bib-paidsec__all:focus {
@@ -1862,12 +1856,59 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 }
 .bib-paidsec__all:hover, .bib-paidsec__all:focus-visible { background: #553723; }   /* just a touch lighter */
 .bib-paidsec__all:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 3px; }
-.bib-paidsec__video { max-width: 52rem; margin: clamp(2rem, 5vh, 3.25rem) auto 0; text-align: center; }
-.bib-paidsec .bib-video__open { border-color: rgb(58 36 20 / .75); background-color: #2a150c; }
-.bibitte .bib-paidsec .bib-paid__name { color: var(--bib-brown); }
-.bib-paidsec .bib-paid__name a { color: inherit; text-decoration: none; }
-.bib-paidsec .bib-paid__name a:hover, .bib-paidsec .bib-paid__name a:focus-visible { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+/* "See full paid content" moves in to end where the upright video ends (the offer below is 70rem wide, centred) (user) */
+.bib-paidsec .bib-news__head > .bib-paidsec__all { margin-right: max(0px, calc((100% - 70rem) / 2)); }
 @media (prefers-reduced-motion: reduce) { .bib-paidsec__all { transition: none; } }
+/* The offer under Paid content, laid out like Laurie's "Exclusive Content" slide (user): straight on the cream
+   (no panel, user), brown text, with the text on the left (price pill, club name, asterisk list, big title over a fine rule, then "Become a patron"
+   and Subscribe) and an upright (9:16) video on the right. No phone frame. Site fonts. Stacks on phones. */
+.bib-offer {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(2rem, 6vw, 6rem);
+  max-width: 70rem; margin: clamp(2rem, 5vh, 3.25rem) auto 0;
+  color: var(--bib-brown); text-align: left;
+}
+.bib-offer__top { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 0; }
+.bib-offer__price {                                      /* the same pill as "See full paid content" */
+  display: inline-block; padding: .8rem 1.6rem; border-radius: 999px; background: var(--bib-brown); color: var(--bib-cream-bg);
+  text-align: center; font-family: var(--bib-font); font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase;
+}
+.bibitte .bib-offer__price .fr { margin-top: .2em; letter-spacing: .04em; text-transform: none; }
+.bib-offer__club { font-family: var(--bib-font); font-weight: 400; font-size: clamp(1rem, .92rem + .3vw, 1.2rem); letter-spacing: .04em; }
+.bib-offer__list { margin: 1.8rem 0 0; padding: 0; list-style: none; font-family: var(--bib-font); font-weight: 400; font-size: clamp(.98rem, .92rem + .2vw, 1.1rem); line-height: 1.6; }
+.bib-offer__list li { position: relative; padding-left: 1.5em; }
+.bib-offer__list li + li { margin-top: .4rem; }
+.bib-offer__list li::before { content: "*"; position: absolute; left: .1em; top: -.05em; font-size: 1.3em; line-height: 1.2; }
+.bibitte .bib-offer__title {                             /* like the section headings: Jost Light, spaced capitals */
+  margin: clamp(1.8rem, 4vh, 2.6rem) 0 0; padding-bottom: 1rem; border-bottom: 1.5px solid rgb(58 36 20 / .75);
+  font-family: var(--bib-font); font-weight: 300; text-transform: uppercase; letter-spacing: .12em; line-height: 1;
+  font-size: clamp(1.8rem, 1.1rem + 2.4vw, 3.4rem); color: var(--bib-brown);
+}
+.bibitte .bib-offer__title .fr { font-size: .45em; letter-spacing: .04em; margin-top: .45em; text-transform: none; }
+/* Become a patron + Subscribe, under the title */
+.bib-offer__join { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 1.6rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.bib-offer__join-text { flex: 1 1 16rem; margin: 0; font-family: var(--bib-font); font-size: 1rem; line-height: 1.5; }
+.bibitte .bib-offer__join-text .fr { font-size: .78em; }
+.bibitte .bib-offer__btn, .bibitte .bib-offer__btn:visited, .bibitte .bib-offer__btn:hover, .bibitte .bib-offer__btn:focus { color: var(--bib-cream-bg); }
+.bib-offer__btn {                                        /* the same pill as "See full paid content" */
+  display: inline-block; min-width: 11rem; padding: .8rem 1.6rem; border-radius: 999px; background: var(--bib-brown); text-align: center;
+  font-family: var(--bib-font); font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; text-decoration: none;
+  transition: background-color .25s ease;
+}
+.bibitte .bib-offer__btn .fr { margin-top: .2em; letter-spacing: .04em; text-transform: none; }
+.bib-offer__btn:hover, .bib-offer__btn:focus-visible { background: #553723; }
+/* the upright video: outlined like the other cards, 9:16 */
+.bib-offer__video { width: clamp(13rem, 22vw, 18rem); text-align: center; }
+.bib-offer .bib-video__open { aspect-ratio: 9 / 16; border-color: rgb(58 36 20 / .75); background-color: #2a150c; }
+.bib-offer .bib-video__soon { white-space: normal; text-align: center; }
+.bib-offer__name { margin: 1rem 0 0; font-family: var(--bib-font); font-weight: 300; text-transform: uppercase; letter-spacing: .1em; font-size: 1rem; }
+.bib-offer__name a { color: var(--bib-brown); text-decoration: none; }
+.bib-offer__name a:hover, .bib-offer__name a:focus-visible { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.bib-offer a:focus-visible, .bib-offer .bib-video__open:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bib-offer__btn { transition: none; } }
+@media (max-width: 48rem) {
+  .bib-offer { grid-template-columns: 1fr; }
+  .bib-offer__video { justify-self: center; width: min(16rem, 72vw); }
+}
 
 /* Get the newsletter by email (#signup, where "Sign in" on the title screen leads): an email box and a
    button, rounded like the bar; brown on the cream. The text never changes colour on hover (user). */
@@ -2072,6 +2113,13 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte:has(.bib-hero__photo) .bib-foot { color: var(--bib-brown); border-top-color: rgb(58 36 20 / .25); }
 .bibitte:has(.bib-hero__photo) .bib-foot a { color: var(--bib-brown); }
 /* The bar: white over the photo, dark brown once the cream reaches it */
-.bib-pill { transition: color .3s ease, border-color .3s ease; }
 .bib-light .bib-pill { color: var(--bib-brown); border-color: rgb(58 36 20 / .75); }
-@media (prefers-reduced-motion: reduce) { .bib-pill { transition: none; } }
+/* While the photo's edge is behind the bar (body.bib-crossing, set by main.js with --edge = the edge's
+   height inside the bar): the text is white above the edge and brown below it, cut exactly at the edge,
+   and the outline is white on top, brown underneath. No colour fade, so it never goes half-readable (user). */
+.bib-crossing .bib-pill {
+  color: transparent;
+  background-image: linear-gradient(to bottom, #fff var(--edge, 50%), var(--bib-brown) var(--edge, 50%));
+  -webkit-background-clip: text; background-clip: text;
+  border-color: rgb(255 255 255 / .85) rgb(58 36 20 / .75) rgb(58 36 20 / .75);
+}
