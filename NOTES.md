@@ -421,3 +421,10 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-07 · Paid content (home offer and Paid content page): the video is now titled with the full newsletter name, Pouding Chômeur *de Mami Picot* (user).
 - 2026-12-07 · Home Paid content: removed the chocolate panel again (user); the offer is brown on the cream, price and Subscribe are brown pills like "See full paid content". Subscribe stays in the left column.
 - 2026-12-07 · Home Paid content: only "See full paid content" moves, so its right edge lines up with the upright video (tried widening the offer instead: undone, user wanted nothing else to move).
+- 2026-12-07 · Home offer: first two bullets now "4 new instructional step-by-step videos each month" and "Complete written recipe and ingredients"; the "Exclusive content" title (and its line) removed (user).
+- 2026-12-07 · Home offer: a fine brown line is back between the list and "Become a patron" + Subscribe, like the one under the old title (user).
+- 2026-12-07 · Home Paid content: "See full paid content" moved next to "Become a patron" (replacing that Subscribe button); the one at the top of the section removed (user). Subscribe on the title screen still opens the Subscribe box.
+- 2026-12-07 · Home offer: tried spreading the text over the full height of the video with a bigger list; undone (user said go back).
+- 2026-12-07 · Home Paid content: the title under the video (Pouding Chômeur de Mami Picot) is plain text now, not a link (user). (Briefly made the video itself non-clickable by mistake; undone.)
+- 2026-12-07 · Home Paid content: the offer (text + video) moved up closer to "Sneak peek"; spacing inside unchanged (user).
+- 2026-12-07 · Home Paid content: offer moved further up on computers (three small nudges, user); phones keep the small gap so nothing overlaps. (Briefly undone, then restored: user said go back.)

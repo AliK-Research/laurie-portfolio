@@ -160,21 +160,20 @@
     </div>
   </section>
 
-  <!-- PAID CONTENT: laid out like the Newsletters section (heading on the left, a button on the right: "See full paid content"), with one
+  <!-- PAID CONTENT: the heading, then the offer below ("See full paid content" is in the offer, next to Become a patron), with one
        video as a sneak peek. The video card works like the ones on the Paid content page (js/main.js): hovering plays
        a short silent preview, clicking opens the full video. It is the SAME video as the first one on the Paid content
        page (paid-content.html#video1, user): when adding the files, put the same three data- addresses in both places.
-       Until then it shows "Coming soon". -->
+       Until then it shows "Coming soon". The title under it is plain text, not a link (user). -->
   <section class="bib-news bib-paidsec fade" id="paid-content" aria-labelledby="paid-title">
     <div class="bib-news__head">
       <div>
         <h2 class="bib-h2" id="paid-title">Paid content <span class="fr" lang="fr">Contenu payant</span></h2>
         <p class="bib-lead bib-paidsec__lead">Sneak peek <span class="fr" lang="fr">Avant-goût</span></p>
       </div>
-      <a class="bib-paidsec__all" href="paid-content.html">See full paid content <span class="fr" lang="fr">Voir tout le contenu payant</span></a>
     </div>
     <!-- THE OFFER, laid out like Laurie's "Exclusive Content" slide (user, 2026-12-07): the price and the club's
-         name, what's included (asterisk bullets), a big "Exclusive content" title, and the sneak-peek video on the
+         name, what's included (asterisk bullets) and the sneak-peek video on the
          right, upright (9:16) like a TikTok, straight on the cream (no panel, no phone frame), site fonts (user). "Become a patron"
          and Subscribe sit in the left column. To change what's included, edit the <li>s. -->
     <div class="bib-offer">
@@ -184,21 +183,17 @@
           <span class="bib-offer__club">*The Sweet Bug Baking Club*</span>
         </p>
         <ul class="bib-offer__list">
-          <li>4 new instructional recipe videos/month</li>
-          <li>Complete written recipes with ingredients, steps, and visual demonstrations</li>
+          <li>4 new instructional step-by-step videos each month</li>
+          <li>Complete written recipe and ingredients</li>
           <li>Access to <em>“Les Secrets de Famille”</em></li>
           <li>Access to <em>Amazon Favourites</em> storefront list</li>
         </ul>
-        <h3 class="bib-offer__title">Exclusive content <span class="fr" lang="fr">Contenu exclusif</span></h3>
-        <!-- BECOME A PATRON (user, 2026-12-07): moved into this left column, under the title (it was its own section).
-             id="patron": where "Subscribe" goes without JavaScript. -->
+        <!-- BECOME A PATRON (user, 2026-12-07): in this left column, under the list, with "See full paid content".
+             id="patron": where "Subscribe" on the title screen goes without JavaScript. -->
         <div class="bib-offer__join" id="patron">
           <p class="bib-offer__join-text">Become a patron to see more of our exclusive content <span class="fr" lang="fr">Supportez-nous pour voir plus de notre contenu exclusif</span></p>
-          <!-- SUBSCRIBE button. TODO: put Laurie's Patreon page address here, e.g.
-               href="https://www.patreon.com/…" target="_blank" rel="noopener noreferrer"
-               (payments happen on Patreon's site, never on this one), and remove the class bib-login-open.
-               For now (user) it opens the SIGN-IN PROTOTYPE box in its Subscribe version (without JavaScript: the email box, #signup). -->
-          <a class="bib-offer__btn bib-login-open" href="#signup" data-login="subscribe" aria-haspopup="dialog">Subscribe <span class="fr" lang="fr">S’abonner</span></a>
+          <!-- "See full paid content" (moved here from the top of the section, replacing Subscribe; user, 2026-12-07) -->
+          <a class="bib-offer__btn" href="paid-content.html">See full paid content <span class="fr" lang="fr">Voir tout le contenu payant</span></a>
         </div>
       </div>
       <div class="bib-offer__video">
@@ -209,7 +204,7 @@
             <span class="bib-video__play" aria-hidden="true"></span>
           </button>
         </div>
-        <p class="bib-offer__name"><a href="paid-content.html#video1">Pouding Chômeur <em>de Mami Picot</em></a></p>
+        <p class="bib-offer__name">Pouding Chômeur <em>de Mami Picot</em></p>
       </div>
     </div>
   </section>
@@ -220,6 +215,7 @@
     <button class="bib-player__close" type="button" aria-label="Close">&times;</button>
     <video class="bib-player__video" controls playsinline preload="none"></video>
   </dialog>
+
 
   <footer class="colophon bib-foot fade">
     <p>© <span id="year">2026</span> Laurie Legault · <a href="index.html">La bibitte à sucre</a> · <a href="../index.html">Laurie’s portfolio</a></p>

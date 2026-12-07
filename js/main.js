@@ -558,12 +558,12 @@
     });
   }
 
-  /* ---- La bibitte à sucre: SIGN-IN / SUBSCRIBE PROTOTYPE ("Sign in" on the title screen, "Subscribe" under Become a patron) ----
+  /* ---- La bibitte à sucre: SIGN-IN / SUBSCRIBE PROTOTYPE ("Sign in" and "Subscribe" on the title screen, "Become a patron" in the pop-up) ----
      Opens the sign-in box. It is ONLY a prototype: nothing is ever sent or saved. Pressing "Sign in" checks
      that both fields are filled in, wipes the password at once, and says it was only a prototype.
      Close with ×, Esc or a click outside; "Get the newsletter" closes it and goes to the email box (#signup). */
   const login = document.getElementById("bib-login");
-  const loginOpen = document.querySelectorAll(".bib-login-open");   // "Sign in", and "Subscribe" under Become a patron (for now)
+  const loginOpen = document.querySelectorAll(".bib-login-open");   // "Sign in", "Subscribe", and the pop-up's "Become a patron"
   if (login && loginOpen.length && typeof login.showModal === "function") {
     const form = login.querySelector(".bib-login__form");
     const email = login.querySelector("#login-email");
