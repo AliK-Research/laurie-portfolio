@@ -434,3 +434,6 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-07 · Home offer: small French translation under each bullet point (user). Translations by Claude, to be checked by Laurie.
 - 2026-12-07 · Paid content recipe: removed the small French lines under the recipe headings and the "Original recipe" label, since the whole recipe is given in French (user).
 - 2026-12-07 · Paid content recipe: removed the "Original recipe" label; the French version now follows the English after the fine line (user).
+- 2026-12-07 · Paid content recipe (French): "375°" → "375°F" (user).
+- 2026-12-07 · Home offer: "Complete written recipes and ingredients" (plural), French to match (user).
+- 2026-12-07 · Paid content recipe (French): first step reworded by the user ("…et la farine. Mélanger les poudres avec le premier mélange puis ajouter le lait graduellement.").
