@@ -429,3 +429,7 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-07 · Home Paid content: the offer (text + video) moved up closer to "Sneak peek"; spacing inside unchanged (user).
 - 2026-12-07 · Home Paid content: offer moved further up on computers (three small nudges, user); phones keep the small gap so nothing overlaps. (Briefly undone, then restored: user said go back.)
 - 2026-12-07 · Paid content page: removed the three "Placeholder" lines (under the title, under the video, in Exclusive extra) (user). Comments show where Laurie's text can go later.
+- 2026-12-07 · Paid content page: Mami Picot's Pouding Chômeur recipe added under the video, word for word from the recipe sheet (Pâte and Sirop side by side, then the method), English headings with French under (user).
+- 2026-12-07 · Paid content page: English translation of the Pouding Chômeur recipe added first; the French original follows under "Original recipe / Recette originale" with French headings (user). 375° translated as 375°F; translation to be checked by Laurie.
+- 2026-12-07 · Home offer: small French translation under each bullet point (user). Translations by Claude, to be checked by Laurie.
+- 2026-12-07 · Paid content recipe: removed the small French lines under the recipe headings and the "Original recipe" label, since the whole recipe is given in French (user).
