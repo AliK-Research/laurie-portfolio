@@ -1790,8 +1790,6 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
   color: #fff; font-family: var(--bib-font); text-align: left;
 }
 .bib-recipe__part--steps { grid-column: 1 / -1; }
-.bib-recipe__label { grid-column: 1 / -1; margin: 0; font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgb(255 255 255 / .85); }   /* "Original recipe" over the French version */
-.bibitte .bib-recipe__label .fr { letter-spacing: .04em; text-transform: none; }
 .bib-recipe__h { margin: 0 0 .9rem; font-family: var(--bib-font); font-weight: 300; text-transform: uppercase; letter-spacing: .12em; font-size: clamp(1.15rem, 1rem + .5vw, 1.5rem); line-height: 1.1; color: #fff; }
 .bibitte .bib-recipe__h .fr { font-size: .62em; letter-spacing: .04em; margin-top: .35em; text-transform: none; }
 .bib-recipe__list { margin: 0; padding: 0; list-style: none; font-size: clamp(1rem, .95rem + .2vw, 1.125rem); line-height: 1.6; }

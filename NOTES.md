@@ -433,3 +433,4 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-07 · Paid content page: English translation of the Pouding Chômeur recipe added first; the French original follows under "Original recipe / Recette originale" with French headings (user). 375° translated as 375°F; translation to be checked by Laurie.
 - 2026-12-07 · Home offer: small French translation under each bullet point (user). Translations by Claude, to be checked by Laurie.
 - 2026-12-07 · Paid content recipe: removed the small French lines under the recipe headings and the "Original recipe" label, since the whole recipe is given in French (user).
+- 2026-12-07 · Paid content recipe: removed the "Original recipe" label; the French version now follows the English after the fine line (user).
