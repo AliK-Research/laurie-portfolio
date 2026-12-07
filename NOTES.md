@@ -437,3 +437,6 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-07 · Paid content recipe (French): "375°" → "375°F" (user).
 - 2026-12-07 · Home offer: "Complete written recipes and ingredients" (plural), French to match (user).
 - 2026-12-07 · Paid content recipe (French): first step reworded by the user ("…et la farine. Mélanger les poudres avec le premier mélange puis ajouter le lait graduellement.").
+- 2026-12-07 · Paid content page: added the line "Satiate your sweet tooth at last and become a Sweet Bug mom" under the title (French by Claude, to check), and two sub-sections, "Les Secrets de Famille" and "Amazon Storefront Favs" (outlined boxes like Exclusive extra, content to come) (user).
+- 2026-12-07 · Paid content page: removed the empty "Exclusive extra" box (user).
+- 2026-12-07 · Paid content page: the French line under "Satiate your sweet tooth…" made bigger (user).
