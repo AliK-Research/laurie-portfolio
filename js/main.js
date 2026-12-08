@@ -689,6 +689,23 @@
     player.addEventListener("click", (e) => { if (e.target === player) closePlayer(); });
   }
 
+  /* ---- The Weekly Temptation: the meaning box of a highlighted expression (.bib-term) never runs off the side
+     of the screen: when it opens, it is nudged sideways just enough (--tip-shift). The box itself is shown by CSS. ---- */
+  document.querySelectorAll(".bib-term").forEach((t) => {
+    const tip = t.querySelector(".bib-term__tip");
+    const place = () => {
+      tip.style.setProperty("--tip-shift", "0px");
+      const r = tip.getBoundingClientRect(), pad = 12;
+      let shift = 0;
+      if (r.left < pad) shift = pad - r.left;
+      else if (r.right > window.innerWidth - pad) shift = window.innerWidth - pad - r.right;
+      tip.style.setProperty("--tip-shift", shift + "px");
+    };
+    t.addEventListener("mouseenter", () => requestAnimationFrame(place));
+    t.addEventListener("focus", () => requestAnimationFrame(place));
+    t.addEventListener("keydown", (e) => { if (e.key === "Escape") t.blur(); });   // Esc closes it
+  });
+
   /* ---- Current year in the colophon ---- */
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());

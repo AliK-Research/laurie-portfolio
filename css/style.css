@@ -1743,6 +1743,57 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-blog__body h2:first-child { margin-top: 0; }
 .bib-blog__body ul, .bib-blog__body ol { margin: 0; padding-left: 1.3rem; }
 .bib-blog__body li + li { margin-top: .3rem; }
+/* ---- The Weekly Temptation (Laurie's newsletter, issue-01.html and its French version issue-01-fr.html) ----
+   The series name small at the top with the "Read in French" button on the right; the issue's title and
+   subtitle over the bottom of the photo (a dark fade behind them so they stay readable); the byline under the
+   photo; highlighted Québécois expressions that show their meaning in a small box; a "Sneak peek" button. */
+.bib-nl__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin-bottom: 1.4rem; }
+.bib-nl__series { margin: 0; font-size: .8rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--bib-brown-soft); }   /* modest, like a masthead (user) */
+.bib-nl__lang {
+  display: inline-block; padding: .55rem 1.2rem; border: 1.5px solid var(--bib-brown); border-radius: 999px; text-align: center;
+  font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--bib-brown); text-decoration: none;
+  transition: background-color .25s ease, color .25s ease;
+}
+.bibitte .bib-nl__lang .fr { margin-top: .15em; letter-spacing: .04em; text-transform: none; }
+.bib-nl__lang:hover, .bib-nl__lang:focus-visible { background: var(--bib-brown); color: var(--bib-cream-bg); }
+.bib-nl__lang:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 3px; }
+.bib-nl__cover { position: relative; margin: 0; border-radius: 1rem; overflow: hidden; }
+.bib-nl__cover img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: cover; }
+.bib-nl__over {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(4rem, 14vh, 8rem) clamp(1.2rem, 4vw, 2.5rem) clamp(1.4rem, 4vw, 2.4rem);
+  background: linear-gradient(to top, rgb(30 15 6 / .88), rgb(30 15 6 / .6) 55%, rgb(30 15 6 / 0));
+  color: #fff; text-align: left;
+}
+.bibitte .bib-nl__title { margin: 0; font-family: var(--bib-font); font-style: normal; font-weight: 500; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.7rem); line-height: 1.1; color: #fff; }
+.bib-nl__subtitle { margin: .8rem 0 0; max-width: 34rem; font-size: clamp(.95rem, .9rem + .25vw, 1.1rem); line-height: 1.5; color: rgb(255 255 255 / .9); }
+.bib-blog__byline.bib-nl__byline { margin: 1.4rem 0 2.2rem; }
+.bib-nl__body p { margin: 0 0 1.1em; }
+.bib-nl__body h2 { margin-top: 2.6rem; }
+.bib-nl__body a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.bib-nl__body a:hover, .bib-nl__body a:focus-visible { text-decoration-thickness: 2px; }
+.bib-nl__more { font-weight: 600; }   /* "(click here to read more)" was bold in Laurie's text */
+/* a Québécois expression: softly highlighted; hover, tap or keyboard focus shows its meaning above it */
+.bib-term { position: relative; padding: 0 .15em; border-radius: .25em; background: rgb(176 120 60 / .16); border-bottom: 1px dotted var(--bib-brown-soft); cursor: help; }
+.bib-term:focus { outline: none; }
+.bib-term:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 2px; }
+.bib-term__tip {
+  display: none; position: absolute; z-index: 5; left: 50%; bottom: calc(100% + .55rem);
+  transform: translateX(calc(-50% + var(--tip-shift, 0px)));
+  width: max-content; max-width: min(19rem, calc(100vw - 2rem)); padding: .65rem .85rem; border-radius: .6rem;
+  background: var(--bib-brown); color: var(--bib-cream-bg); box-shadow: 0 .4rem 1.2rem rgb(30 15 6 / .25);
+  font-size: .85rem; font-style: normal; font-weight: 400; line-height: 1.45; text-align: left; white-space: normal;
+}
+.bib-term:hover .bib-term__tip, .bib-term:focus .bib-term__tip { display: block; }
+.bib-nl__peek { margin: 1.6rem 0 0; text-align: center; }
+.bibitte .bib-nl__peekbtn, .bibitte .bib-nl__peekbtn:visited, .bibitte .bib-nl__peekbtn:hover { color: var(--bib-cream-bg); text-decoration: none; }
+.bib-nl__peekbtn {
+  display: inline-block; min-width: 12rem; padding: .8rem 1.6rem; border-radius: 999px; background: var(--bib-brown); text-align: center;
+  font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; transition: background-color .25s ease;
+}
+.bibitte .bib-nl__peekbtn .fr { margin-top: .2em; letter-spacing: .04em; text-transform: none; }
+.bib-nl__peekbtn:hover, .bib-nl__peekbtn:focus-visible { background: #553723; }
+.bib-nl__peekbtn:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bib-nl__lang, .bib-nl__peekbtn { transition: none; } }
 /* previous / next, under a fine line */
 .bib-blog__nav {
   display: flex; justify-content: space-between; gap: 1.5rem;
