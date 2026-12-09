@@ -1822,16 +1822,6 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 }
 .bib-video.is-ready .bib-video__soon { display: none; }
 .bib-video:not(.is-ready) .bib-video__open { cursor: default; }
-.bib-video__play {                                   /* a round play button in the corner */
-  position: absolute; left: 1rem; bottom: 1rem; width: 3.2rem; height: 3.2rem; border-radius: 50%;
-  border: 1.5px solid #fff; background: rgb(30 15 6 / .35);
-  transition: background-color .25s ease, transform .25s ease;
-}
-.bib-video__play::after { content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: .55rem 0 .55rem .9rem; border-color: transparent transparent transparent #fff; }
-.bib-video.is-ready .bib-video__open:hover .bib-video__play,
-.bib-video.is-ready .bib-video__open:focus-visible .bib-video__play { background: #fff; transform: scale(1.05); }
-.bib-video.is-ready .bib-video__open:hover .bib-video__play::after,
-.bib-video.is-ready .bib-video__open:focus-visible .bib-video__play::after { border-left-color: #3a2414; }
 
 /* The recipe under the video on the Paid content page (user): Pâte and Sirop side by side, then the method
    across the full width, separated by a fine white line. White on the caramel photo, like the rest of the page. */
@@ -1842,6 +1832,10 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 }
 .bibitte .bib-sub .bib-lead .fr { font-size: .85em; margin-top: .25em; }   /* the French under "Satiate your sweet tooth…": bigger than the usual small French (user) */
 .bib-recipe__part--steps { grid-column: 1 / -1; }
+/* Les Secrets de Famille: Laurie's tips as an asterisk list, then the French version after a fine line (user) */
+.bib-tips { margin-top: 1.4rem; max-width: 52rem; }
+.bib-tips li + li { margin-top: .65rem; }
+.bib-tips--fr { margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1.5px solid rgb(255 255 255 / .85); }
 .bib-recipe__h { margin: 0 0 .9rem; font-family: var(--bib-font); font-weight: 300; text-transform: uppercase; letter-spacing: .12em; font-size: clamp(1.15rem, 1rem + .5vw, 1.5rem); line-height: 1.1; color: #fff; }
 .bibitte .bib-recipe__h .fr { font-size: .62em; letter-spacing: .04em; margin-top: .35em; text-transform: none; }
 .bib-recipe__list { margin: 0; padding: 0; list-style: none; font-size: clamp(1rem, .95rem + .2vw, 1.125rem); line-height: 1.6; }
@@ -1863,16 +1857,44 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 @media (min-width: 88rem) { .bib-paid__extra, .bib-paid__join { margin-inline: auto; max-width: 70.7rem; } }
 .bib-paid__extra .bib-paid__name { margin-top: 0; }
 .bib-paid__extra .bib-lead { text-align: left; }
+/* Amazon Storefront Favs: Laurie's storefront prototype picture, full width, then her text (user, 2026-12-09) */
+.bib-store { margin: 1.4rem 0 0; }
+.bib-store img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+/* =========================================================
+   BIBITTE · SOCIAL MEDIA (bibitte/social-media.html, user 2026-12-09): one outlined card per platform, Laurie's
+   text on the left (English, then the French after a fine line), the media on the right; stacked on phones.
+   ========================================================= */
+.bib-social { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
+.bib-social .bib-paid__name { margin-top: 0; }
+.bib-social__tag { margin: .5rem 0 0; color: #fff; font-family: var(--bib-font); font-style: italic; font-size: clamp(1rem, .95rem + .3vw, 1.2rem); }
+.bib-social__p { margin: 1.2rem 0 0; max-width: 46rem; color: #fff; font-family: var(--bib-font); font-size: clamp(1rem, .95rem + .2vw, 1.125rem); line-height: 1.7; }
+.bib-social__p--fr { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1.5px solid rgb(255 255 255 / .85); }
+.bib-social__media { margin: 0; }
+.bib-social__media--video { width: clamp(12rem, 20vw, 16rem); }
+.bib-social__media--video .bib-video__open { aspect-ratio: 9 / 16; }
+.bib-social__media--video .bib-video__soon { white-space: normal; text-align: center; }
+.bib-social__media--pin { width: clamp(18rem, 34vw, 28rem); }
+.bib-social__media--pin img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.bibitte .bib-social__intro, .bibitte .bib-social__end { max-width: 52rem; }
+.bibitte .bib-social__end { margin: clamp(2rem, 5vh, 3.5rem) auto clamp(3rem, 8vh, 5rem); padding: 0 5.8%; text-align: center; box-sizing: content-box; }
+@media (max-width: 56rem) {
+  .bib-social { grid-template-columns: minmax(0, 1fr); }
+  .bib-social__media { justify-self: center; }
+  .bib-social__media--video { width: min(15rem, 70vw); }
+  .bib-social__media--pin { width: 100%; }
+}
 .bib-paid__join { text-align: center; margin-bottom: clamp(3rem, 8vh, 5rem); border: 0; }
 .bib-paid__join .bib-h2::after { content: ""; display: block; width: 4.5rem; height: 1.5px; margin: 1rem auto 0; background: rgb(255 255 255 / .85); }
 
 /* The full-video player, over the dimmed page */
+/* The player takes the shape of the video itself (user, 2026-12-09): an upright reel opens upright, with no black
+   bands on the sides; at most 85% of the screen's height and the screen's width less a margin. */
 .bib-player {
-  width: min(64rem, calc(100vw - 2rem)); padding: 0; border: 0; border-radius: 1rem; overflow: visible;
-  background: #000; color: #fff;
+  width: fit-content; max-width: calc(100vw - 2rem); padding: 0; border: 0; border-radius: 1rem; overflow: visible;
+  background: transparent; color: #fff;
 }
 .bib-player::backdrop { background: rgb(15 8 3 / .82); }
-.bib-player__video { display: block; width: 100%; height: auto; max-height: 85vh; border-radius: 1rem; background: #000; }
+.bib-player__video { display: block; width: auto; height: auto; max-width: calc(100vw - 2rem); max-height: 85vh; border-radius: 1rem; background: #000; }
 .bib-player__close {
   position: absolute; top: -2.8rem; right: 0; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%;
   background: rgb(255 255 255 / .12); color: #fff; font: 400 1.6rem/1 var(--bib-font); cursor: pointer;
@@ -2176,3 +2198,53 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
   -webkit-background-clip: text; background-clip: text;
   border-color: rgb(255 255 255 / .85) rgb(58 36 20 / .75) rgb(58 36 20 / .75);
 }
+
+/* Plain pages (body.bib-plain): Social media and Paid content, warm cream with no caramel photo behind them (user, 2026-12-09); text, lines and outlines in dark brown */
+.bibitte.bib-plain::after { opacity: 1; }
+.bib-plain .bib-sub__title, .bib-plain .bib-sub__line, .bib-plain .bib-paid__name,
+.bib-plain .bib-social__tag, .bib-plain .bib-social__p, .bib-plain .bib-lead { color: var(--bib-brown); }
+.bib-plain .bib-hero__rule { background: var(--bib-brown); }
+.bib-plain .bib-paid__extra { border-color: rgb(58 36 20 / .75); }
+.bib-plain .bib-social__p--fr { border-top-color: rgb(58 36 20 / .45); }
+.bib-plain .bib-video__open { border-color: rgb(58 36 20 / .75); background-color: #2a150c; }
+.bib-plain .bib-foot { color: var(--bib-brown); border-top-color: rgb(58 36 20 / .25); }
+.bib-plain .bib-foot a { color: var(--bib-brown); }
+/* Paid content's recipe, tips and Amazon section on cream */
+.bib-plain .bib-recipe, .bib-plain .bib-recipe__h, .bib-plain .bib-tips { color: var(--bib-brown); }
+.bib-plain .bib-recipe, .bib-plain .bib-tips--fr { border-top-color: rgb(58 36 20 / .45); }
+
+/* Social media page, "Read in French" (user, 2026-12-09): js/main.js adds bib-show-en (French hidden) or bib-show-fr
+   (English hidden) to <body>. With the English hidden, the French paragraphs lose the fine line above them. */
+.bib-langswitch { margin-top: 1.4rem; background: none; border: 0;   /* no outline (user) */ font-family: var(--bib-font); cursor: pointer; }
+.bib-show-en .bib-alt-fr, .bib-show-fr .bib-alt-en { display: none; }
+.bib-show-fr .bib-social__p--fr { margin-top: 1.2rem; padding-top: 0; border-top: 0; }
+.bib-langswitch[hidden], .bib-langswitch [hidden] { display: none; }   /* hidden until js/main.js shows it */
+/* Without its outline, the "Read in French" text lines up with the text above, and hover underlines it instead of filling a pill */
+.bib-langswitch { padding-inline: 0; text-align: left; }
+.bib-langswitch:hover, .bib-langswitch:focus-visible { background: none; color: var(--bib-brown); text-decoration: underline; text-underline-offset: .3em; }
+
+/* Paid content: Les Secrets de Famille and Amazon Storefront Favs as two open sections, not boxes (user, 2026-12-09):
+   no outline, the text lined up with the recipe above, each section opened by a fine line across the page */
+.bib-paid__extra.bib-paid__section {
+  border: 0; border-radius: 0; padding: clamp(2.5rem, 6vh, 4rem) 0 0;
+  margin-top: clamp(3rem, 8vh, 5rem); border-top: 1.5px solid rgb(58 36 20 / .45);
+  scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+}
+.bib-paid__section .bib-paid__name { font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.8rem); }
+/* The two sections side by side, in two equal columns (user); one under the other below 56rem */
+.bib-paid__duo {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); align-items: start;
+  max-width: calc(80rem - 11.6%); margin: clamp(3rem, 8vh, 5rem) 5.8% clamp(3rem, 8vh, 5rem);
+}
+@media (min-width: 88rem) { .bib-paid__duo { margin-inline: auto; max-width: 70.7rem; } }
+.bib-paid__duo .bib-paid__extra.bib-paid__section { margin: 0; max-width: none; }
+@media (max-width: 56rem) {
+  .bib-paid__duo { grid-template-columns: minmax(0, 1fr); }
+  .bib-paid__duo .bib-paid__extra.bib-paid__section + .bib-paid__section { margin-top: clamp(3rem, 8vh, 5rem); }
+}
+
+/* Paid content sections: with the English hidden, the French tips lose the fine line above them; the button sits under the title */
+.bib-show-fr .bib-tips--fr { margin-top: 1.4rem; padding-top: 0; border-top: 0; }
+/* Les Secrets de Famille: the English name under the title (small, like the French lines elsewhere), and the first tip a bit
+   further from the title, as far as the storefront picture is in the next column (user) */
+.bibitte .bib-paid__section .bib-tips { margin-top: 1.4rem; }

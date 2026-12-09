@@ -648,7 +648,7 @@
   }
 
   /* ---- La bibitte à sucre, Paid content: the videocast card ----
-     Hover (or keyboard focus): plays a short silent preview. Click: opens the full video in a player.
+     Hover (or keyboard focus): plays the preview (the whole video, on the home page), with sound once the visitor has clicked anywhere on the page. Click: opens the full video in a player.
      The addresses come from data-preview / data-full / data-poster; while they are empty the card just
      says "Coming soon". On touch screens (no hover) a tap opens the full video straight away. */
   document.querySelectorAll(".bib-video").forEach((card) => {
@@ -664,7 +664,10 @@
       if (!clip || reduceMotion.matches) return;
       if (!preview.src) preview.src = clip;
       card.classList.add("is-previewing");
-      preview.play().catch(() => {});
+      // The preview plays WITH sound (user). Browsers only allow sound once the visitor has clicked or tapped
+      // somewhere on the page; before that, it plays silently instead.
+      preview.muted = false;
+      preview.play().catch(() => { preview.muted = true; preview.play().catch(() => {}); });
     };
     const stop = () => { card.classList.remove("is-previewing"); preview.pause(); preview.currentTime = 0; };
     open.addEventListener("mouseenter", start);
@@ -704,6 +707,24 @@
     t.addEventListener("mouseenter", () => requestAnimationFrame(place));
     t.addEventListener("focus", () => requestAnimationFrame(place));
     t.addEventListener("keydown", (e) => { if (e.key === "Escape") t.blur(); });   // Esc closes it
+  });
+
+  /* ---- "Read in French" / "Read in English" (user): one button at the top of the Social media page
+     and one at the top of the Paid content page, each switching its whole page (or a [data-lang-scope] around it). The French starts hidden;
+     the button swaps it with the English inside its scope. ---- */
+  document.querySelectorAll('.bib-langswitch').forEach(function (langBtn) {
+    var scope = langBtn.closest('[data-lang-scope]') || document.body;
+    var toFr = langBtn.querySelector('.bib-langswitch__to-fr');
+    var toEn = langBtn.querySelector('.bib-langswitch__to-en');
+    var setLang = function (fr) {
+      scope.classList.toggle('bib-show-fr', fr);
+      scope.classList.toggle('bib-show-en', !fr);
+      langBtn.setAttribute('aria-pressed', fr ? 'true' : 'false');
+      toFr.hidden = fr; toEn.hidden = !fr;
+    };
+    setLang(false);
+    langBtn.hidden = false;
+    langBtn.addEventListener('click', function () { setLang(!scope.classList.contains('bib-show-fr')); });
   });
 
   /* ---- Current year in the colophon ---- */

@@ -43,8 +43,7 @@
     <ul class="bib-pill__links">
       <li><a href="#top" aria-current="page">Home <span class="fr" lang="fr">Accueil</span></a></li>
       <li><a href="#newsletter">Newsletters <span class="fr" lang="fr">Infolettres</span></a></li>
-      <!-- TODO: Social media (user): no link yet. When ready, add href="…" (and target="_blank" rel="noopener noreferrer" for another site). -->
-      <li><a class="bib-pill__soon">Social media <span class="fr" lang="fr">Réseaux sociaux</span></a></li>
+      <li><a href="social-media.html">Social media <span class="fr" lang="fr">Réseaux sociaux</span></a></li>
       <li><a href="paid-content.html">Paid content <span class="fr" lang="fr">Contenu payant</span></a></li>
       <li><a href="about.html">About <span class="fr" lang="fr">À propos</span></a></li>
     </ul>
@@ -197,11 +196,13 @@
         </div>
       </div>
       <div class="bib-offer__video">
-        <div class="bib-video" data-preview="" data-full="" data-poster="">
+        <!-- Laurie's Pouding Chômeur reel (user, 2026-12-09), also the Instagram video on social-media.html: keep the
+             three addresses the same in both places. Made from her InShot file: 720×1280, compressed, metadata removed;
+             hovering plays the whole video, with sound (user); still = the frame at 25 s. -->
+        <div class="bib-video" data-preview="../assets/video/sweet-bug-reel.mp4" data-full="../assets/video/sweet-bug-reel.mp4" data-poster="../assets/video/sweet-bug-reel-poster.webp">
           <button class="bib-video__open" type="button" aria-label="Play the Pouding Chômeur de Mami Picot recipe video">
             <video class="bib-video__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <span class="bib-video__soon">Coming soon <span class="fr" lang="fr">Bientôt disponible</span></span>
-            <span class="bib-video__play" aria-hidden="true"></span>
           </button>
         </div>
         <p class="bib-offer__name">Pouding Chômeur <em>de Mami Picot</em></p>

@@ -16,7 +16,7 @@
      page, the white pill bar, a compact header; the two recipe videos side by side, then an extra; "Become a patron" is on the home page). Styles: "BIBITTE" in
      css/style.css. Text marked "placeholder" is waiting for Laurie's words.
      ===================================================== -->
-<body class="bibitte">
+<body class="bibitte bib-light bib-plain">
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="bib-barbg" aria-hidden="true"></div>
@@ -27,8 +27,7 @@
     <ul class="bib-pill__links">
       <li><a href="index.html">Home <span class="fr" lang="fr">Accueil</span></a></li>
       <li><a href="index.html#newsletter">Newsletters <span class="fr" lang="fr">Infolettres</span></a></li>
-      <!-- TODO: Social media (user): no link yet. When ready, add href="…" (and target="_blank" rel="noopener noreferrer" for another site). -->
-      <li><a class="bib-pill__soon">Social media <span class="fr" lang="fr">Réseaux sociaux</span></a></li>
+      <li><a href="social-media.html">Social media <span class="fr" lang="fr">Réseaux sociaux</span></a></li>
       <li><a href="paid-content.html" aria-current="page">Paid content <span class="fr" lang="fr">Contenu payant</span></a></li>
       <li><a href="about.html">About <span class="fr" lang="fr">À propos</span></a></li>
     </ul>
@@ -42,6 +41,13 @@
   <header class="bib-sub" id="top">
     <h1 class="bib-sub__title">Paid content <span class="fr" lang="fr">Contenu payant</span></h1>
     <p class="bib-sub__line"><span class="bib-hero__sweet"><span aria-hidden="true">*</span>Sweet Bug Baking Club<span aria-hidden="true">*</span></span><span class="bib-hero__rule" aria-hidden="true"></span></p>
+    <!-- READ IN FRENCH (user, 2026-12-09): one button for the whole page. The French (Mami Picot's original recipe, the
+         French tips, the French Amazon text) is hidden until it is pressed; it then replaces the English, and the button
+         says "Read in English". js/main.js shows the button; without JavaScript both languages show. -->
+    <button class="bib-nl__lang bib-langswitch" type="button" aria-pressed="false" hidden>
+      <span class="bib-langswitch__to-fr">Read in French <span class="fr" lang="fr">Lire en français</span></span>
+      <span class="bib-langswitch__to-en" hidden>Read in English <span class="fr" lang="fr">Lire en anglais</span></span>
+    </button>
     <!-- The user's sentence (2026-12-07); the French under it is a translation by Claude, for Laurie to check -->
     <p class="bib-lead">Satiate your sweet tooth at last and become a Sweet Bug member <span class="fr" lang="fr">Satisfaites enfin votre dent sucrée et devenez membre</span></p>
   </header>
@@ -51,7 +57,7 @@
     <div class="bib-paid fade">
       <!-- VIDEOCAST. Hovering plays a short silent preview; clicking opens the full video in a player.
            TO ADD IT: put the files in assets/paid/ and fill in the three data- addresses below
-             data-preview = a short, silent clip (5–10 s, small .mp4)
+             data-preview = what plays on hover (can be the same file as data-full; it plays with sound)
              data-full    = the full episode (.mp4, at least 10 minutes)
              data-poster  = a still image (.webp) shown before playing
            Until then the card shows "Coming soon" and does nothing when clicked.
@@ -63,14 +69,13 @@
           <button class="bib-video__open" type="button" aria-label="Play the Pouding Chômeur de Mami Picot recipe video">
             <video class="bib-video__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <span class="bib-video__soon">Coming soon <span class="fr" lang="fr">Bientôt disponible</span></span>
-            <span class="bib-video__play" aria-hidden="true"></span>
           </button>
         </div>
         <h2 class="bib-paid__name" id="video1-title">Pouding Chômeur <em>de Mami Picot</em></h2>
         <!-- Optional: a line about the episode, as <p class="bib-lead">…</p> (placeholder removed, user) -->
-        <!-- THE RECIPE (user, 2026-12-07): first an English translation, then Mami Picot's original in French, word for
+        <!-- THE RECIPE (user, 2026-12-07): an English translation, and Mami Picot's original in French (shown by "Read in French"), word for
              word from her recipe sheet. No small French lines under the headings here: the whole recipe is in French below (user). (Translation by Claude: Laurie may want to check it; "375°" is read as °F.) -->
-        <div class="bib-recipe">
+        <div class="bib-recipe bib-alt-en">
           <div class="bib-recipe__part">
             <h3 class="bib-recipe__h">Batter</h3>
             <ul class="bib-recipe__list">
@@ -98,7 +103,7 @@
             </div>
           </div>
         </div>
-        <div class="bib-recipe bib-recipe--original">
+        <div class="bib-recipe bib-recipe--original bib-alt-fr" lang="fr">
           <div class="bib-recipe__part">
             <h3 class="bib-recipe__h" lang="fr">Pâte</h3>
             <ul class="bib-recipe__list" lang="fr">
@@ -133,12 +138,50 @@
     <!-- TWO SUB-SECTIONS (user, 2026-12-07): Les Secrets de Famille, and Laurie's Amazon storefront favourites.
          Their content is still to come: add it as <p class="bib-lead">…</p> under each title. When the Amazon
          storefront link is ready, add it as <a href="https://…" target="_blank" rel="noopener noreferrer">…</a>. -->
-    <section class="bib-paid__extra fade" id="secrets" aria-labelledby="secrets-title">
-      <h2 class="bib-paid__name" id="secrets-title"><em>Les Secrets de Famille</em></h2>
-    </section>
-    <section class="bib-paid__extra fade" id="amazon-favs" aria-labelledby="amazon-title">
-      <h2 class="bib-paid__name" id="amazon-title">Amazon Storefront Favs <span class="fr" lang="fr">Favoris de la boutique Amazon</span></h2>
-    </section>
+    <!-- Two equal columns (user, 2026-12-09): Les Secrets de Famille on the left, Amazon Storefront Favs on the right;
+         one under the other on phones and tablets -->
+    <div class="bib-paid__duo">
+      <section class="bib-paid__extra bib-paid__section fade" id="secrets" aria-labelledby="secrets-title">
+        <h2 class="bib-paid__name" id="secrets-title"><em lang="fr">Les Secrets de Famille</em> <span class="fr" lang="en">Family Secrets</span></h2>
+        <!-- Laurie's family tips, word for word (supplied by the user, 2026-12-09), then the French version
+             (translation by Claude, for Laurie to check), after a fine line, as with the recipe above -->
+        <ul class="bib-recipe__list bib-tips bib-alt-en">
+          <li>Keep the beaters and bowl in the freezer before making whipped cream for a fluffier result.</li>
+          <li>Let the eggs come to room temperature before beating the egg whites to stiff peaks. Ingredient temperatures affect results.</li>
+          <li>Let brioche rise (this also works for bread) in an oven that’s turned off but with the light on to help the dough rise just enough. It should not suffer a gust of wind, so close the oven door slowly.</li>
+          <li>Replace pancake syrup with brown sugar, water, and sometimes a little vanilla.</li>
+          <li>Make cream pies with a water-based roux.</li>
+          <li>Always cover your fruits with flour when baking muffins so they can be evenly distributed in the muffin instead of sitting at the bottom.</li>
+          <li>You can measure sticky ingredients (ex., maple syrup) by spraying your measuring cup with PAM beforehand so everything empties.</li>
+          <li>Crumple and wet parchment paper before baking cookies to leave them with soft and crispy edges once cooked.</li>
+          <li>Roll dough between parchment paper to avoid tearing or drying.</li>
+          <li>Slightly overfill muffin/cupcake trays so you get a bakery-worthy muffin/cupcake top</li>
+        </ul>
+        <ul class="bib-recipe__list bib-tips bib-tips--fr bib-alt-fr" lang="fr">
+          <li>Gardez les fouets et le bol au congélateur avant de faire de la crème fouettée, pour un résultat plus aérien.</li>
+          <li>Laissez les œufs revenir à la température ambiante avant de monter les blancs en neige ferme. La température des ingrédients influence les résultats.</li>
+          <li>Laissez lever la brioche (ça fonctionne aussi pour le pain) dans un four éteint, mais avec la lumière allumée, pour aider la pâte à lever juste assez. Elle ne doit subir aucun courant d’air : refermez donc la porte du four doucement.</li>
+          <li>Remplacez le sirop à crêpes par de la cassonade, de l’eau et parfois un peu de vanille.</li>
+          <li>Faites vos tartes à la crème avec un roux à base d’eau.</li>
+          <li>Enrobez toujours vos fruits de farine quand vous faites des muffins, pour qu’ils se répartissent uniformément dans le muffin au lieu de tomber au fond.</li>
+          <li>Vous pouvez mesurer les ingrédients collants (ex. : le sirop d’érable) en vaporisant d’abord votre tasse à mesurer d’enduit à cuisson (PAM), pour que tout s’écoule.</li>
+          <li>Froissez et mouillez le papier parchemin avant de cuire vos biscuits, pour qu’ils aient des bords à la fois moelleux et croustillants une fois cuits.</li>
+          <li>Abaissez la pâte entre deux feuilles de papier parchemin pour éviter qu’elle se déchire ou s’assèche.</li>
+          <li>Remplissez un peu plus vos moules à muffins ou à petits gâteaux pour obtenir un beau dessus bombé, digne d’une boulangerie.</li>
+        </ul>
+      </section>
+      <section class="bib-paid__extra bib-paid__section fade" id="amazon-favs" aria-labelledby="amazon-title">
+        <h2 class="bib-paid__name" id="amazon-title">Amazon Storefront Favs <span class="fr" lang="fr">Favoris de la boutique Amazon</span></h2>
+        <!-- Laurie's storefront prototype picture and her text, word for word (supplied by the user, 2026-12-09); the French after
+             the fine line is a translation by Claude, for Laurie to check. Picture: metadata stripped. -->
+        <figure class="bib-store">
+          <img src="../assets/paid/amazon-storefront-prototype.webp" width="921" height="494" loading="lazy" decoding="async"
+               alt="Prototype of a La Bibitte à Sucre Amazon storefront. Essential baking tools: a red KitchenAid stand mixer, Pyrex mixing bowls, an Ozeri kitchen scale, silicone spatulas and an OXO whisk. Bakeware and pans: a Le Creuset baking dish, a Wilton muffin pan, a springform pan, Reynolds parchment paper and a cooling rack.">
+        </figure>
+        <p class="bib-social__p bib-alt-en">The storefront presented above is an AI-generated visual prototype, as creating an actual Amazon storefront requires an approved Amazon Influencer or Associates account with the appropriate creator eligibility. It illustrates a potential extension of La Bibitte à Sucre through an Amazon storefront, featuring curated baking essentials, bakeware, and personal family favourites. This feature would complement our step-by-step recipe tutorials and give subscribers convenient access to the tools and ingredients used throughout our recipes and instructional videos, allowing them to purchase the necessary supplies in one place.</p>
+        <p class="bib-social__p bib-social__p--fr bib-alt-fr" lang="fr">La boutique présentée ci-dessus est un prototype visuel généré par l’IA, car la création d’une véritable boutique Amazon exige un compte Amazon Influencer ou Associates approuvé, avec l’admissibilité de créateur requise. Elle illustre un prolongement possible de La Bibitte à Sucre sous la forme d’une boutique Amazon, avec une sélection d’essentiels de pâtisserie, d’ustensiles de cuisson et de favoris de notre famille. Cette boutique compléterait nos tutoriels de recettes étape par étape et donnerait aux abonnés un accès pratique aux outils et aux ingrédients utilisés dans nos recettes et nos vidéos explicatives, pour qu’ils puissent se procurer tout le nécessaire au même endroit.</p>
+      </section>
+    </div>
 
     <!-- "Become a patron" moved to the home page, under Paid content (user, 2026-12-07): index.html#patron -->
   </main>
