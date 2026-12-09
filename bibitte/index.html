@@ -198,11 +198,20 @@
       <div class="bib-offer__video">
         <!-- Laurie's Pouding Chômeur reel (user, 2026-12-09), also the Instagram video on social-media.html: keep the
              three addresses the same in both places. Made from her InShot file: 720×1280, compressed, metadata removed;
-             hovering plays the whole video, with sound (user); still = the frame at 25 s. -->
-        <div class="bib-video" data-preview="../assets/video/sweet-bug-reel.mp4" data-full="../assets/video/sweet-bug-reel.mp4" data-poster="../assets/video/sweet-bug-reel-poster.webp">
+             still = the frame at 25 s. data-autoplay (user): it plays by itself, in a loop, while it is on screen, with
+             sound when the browser allows it; the small round button mutes / unmutes it. Clicking the video opens it big. -->
+        <div class="bib-video" data-autoplay data-preview="../assets/video/sweet-bug-reel.mp4" data-full="../assets/video/sweet-bug-reel.mp4" data-poster="../assets/video/sweet-bug-reel-poster.webp">
           <button class="bib-video__open" type="button" aria-label="Play the Pouding Chômeur de Mami Picot recipe video">
             <video class="bib-video__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <span class="bib-video__soon">Coming soon <span class="fr" lang="fr">Bientôt disponible</span></span>
+          </button>
+          <!-- Mute / unmute (shown by js/main.js): a speaker, crossed out while muted -->
+          <button class="bib-video__mute" type="button" aria-label="Mute" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="bib-video__spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>
+              <path class="bib-video__waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+              <path class="bib-video__cross" d="M16 9.5l5 5M21 9.5l-5 5"/>
+            </svg>
           </button>
         </div>
         <p class="bib-offer__name">Pouding Chômeur <em>de Mami Picot</em></p>

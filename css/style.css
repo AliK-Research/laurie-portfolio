@@ -1876,7 +1876,8 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-social__media--pin { width: clamp(18rem, 34vw, 28rem); }
 .bib-social__media--pin img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 .bibitte .bib-social__intro, .bibitte .bib-social__end { max-width: 52rem; }
-.bibitte .bib-social__end { margin: clamp(2rem, 5vh, 3.5rem) auto clamp(3rem, 8vh, 5rem); padding: 0 5.8%; text-align: center; box-sizing: content-box; }
+.bib-social__endwrap { max-width: 80rem; margin: clamp(2rem, 5vh, 3.5rem) auto clamp(3rem, 8vh, 5rem); padding: 0 5.8%; }   /* the same frame as the header (.bib-sub) */
+.bibitte .bib-social__end { text-align: left; }
 @media (max-width: 56rem) {
   .bib-social { grid-template-columns: minmax(0, 1fr); }
   .bib-social__media { justify-self: center; }
@@ -2248,3 +2249,19 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 /* Les Secrets de Famille: the English name under the title (small, like the French lines elsewhere), and the first tip a bit
    further from the title, as far as the storefront picture is in the next column (user) */
 .bibitte .bib-paid__section .bib-tips { margin-top: 1.4rem; }
+
+/* The home page video's mute button (user): small, round, over the bottom-right corner of the video */
+.bib-video { position: relative; }
+.bib-video__mute {
+  position: absolute; right: .7rem; bottom: .7rem; width: 2.3rem; height: 2.3rem; padding: .45rem;
+  border: 0; border-radius: 50%; background: rgb(30 15 6 / .55); color: #fff; cursor: pointer;
+  transition: background-color .2s ease;
+}
+.bib-video__mute[hidden] { display: none; }
+.bib-video__mute svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bib-video__spk { fill: currentColor; }
+.bib-video__cross { display: none; }
+.bib-video.is-muted .bib-video__cross { display: inline; }
+.bib-video.is-muted .bib-video__waves { display: none; }
+.bib-video__mute:hover { background: rgb(30 15 6 / .8); }
+.bib-video__mute:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 2px; }

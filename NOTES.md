@@ -460,3 +460,5 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-09 · Paid content: Les Secrets de Famille (left) and Amazon Storefront Favs (right) side by side in two equal columns (.bib-paid__duo); stacked below 56rem (user).
 - 2026-12-09 · Paid content: "Family Secrets" added under Les Secrets de Famille (small line, like the French translations), and the first tip moved down from the title (user).
 - 2026-12-09 · Video player: takes the shape of the video (upright reel opens upright, no black bands), up to 85% of the screen height (user).
+- 2026-12-09 · Home page Paid content video: plays by itself in a loop while on screen (pauses when scrolled away or while the big player is open), with sound when the browser allows; small round mute/unmute button in its bottom-right corner (user).
+- 2026-12-09 · Social media: the closing paragraph is now left-aligned with the introduction (same frame and width), no longer centred (user).

@@ -670,12 +670,47 @@
       preview.play().catch(() => { preview.muted = true; preview.play().catch(() => {}); });
     };
     const stop = () => { card.classList.remove("is-previewing"); preview.pause(); preview.currentTime = 0; };
-    open.addEventListener("mouseenter", start);
-    open.addEventListener("focus", start);
-    open.addEventListener("mouseleave", stop);
-    open.addEventListener("blur", stop);
+    // data-autoplay (home page, user): the preview plays by itself, in a loop, while the video is on screen, and pauses
+    // when it leaves. Sound is on unless the browser blocks it (before any click on the page) or the visitor mutes it
+    // with the small round button; the choice is kept while the page is open.
+    const auto = card.hasAttribute("data-autoplay") && clip && !reduceMotion.matches;
+    const muteBtn = card.querySelector(".bib-video__mute");
+    let userMuted = false, onScreen = false;
+    const showMute = () => {
+      if (!muteBtn) return;
+      muteBtn.setAttribute("aria-pressed", preview.muted ? "true" : "false");
+      muteBtn.setAttribute("aria-label", preview.muted ? "Unmute" : "Mute");
+      card.classList.toggle("is-muted", preview.muted);
+    };
+    const autoPlay = () => {
+      if (!preview.src) preview.src = clip;
+      card.classList.add("is-previewing");
+      preview.muted = userMuted;
+      preview.play().then(showMute).catch(() => { preview.muted = true; showMute(); preview.play().catch(() => {}); });
+    };
+    if (auto) {
+      if (muteBtn) {
+        muteBtn.hidden = false;
+        muteBtn.addEventListener("click", () => {
+          userMuted = !preview.muted;
+          preview.muted = userMuted;
+          showMute();
+          if (onScreen && preview.paused) preview.play().catch(() => {});
+        });
+      }
+      new IntersectionObserver((entries) => {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen && !(player && player.open)) autoPlay(); else preview.pause();
+      }, { threshold: 0.5 }).observe(card);
+      if (player) player.addEventListener("close", () => { if (onScreen) autoPlay(); });
+    } else {
+      open.addEventListener("mouseenter", start);
+      open.addEventListener("focus", start);
+      open.addEventListener("mouseleave", stop);
+      open.addEventListener("blur", stop);
+    }
     open.addEventListener("click", () => {
-      stop();
+      if (auto) preview.pause(); else stop();
       if (video.getAttribute("src") !== full) video.src = full;
       if (poster) video.poster = poster;
       player.showModal();
