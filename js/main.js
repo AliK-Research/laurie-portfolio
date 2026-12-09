@@ -664,18 +664,18 @@
       if (!clip || reduceMotion.matches) return;
       if (!preview.src) preview.src = clip;
       card.classList.add("is-previewing");
-      // The preview plays WITH sound (user). Browsers only allow sound once the visitor has clicked or tapped
-      // somewhere on the page; before that, it plays silently instead.
-      preview.muted = false;
+      // The preview plays WITH sound (user), except on cards marked data-muted (the Instagram card, user). Browsers only
+      // allow sound once the visitor has clicked or tapped somewhere on the page; before that, it plays silently instead.
+      preview.muted = card.hasAttribute("data-muted");
       preview.play().catch(() => { preview.muted = true; preview.play().catch(() => {}); });
     };
     const stop = () => { card.classList.remove("is-previewing"); preview.pause(); preview.currentTime = 0; };
     // data-autoplay (home page, user): the preview plays by itself, in a loop, while the video is on screen, and pauses
-    // when it leaves. Sound is on unless the browser blocks it (before any click on the page) or the visitor mutes it
-    // with the small round button; the choice is kept while the page is open.
+    // when it leaves. It starts MUTED (user); the small round button (shown when hovering the video) turns the sound on
+    // and off, and the choice is kept while the page is open.
     const auto = card.hasAttribute("data-autoplay") && clip && !reduceMotion.matches;
     const muteBtn = card.querySelector(".bib-video__mute");
-    let userMuted = false, onScreen = false;
+    let userMuted = true, onScreen = false;
     const showMute = () => {
       if (!muteBtn) return;
       muteBtn.setAttribute("aria-pressed", preview.muted ? "true" : "false");
@@ -691,6 +691,7 @@
     if (auto) {
       if (muteBtn) {
         muteBtn.hidden = false;
+        showMute();
         muteBtn.addEventListener("click", () => {
           userMuted = !preview.muted;
           preview.muted = userMuted;

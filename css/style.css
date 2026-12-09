@@ -1858,7 +1858,7 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-paid__extra .bib-paid__name { margin-top: 0; }
 .bib-paid__extra .bib-lead { text-align: left; }
 /* Amazon Storefront Favs: Laurie's storefront prototype picture, full width, then her text (user, 2026-12-09) */
-.bib-store { margin: 1.4rem 0 0; }
+.bib-store { margin: 1.4rem 0 0; max-width: 52rem; }   /* a bit smaller than the full width (user) */
 .bib-store img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 /* =========================================================
    BIBITTE · SOCIAL MEDIA (bibitte/social-media.html, user 2026-12-09): one outlined card per platform, Laurie's
@@ -2234,15 +2234,12 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-paid__section .bib-paid__name { font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.8rem); }
 /* The two sections side by side, in two equal columns (user); one under the other below 56rem */
 .bib-paid__duo {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; align-items: start;   /* one under the other again (user, 2026-12-09) */
   max-width: calc(80rem - 11.6%); margin: clamp(3rem, 8vh, 5rem) 5.8% clamp(3rem, 8vh, 5rem);
 }
 @media (min-width: 88rem) { .bib-paid__duo { margin-inline: auto; max-width: 70.7rem; } }
 .bib-paid__duo .bib-paid__extra.bib-paid__section { margin: 0; max-width: none; }
-@media (max-width: 56rem) {
-  .bib-paid__duo { grid-template-columns: minmax(0, 1fr); }
-  .bib-paid__duo .bib-paid__extra.bib-paid__section + .bib-paid__section { margin-top: clamp(3rem, 8vh, 5rem); }
-}
+.bib-paid__duo .bib-paid__extra.bib-paid__section + .bib-paid__section { margin-top: clamp(3rem, 8vh, 5rem); }
 
 /* Paid content sections: with the English hidden, the French tips lose the fine line above them; the button sits under the title */
 .bib-show-fr .bib-tips--fr { margin-top: 1.4rem; padding-top: 0; border-top: 0; }
@@ -2265,3 +2262,15 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-video.is-muted .bib-video__waves { display: none; }
 .bib-video__mute:hover { background: rgb(30 15 6 / .8); }
 .bib-video__mute:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 2px; }
+
+/* Paid content is back on the caramel photo (user, 2026-12-09): the parts added while it was on cream turn white here */
+.bibitte:not(.bib-plain) .bib-paid__extra.bib-paid__section { border-top-color: rgb(255 255 255 / .85); }
+.bibitte:not(.bib-plain) .bib-langswitch,
+.bibitte:not(.bib-plain) .bib-langswitch:hover,
+.bibitte:not(.bib-plain) .bib-langswitch:focus-visible { color: #fff; }
+.bibitte:not(.bib-plain) .bib-langswitch:focus-visible { outline-color: #fff; }
+/* The sound button appears only while the pointer is over the video, or when it has keyboard focus (user); on touch
+   screens (no hover) it stays visible */
+.bib-video__mute { opacity: 0; transition: opacity .2s ease, background-color .2s ease; }
+.bib-video:hover .bib-video__mute, .bib-video__mute:focus-visible { opacity: 1; }
+@media (hover: none) { .bib-video__mute { opacity: 1; } }

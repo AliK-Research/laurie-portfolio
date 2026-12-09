@@ -462,3 +462,8 @@ What we've tried, what we kept, and what we dropped, so no idea gets tried twice
 - 2026-12-09 · Video player: takes the shape of the video (upright reel opens upright, no black bands), up to 85% of the screen height (user).
 - 2026-12-09 · Home page Paid content video: plays by itself in a loop while on screen (pauses when scrolled away or while the big player is open), with sound when the browser allows; small round mute/unmute button in its bottom-right corner (user).
 - 2026-12-09 · Social media: the closing paragraph is now left-aligned with the introduction (same frame and width), no longer centred (user).
+- 2026-12-09 · Social media, Instagram video: the hover preview is muted (data-muted); clicking still opens the full video with sound (user).
+- 2026-12-09 · Paid content: caramel photo background restored (body.bib-plain removed); section lines and the Read in French button turned white over it (user).
+- 2026-12-09 · Paid content: back to one column, Amazon Storefront Favs beneath Les Secrets de Famille (user).
+- 2026-12-09 · Home page video: starts muted; the round sound button appears when hovering the video (always shown on touch screens, and on keyboard focus) to unmute (user).
+- 2026-12-09 · Paid content: Amazon storefront picture made a bit smaller (max 52rem wide, left-aligned) (user).
