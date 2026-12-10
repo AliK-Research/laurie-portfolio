@@ -2284,3 +2284,9 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-video__mute { opacity: 0; transition: opacity .2s ease, background-color .2s ease; }
 .bib-video:hover .bib-video__mute, .bib-video__mute:focus-visible { opacity: 1; }
 @media (hover: none) { .bib-video__mute { opacity: 1; } }
+
+/* Paid content (user, 2026-12-10): the chocolate background a bit darker (shade .52 → .74), the strip behind the bar too so they stay one */
+.bibitte:has(.bib-paid)::before,
+.bibitte:has(.bib-paid) .bib-barbg {
+  background-image: linear-gradient(rgb(30 15 6 / .74), rgb(30 15 6 / .74)), url("../assets/img/caramel.webp");
+}
