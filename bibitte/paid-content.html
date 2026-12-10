@@ -63,9 +63,9 @@
            Until then the card shows "Coming soon" and does nothing when clicked.
            (Videos on this site are visible to everyone: for patrons-only, keep the full episode on Patreon
            and link to it instead.) -->
-      <!-- This first video is also shown on the home page (Paid content, "Sneak peek"): keep its three data- addresses the same in both places. -->
+      <!-- The full Pouding Chômeur video plays from Google Drive (data-embed = the Drive link ending in /preview; the file must be shared "Anyone with the link"). The still on the card is local. The home page "Sneak peek" shows the shorter reel instead. -->
       <section class="bib-paid__item bib-paid__item--video bib-paid__item--v1" id="video1" aria-labelledby="video1-title">
-        <div class="bib-video" data-preview="" data-full="" data-poster="">
+        <div class="bib-video" data-embed="https://drive.google.com/file/d/1V00Z-MmY-tJLWeFs43chAUpym-qZC3f7/preview" data-preview="" data-full="" data-poster="../assets/video/pouding-chomeur-mami-picot-poster.webp">
           <button class="bib-video__open" type="button" aria-label="Play the Pouding Chômeur de Mami Picot recipe video">
             <video class="bib-video__preview" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             <span class="bib-video__soon">Coming soon <span class="fr" lang="fr">Bientôt disponible</span></span>
@@ -107,19 +107,19 @@
           <div class="bib-recipe__part">
             <h3 class="bib-recipe__h" lang="fr">Pâte</h3>
             <ul class="bib-recipe__list" lang="fr">
-              <li>1 Tasse de sucre</li>
-              <li>1 Tasse de lait.</li>
-              <li>2 Tasses de farine.</li>
-              <li>3 Cuillères à thé de poudre à pâte.</li>
-              <li>2 Cuillère à soupe de beurre.</li>
+              <li>1 tasse de sucre</li>
+              <li>1 tasse de lait</li>
+              <li>2 tasses de farine</li>
+              <li>3 cuillères à thé de poudre à pâte</li>
+              <li>2 cuillère à soupe de beurre</li>
             </ul>
           </div>
           <div class="bib-recipe__part">
             <h3 class="bib-recipe__h" lang="fr">Sirop</h3>
             <ul class="bib-recipe__list" lang="fr">
-              <li>2 tasses de cassonade.</li>
-              <li>1 Tasse d’eau chaude.</li>
-              <li>2 Cuillères à soupe de beurre.</li>
+              <li>2 tasses de cassonade</li>
+              <li>1 tasse d’eau chaude</li>
+              <li>2 cuillères à soupe de beurre</li>
             </ul>
           </div>
           <div class="bib-recipe__part bib-recipe__part--steps">
@@ -189,6 +189,7 @@
   <dialog class="bib-player" id="bib-player" aria-label="Videocast">
     <button class="bib-player__close" type="button" aria-label="Close">&times;</button>
     <video class="bib-player__video" controls playsinline preload="none"></video>
+    <iframe class="bib-player__frame" title="Pouding Chômeur de Mami Picot, recipe video" allow="autoplay; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </dialog>
 
   <footer class="colophon bib-foot fade">

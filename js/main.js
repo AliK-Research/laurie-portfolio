@@ -656,7 +656,20 @@
     const preview = card.querySelector(".bib-video__preview");
     const player = document.getElementById("bib-player");
     const full = card.dataset.full, clip = card.dataset.preview, poster = card.dataset.poster;
+    // data-embed (Paid content page, user 2026-12-10): the video lives on Google Drive; clicking opens Drive's own
+    // player inside the same pop-up. No hover preview for these (an embedded player can't be played on hover).
+    const embed = card.dataset.embed;
     if (poster) open.style.setProperty("background-image", "url(\"" + poster + "\")");
+    if (embed && player) {
+      card.classList.add("is-ready");
+      open.addEventListener("click", () => {
+        player.classList.add("is-embed");
+        const frame = player.querySelector(".bib-player__frame");
+        frame.src = embed;
+        player.showModal();
+      });
+      return;
+    }
     if (!full || !player) return;                                   // nothing to play yet
     card.classList.add("is-ready");
     const video = player.querySelector(".bib-player__video");
@@ -712,6 +725,7 @@
     }
     open.addEventListener("click", () => {
       if (auto) preview.pause(); else stop();
+      player.classList.remove("is-embed");
       if (video.getAttribute("src") !== full) video.src = full;
       if (poster) video.poster = poster;
       player.showModal();
@@ -722,7 +736,9 @@
   const player = document.getElementById("bib-player");
   if (player) {
     const video = player.querySelector(".bib-player__video");
-    const closePlayer = () => { video.pause(); player.close(); };
+    const frame = player.querySelector(".bib-player__frame");
+    // Closing empties the Drive player too, so its video stops
+    const closePlayer = () => { video.pause(); if (frame) frame.removeAttribute("src"); player.close(); };
     player.querySelector(".bib-player__close").addEventListener("click", closePlayer);
     player.addEventListener("cancel", (e) => { e.preventDefault(); closePlayer(); });   // Esc
     player.addEventListener("click", (e) => { if (e.target === player) closePlayer(); });
