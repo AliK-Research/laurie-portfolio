@@ -36,11 +36,87 @@
 
   <main class="bib-blog" id="main">
     <article class="bib-blog__inner">
-      <p class="bib-blog__meta">La bibitte à sucre</p>
+      <p class="bib-blog__meta">La bibitte à sucre <span class="bib-blog__meta-sweet">*Sweet Bug*</span></p>
       <h1 class="bib-blog__title">About <span class="fr" lang="fr">À propos</span></h1>
-      <!-- TODO (placeholder): Laurie's words about La bibitte à sucre (the name, the idea, who it's for).
-           More paragraphs: copy this line. -->
-      <p class="bib-blog__intro placeholder">Placeholder</p>
+      <!-- READ IN FRENCH (user, 2026-12-10): as on Social media and Paid content. The French text below is hidden until it is
+           pressed, then replaces the English; js/main.js shows the button (without JavaScript both languages show). -->
+      <p class="bib-about__lang"><button class="bib-nl__lang bib-langswitch" type="button" aria-pressed="false" hidden>
+        <span class="bib-langswitch__to-fr">Read in French <span class="fr" lang="fr">Lire en français</span></span>
+        <span class="bib-langswitch__to-en" hidden>Read in English <span class="fr" lang="fr">Lire en anglais</span></span>
+      </button></p>
+      <!-- Laurie's About text, word for word (supplied by the user, 2026-12-10). Laid out like a newsletter issue's text. -->
+      <div class="bib-blog__body bib-nl__body bib-about bib-alt-en">
+        <h2>The Family behind Sweet Bug</h2>
+        <p>Our family has been rooted in Montréal and Québec City for generations. Baking and cooking have always been an important part of our lives, with countless family recipes, traditions, and little tips and tricks passed down through the years.</p>
+        <p>As people who love eating, travelling, learning, and experiencing new cultures, we thought it was time to share a little bit of our own with the world. And since we all have a bit of a sweet tooth (and Québec happens to have plenty of delicious, underrated desserts), we're here to share some of our beloved family recipes and turn you into a <em lang="fr">bibitte à sucre</em>!</p>
+
+        <h2>Our Goal</h2>
+        <p>We are dedicated to sharing the sweetness of Québecois cuisine with the world.</p>
+        <p>Through seasonal recipes, cultural storytelling, and family knowledge, we introduce readers to traditional desserts and the ingredients, histories, and personal memories behind them.</p>
+        <p>From Pouding Chômeur to Pets de Sœurs, our goal is to make these lesser-known treats more accessible to an international audience while celebrating the traditions that make them special.</p>
+        <p>Whether you're discovering Québecois baking for the first time or looking to recreate a familiar childhood favourite, there's always something sweet waiting to come out of the oven.</p>
+
+        <h2>Our Community</h2>
+        <p>La Bibitte à Sucre is primarily created for curious food lovers, home bakers, and anyone with a sweet tooth who enjoys discovering new flavours and cultures through food. While our content may especially appeal to those interested in seasonal baking, anyone curious about Québec's culinary traditions can find something to enjoy here.</p>
+        <p>Beyond sharing recipes, we hope to build a welcoming community where people can exchange baking experiences, discover new traditions, and share their own family recipes and memories. Whether you're an experienced baker or simply curious about Québécois culture, there's a place for you at our table!</p>
+
+        <h2>Why Sweet Bug?</h2>
+        <p>While many online baking platforms focus on general recipes and visual inspiration, our content introduces audiences to the cultural traditions and personal histories behind lesser-known Québecois desserts. This is what we bring to the table:</p>
+        <!-- asterisk bullets, like the recipe lists -->
+        <ul class="bib-recipe__list bib-about__list">
+          <li><strong>Authenticity:</strong> sharing authentic Québécois desserts from the perspective of a local family, bringing you our best-kept family recipes, personal favourites, and tried-and-true baking tips.</li>
+          <li><strong>Bilingualism:</strong> We aim to make Québec's dessert traditions accessible to both French- and English-speaking audiences, honouring Canadian bilingualism.</li>
+          <li><strong>Personalization:</strong> We want subscribers to feel welcomed, included, and part of the La Bibitte à Sucre family through shared stories, family traditions, and a genuine interest in their own baking experiences.</li>
+        </ul>
+      </div>
+
+      <!-- The same text in French: a translation by Claude (2026-12-10), for Laurie to check -->
+      <div class="bib-blog__body bib-nl__body bib-about bib-alt-fr" lang="fr">
+        <h2>La famille derrière Sweet Bug</h2>
+        <p>Notre famille est enracinée à Montréal et à Québec depuis des générations. La pâtisserie et la cuisine ont toujours occupé une place importante dans nos vies, avec d’innombrables recettes de famille, traditions, trucs et astuces transmis au fil des ans.</p>
+        <p>Comme nous adorons manger, voyager, apprendre et découvrir de nouvelles cultures, nous avons pensé qu’il était temps de partager un peu de la nôtre avec le monde. Et puisque nous avons tous la dent sucrée (et que le Québec regorge de desserts délicieux et méconnus), nous sommes ici pour partager quelques-unes de nos recettes de famille préférées et faire de vous une <em>bibitte à sucre</em>!</p>
+
+        <h2>Notre objectif</h2>
+        <p>Nous avons à cœur de faire découvrir au monde la douceur de la cuisine québécoise.</p>
+        <p>À travers des recettes de saison, des récits culturels et le savoir de notre famille, nous faisons découvrir à nos lecteurs des desserts traditionnels, ainsi que les ingrédients, l’histoire et les souvenirs personnels qui s’y rattachent.</p>
+        <p>Du pouding chômeur aux pets de sœurs, notre objectif est de rendre ces douceurs méconnues plus accessibles à un public international, tout en célébrant les traditions qui les rendent si spéciales.</p>
+        <p>Que vous découvriez la pâtisserie québécoise pour la première fois ou que vous cherchiez à refaire un favori de votre enfance, il y a toujours quelque chose de sucré qui attend de sortir du four.</p>
+
+        <h2>Notre communauté</h2>
+        <p>La Bibitte à Sucre s’adresse d’abord aux gourmands curieux, aux pâtissiers amateurs et à tous ceux qui ont la dent sucrée et qui aiment découvrir de nouvelles saveurs et cultures à travers la nourriture. Si notre contenu plaira surtout aux amateurs de pâtisserie de saison, toute personne curieuse des traditions culinaires du Québec y trouvera son compte.</p>
+        <p>Au-delà des recettes, nous espérons bâtir une communauté accueillante où chacun peut échanger ses expériences de pâtisserie, découvrir de nouvelles traditions et partager ses propres recettes et souvenirs de famille. Que vous soyez un pâtissier d’expérience ou simplement curieux de la culture québécoise, il y a une place pour vous à notre table!</p>
+
+        <h2>Pourquoi Sweet Bug?</h2>
+        <p>Alors que bien des plateformes de pâtisserie en ligne misent sur des recettes générales et l’inspiration visuelle, notre contenu fait découvrir au public les traditions culturelles et les histoires personnelles derrière des desserts québécois méconnus. Voici ce que nous apportons à la table :</p>
+        <ul class="bib-recipe__list bib-about__list">
+          <li><strong>Authenticité :</strong> des desserts québécois authentiques, vus par une famille d’ici, avec nos recettes de famille les mieux gardées, nos favoris personnels et nos trucs de pâtisserie éprouvés.</li>
+          <li><strong>Bilinguisme :</strong> nous voulons rendre les traditions sucrées du Québec accessibles aux publics francophones et anglophones, en l’honneur du bilinguisme canadien.</li>
+          <li><strong>Personnalisation :</strong> nous voulons que nos abonnés se sentent accueillis, inclus et membres de la famille de La Bibitte à Sucre, grâce à des histoires partagées, des traditions familiales et un intérêt sincère pour leurs propres expériences de pâtisserie.</li>
+        </ul>
+      </div>
+
+      <!-- "Ready to Join us?": the same sign-up box as at the end of the newsletter issues (Web3Forms to Laurie; js/main.js shows the thank-you line) -->
+      <aside class="bib-blog__sub" aria-labelledby="sub-title">
+        <h2 class="bib-blog__subtitle" id="sub-title">Ready to Join us? <span class="fr" lang="fr">Prêts à vous joindre à nous?</span></h2>
+        <div class="bib-signup">
+          <form class="bib-signup__form" name="newsletter" method="POST" action="https://api.web3forms.com/submit">
+            <input type="hidden" name="access_key" value="e7557c56-b1d2-4d3a-9ac9-1337c833900e">
+            <input type="hidden" name="subject" value="New newsletter sign-up (La bibitte à sucre)">
+            <input type="hidden" name="from_name" value="La bibitte à sucre — website">
+            <input type="hidden" name="message" value="Please send the newsletter to this address.">
+            <input type="hidden" name="redirect" value="https://laurie-legault.netlify.app/thanks.html">
+            <p class="visually-hidden"><label>Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1"></label></p>
+            <label class="visually-hidden" for="ns-email">Your email</label>
+            <span class="bib-signup__row">
+              <input id="ns-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="Your email" required>
+              <button type="submit">Sign me up <span class="fr" lang="fr">Je m’inscris</span></button>
+            </span>
+            <p class="bib-signup__note" role="alert" hidden></p>
+          </form>
+          <p class="bib-signup__sent" role="status" tabindex="-1" hidden>Thank you! The next issue will come to your inbox. <span class="fr" lang="fr">Merci! Le prochain numéro arrivera dans votre boîte courriel.</span></p>
+        </div>
+      </aside>
+
     </article>
   </main>
 

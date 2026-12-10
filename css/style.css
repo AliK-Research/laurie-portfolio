@@ -2303,3 +2303,23 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bib-photo .bib-blog__title .fr, .bib-photo .placeholder { color: rgb(255 255 255 / .8); }
 .bib-blog-page.bib-photo .bib-foot, .bib-blog-page.bib-photo .bib-foot a { color: #fff; }
 .bib-blog-page.bib-photo .bib-foot { border-top-color: rgb(255 255 255 / .3); }
+
+/* About text on the chocolate photo (user, 2026-12-10): headings, text, bullets and the sign-up box in white */
+.bib-photo .bib-blog__body, .bib-photo .bib-blog__body h2, .bib-photo .bib-about__list, .bib-photo .bib-blog__sub,
+.bib-photo .bib-blog__subtitle, .bib-photo .bib-signup, .bib-photo .bib-signup__sent { color: #fff; }
+.bib-about__list { margin: 0 0 1.1em; }
+.bib-about__list li + li { margin-top: .6rem; }
+.bib-blog-page.bib-photo .bib-blog__sub { border-top-color: rgb(255 255 255 / .3); }
+/* the sign-up box's email field on the photo: white outline, text and placeholder; the button cream with brown text */
+.bib-photo .bib-signup input[type="email"] { border-color: rgb(255 255 255 / .75); color: #fff; }
+.bib-photo .bib-signup input[type="email"]::placeholder { color: rgb(255 255 255 / .7); }
+.bib-photo .bib-signup button { background: var(--bib-cream-bg); color: var(--bib-brown); }
+.bib-photo .bib-signup button .fr { color: var(--bib-brown); }
+/* About: more room between "About / À propos" and the start of the text (user, 2026-12-10) */
+.bib-photo .bib-blog__title { margin-bottom: clamp(4.5rem, 11vh, 6.5rem); }
+.bib-about > h2:first-child { margin-top: 0; }
+
+/* About: *Sweet Bug* next to "La bibitte à sucre", and the Read in French button centred under the title (user, 2026-12-10) */
+.bib-blog__meta-sweet { display: block; margin-top: .35em; letter-spacing: .08em; text-transform: none; font-size: 1.15em; }   /* on its own line, under "La bibitte à sucre" (user) */
+.bib-about__lang { margin: -2.4rem 0 clamp(3rem, 8vh, 4.5rem); text-align: center; }
+.bib-about__lang .bib-langswitch { margin-top: 0; text-align: center; }
