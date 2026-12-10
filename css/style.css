@@ -2290,3 +2290,16 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
 .bibitte:has(.bib-paid) .bib-barbg {
   background-image: linear-gradient(rgb(30 15 6 / .74), rgb(30 15 6 / .74)), url("../assets/img/caramel.webp");
 }
+
+/* About (user, 2026-12-10): on the dark chocolate pieces photo (body.bib-photo), not on cream; text and the bar in white.
+   The photo (1104×736) is placed like the caramel one (1103×736), so the strip behind the bar lines up with it */
+.bibitte.bib-photo::before,
+.bibitte.bib-photo .bib-barbg {
+  background-image: linear-gradient(rgb(30 15 6 / .45), rgb(30 15 6 / .45)), url("../assets/img/title-chocolate-wide.webp");
+}
+.bibitte.bib-blog-page.bib-photo::after { opacity: 0; }
+.bib-photo .bib-blog, .bib-photo .bib-blog__meta, .bib-photo .bib-blog__title, .bib-photo .bib-blog__intro,
+.bib-photo .bib-blog .fr, .bib-photo .placeholder { color: #fff; }
+.bib-photo .bib-blog__title .fr, .bib-photo .placeholder { color: rgb(255 255 255 / .8); }
+.bib-blog-page.bib-photo .bib-foot, .bib-blog-page.bib-photo .bib-foot a { color: #fff; }
+.bib-blog-page.bib-photo .bib-foot { border-top-color: rgb(255 255 255 / .3); }
