@@ -39,18 +39,22 @@
 
   <main class="bib-blog" id="main">
     <article class="bib-blog__inner">
-      <!-- Head, in the format of a Substack post (user): the title, then a small byline between two fine lines -->
-      <header class="bib-blog__head">
-        <h1 class="bib-blog__title">Beignes à l’ancienne <em>de Mémère Guindon</em></h1>
-        <p class="bib-blog__byline"><span>Laurie Legault</span><span aria-hidden="true">·</span><span>Issue 02</span></p>
+      <!-- Same format as issue-01.html (user, 2026-12-10): the title over the photo, the byline under the photo. Not written yet (user):
+           "Under construction" sits where issue 01 has "The Weekly Temptation" (put the series name back when it is written).
+           When Laurie's text is ready, copy the subtitle, byline (date, reading time) and body from issue-01.html, and
+           add a "Read in French" button next to the series name once a French version exists (as in issue-01.html). -->
+      <header class="bib-blog__head bib-nl__head">
+        <p class="bib-nl__series">Under construction, check it again soon! <span class="fr" lang="fr">En construction, revenez bientôt!</span></p>
       </header>
-      <!-- Not written yet (user): "Under construction, check it again soon!". When the recipe is ready, copy the intro, Ingredients and Recipe
-           blocks from issue-01.html in place of this line (and the Ingredients/Recipe after the photo). -->
-      <p class="bib-blog__soon">Under construction, check it again soon! <span class="fr" lang="fr">En construction, revenez bientôt!</span></p>
 
-      <figure class="bib-blog__img fade">
+      <figure class="bib-nl__cover">
         <img src="../assets/img/newsletters/beignes-memere-guindon.webp" width="1000" height="1250" alt="Sugar-dusted old-fashioned doughnuts stacked on a dark plate">
+        <figcaption class="bib-nl__over">
+          <h1 class="bib-nl__title">Beignes à l’ancienne <em>de Mémère Guindon</em></h1>
+        </figcaption>
       </figure>
+
+      <p class="bib-blog__byline bib-nl__byline"><span>By Laurie Legault</span><span aria-hidden="true">·</span><span>Issue 02</span></p>
 
       <!-- Subscribe box at the end of the post (format of a Substack post, user): the same sign-up as on the home
            page (#signup), sent by Web3Forms to Laurie; js/main.js shows the thank-you line. -->

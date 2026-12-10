@@ -1750,13 +1750,14 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
    photo; highlighted Québécois expressions that show their meaning in a small box; a "Sneak peek" button. */
 .bib-nl__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; margin-bottom: 1.4rem; }
 .bib-nl__series { margin: 0; font-size: .8rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--bib-brown-soft); }   /* modest, like a masthead (user) */
+/* "Read in French": no outline, underlined on hover, as on the other pages (user, 2026-12-10) */
 .bib-nl__lang {
-  display: inline-block; padding: .55rem 1.2rem; border: 1.5px solid var(--bib-brown); border-radius: 999px; text-align: center;
+  display: inline-block; padding: .55rem 0; border: 0; border-radius: 999px; text-align: left;
   font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--bib-brown); text-decoration: none;
   transition: background-color .25s ease, color .25s ease;
 }
 .bibitte .bib-nl__lang .fr { margin-top: .15em; letter-spacing: .04em; text-transform: none; }
-.bib-nl__lang:hover, .bib-nl__lang:focus-visible { background: var(--bib-brown); color: var(--bib-cream-bg); }
+.bib-nl__lang:hover, .bib-nl__lang:focus-visible { background: none; color: var(--bib-brown); text-decoration: underline; text-underline-offset: .3em; }
 .bib-nl__lang:focus-visible { outline: 2px solid var(--bib-brown); outline-offset: 3px; }
 .bib-nl__cover { position: relative; margin: 0; border-radius: 1rem; overflow: hidden; }
 .bib-nl__cover img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: cover; }
