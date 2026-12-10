@@ -1417,7 +1417,8 @@ html:has(body.bibitte .bib-hero)::view-transition-new(root) { animation: none; }
 @media (prefers-reduced-motion: reduce) { .bib-pop { transition: none; } }
 
 /* A jump to a section lands just under the bar */
-.bibitte .bib-news { scroll-margin-top: calc(var(--nav-h) - 3rem); }
+/* Newsletters: lands with the photo's edge above the bar, so the whole bar is on cream (dark brown), never split across the edge (user, 2026-12-10) */
+.bibitte .bib-news { scroll-margin-top: 0; }
 .bibitte .bib-card { scroll-margin-top: calc(var(--nav-h) + 1rem); }
 
 /* ---------- Footer ---------- */
@@ -1934,6 +1935,8 @@ html:has(body.bibitte) { background: #2b170b; }   /* dark caramel behind it all 
   padding: clamp(4rem, 11vh, 7rem) var(--gutter) clamp(4rem, 11vh, 7rem);
   overflow: hidden;
 }
+/* Phones: the bar is two rows tall, so the Newsletters heading starts below it when "Newsletters" is clicked (user, 2026-12-10) */
+@media (max-width: 48rem) { .bibitte .bib-news { padding-top: calc(var(--nav-h) + 1.5rem); } }
 .bibitte .bib-news__head {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem;
   max-width: var(--news-max); margin: 0 auto; text-align: left;
