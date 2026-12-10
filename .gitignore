@@ -19,9 +19,9 @@ assets/LaurieLegault_2025*.jpg
 private/
 
 # Old unused pages, kept on this computer only
-about.html
-bio.html
-cover-letter.html
+/about.html
+/bio.html
+/cover-letter.html
 
 # Design mockups (local only)
 _mockups/
